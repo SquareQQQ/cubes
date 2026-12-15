@@ -926,7 +926,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
     <h1>Timer</h1>
     <p class="meta">Elegí una categoría. Las mezclas son pre-generadas con TNoodle (el generador oficial de la WCA).</p>
     <div class="tmgrid" id="tmCats"></div>
-    <div class="row" style="margin-top:12px"><button id="tmAdd">+ Nueva categoría</button><button id="tmCsvAll">Descargar todos los tiempos (CSV)</button><button id="tmCsvUpAll">Importar CSV (Square-Q)</button><button id="tmImCs">Desde csTimer</button><button id="tmImOt">Otros ▾</button><input type="file" id="tmCsvFileAll" accept=".csv,text/csv" class="hidden"><input type="file" id="tmImFile" accept=".json,.csv,.txt,text/*,application/json" class="hidden"></div>
+    <div class="row" style="margin-top:12px"><button id="tmAdd">+ Nueva categoría</button><button id="tmCsvAll">Descargar todos los tiempos (CSV)</button><button id="tmCsvUpAll">Importar CSV (Square-Q)</button><button id="tmImCs">Desde csTimer</button><button id="tmImOt">Otros ▾</button><input type="file" id="tmCsvFileAll" accept=".csv,text/csv" class="hidden"><input type="file" id="tmImFile" class="hidden"></div>
     <section class="panel hidden" id="tmAddBox" style="margin-top:12px">
       <label>Nombre <input id="tmName" maxlength="30" placeholder="Ej: 3x3 con una mano izquierda"></label>
       <label>Imagen (opcional) <input type="file" id="tmFile" accept="image/*"></label> <span class="meta" id="tmImgOk"></span>
@@ -2816,6 +2816,9 @@ try { if (localStorage.getItem("squareq_pc_open") === "1") pcOpen(true); } catch
 [/^(\s*)disponible(\s*)$/,"$1available$2","$1disponível$2"],
 [/^(\s*)Mis récords del torneo semanal(\s*)$/,"$1My weekly tournament records$2","$1Meus recordes do torneio semanal$2"],
 [/^(\s*)Todavía no hiciste ningún torneo semanal\.(\s*)$/,"$1You haven't done any weekly tournament yet.$2","$1Você ainda não fez nenhum torneio semanal.$2"],
+[/^(\s*)Importar desde Cubic Timer(\s*)$/,"$1Import from Cubic Timer$2","$1Importar do Cubic Timer$2"],
+[/^(\s*)Elegí el archivo exportado desde Cubic Timer\. Se usan las columnas «Puzzle» y «Category» para elegir la categoría\.(\s*)$/,"$1Choose the file exported from Cubic Timer. The “Puzzle” and “Category” columns pick the event.$2","$1Escolha o arquivo exportado do Cubic Timer. As colunas «Puzzle» e «Category» escolhem a categoria.$2"],
+[/^(\s*)FMC y multi-blind no se importan\.(\s*)$/,"$1FMC and multi-blind are not imported.$2","$1FMC e multi-blind não são importados.$2"],
 [/^(\s*)Importar desde Twisty Timer(\s*)$/,"$1Import from Twisty Timer$2","$1Importar do Twisty Timer$2"],
 [/^(\s*)En Twisty Timer: exportá el CSV\. Se usa la columna «Puzzle» para elegir la categoría\.(\s*)$/,"$1In Twisty Timer: export the CSV. The “Puzzle” column picks the event.$2","$1No Twisty Timer: exporte o CSV. A coluna «Puzzle» escolhe a categoria.$2"],
 [/^(\s*)Vas a hacer(\s*)$/,"$1You are going to do$2","$1Você vai fazer$2"],
@@ -4035,15 +4038,34 @@ function importCSV(text, forCat) {
   });
   touched.forEach(id => solvesOf(id).sort((a, b) => a.date - b.date)); save(); return { add, dup, bad, made };
 }
+/* Backup de Twisty Timer / Cubic Timer: CSV con «;» como separador, «"» para comillas y «\» para escapar (puede haber saltos de línea dentro de un campo). */
+function scvParse(t) {
+  const rows = []; let row = [], f = "", q = false, any = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === "\\" && i + 1 < t.length) { f += t[++i]; } else if (c === '"') q = false; else f += c; }
+    else if (c === '"') { q = true; any = true; }
+    else if (c === ";") { row.push(f); f = ""; any = true; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; if (any || f) { row.push(f); rows.push(row); } row = []; f = ""; any = false; }
+    else { f += c; any = true; }
+  }
+  if (any || f) { row.push(f); rows.push(row); } return rows;
+}
+/* Penalidad: texto (PLUS/DNF) o número 0/1/2 (1 = +2, 2 = DNF). En el formato numérico el tiempo guardado ya incluye los 2 s del +2. */
+function scvPen(raw, ms) {
+  const v = String(raw == null ? "" : raw).trim().toUpperCase();
+  if (/^\d+$/.test(v)) { const n = +v; return n === 1 ? { plus: 1, dnf: false, ms: ms > 2000 ? ms - 2000 : ms } : { plus: 0, dnf: n === 2, ms }; }
+  return { plus: v.includes("PLUS") ? 1 : 0, dnf: v.includes("DNF"), ms };
+}
 function importOther(text, cat) {
   const t = text.replace(/^\ufeff/, "").trim(), rows = [];
   if (t[0] === "{") {
     let j; try { j = JSON.parse(t); } catch (e) { return null; }
     Object.keys(j).filter(k => /^session\d+$/.test(k)).forEach(k => (Array.isArray(j[k]) ? j[k] : []).forEach(r => { if (!Array.isArray(r) || !Array.isArray(r[0])) return; const pen = +r[0][0], raw = +r[0][1]; rows.push({ ms: Math.round(raw), plus: pen === 2000 ? 1 : 0, dnf: pen < 0, date: (+r[3] || 0) * 1000, scr: String(r[1] || ""), cmt: String(r[2] || "") }); }));
   } else {
-    const ln = t.split(/\r?\n/).map(l => l.split(";").map(x => x.trim().replace(/^"|"$/g, ""))), h = (ln[0] || []).map(x => x.toLowerCase()), ix = n => h.findIndex(x => x.startsWith(n));
+    const ln = scvParse(t).map(r => r.map(x => x.trim())), h = (ln[0] || []).map(x => x.toLowerCase()), ix = n => h.findIndex(x => x.startsWith(n));
     if (ix("time(millis") < 0 || ix("date(millis") < 0) return null;
-    ln.slice(1).forEach(r => { if (r.length < 3) return; const pn = String(r[ix("penalty")] || "").toUpperCase(); rows.push({ ms: Math.round(+r[ix("time(millis")]), plus: pn.includes("PLUS") ? 1 : 0, dnf: pn.includes("DNF"), date: +r[ix("date(millis")], scr: ix("scramble") >= 0 ? r[ix("scramble")] || "" : "", cmt: ix("comment") >= 0 ? r[ix("comment")] || "" : "" }); });
+    ln.slice(1).forEach(r => { if (r.length < 3) return; const pz = scvPen(r[ix("penalty")], Math.round(+r[ix("time(millis")])); rows.push({ ms: pz.ms, plus: pz.plus, dnf: pz.dnf, date: +r[ix("date(millis")], scr: ix("scramble") >= 0 ? r[ix("scramble")] || "" : "", cmt: ix("comment") >= 0 ? r[ix("comment")] || "" : "" }); });
   }
   let add = 0, dup = 0, bad = 0; const S = solvesOf(cat.id);
   rows.forEach(r => {
@@ -4060,7 +4082,7 @@ const nz = x => String(x).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLow
 const ALIAS = { "3x3": "333", "3x3x3": "333", "333": "333", "333so": "333", "2x2": "222", "2x2x2": "222", "222": "222", "222so": "222", "4x4": "444", "4x4x4": "444", "444": "444", "444wca": "444", "5x5": "555", "5x5x5": "555", "555": "555", "555wca": "555", "6x6": "666", "6x6x6": "666", "666": "666", "666wca": "666", "7x7": "777", "7x7x7": "777", "777": "777", "777wca": "777",
   "oh": "333oh", "3x3oh": "333oh", "333oh": "333oh", "3x3onehanded": "333oh", "3x3unamano": "333oh", "3x3aunamano": "333oh", "onehanded": "333oh", "3x3bld": "333bf", "333bf": "333bf", "3x3blindfolded": "333bf", "3x3aciegas": "333bf", "bld": "333bf", "4x4bld": "444bf", "444bf": "444bf", "444bld": "444bf", "4x4aciegas": "444bf", "5x5bld": "555bf", "555bf": "555bf", "555bld": "555bf", "5x5aciegas": "555bf",
   "pyraminx": "pyra", "pyra": "pyra", "pyrso": "pyra", "skewb": "skewb", "skbso": "skewb", "skb": "skewb", "megaminx": "minx", "minx": "minx", "mgmp": "minx", "square1": "sq1", "sq1": "sq1", "sqrs": "sq1", "square-1": "sq1", "clock": "clock", "clkwca": "clock", "clk": "clock", "fto": "fto", "kilominx": "kilo" };
-const SKIPIMP = new Set(["333fm", "fmc", "333mbf", "multiblind", "mbld", "multibld"]);
+const SKIPIMP = new Set(["333fm", "333fmc", "fmc", "333mbf", "multiblind", "mbld", "multibld"]);
 function matchCat(name, scr) {
   const k = nz(name), by = c => allCats().find(c0 => c0.id === c);
   const own = allCats().find(c => nz(c.name) === k); if (own) return own;
@@ -4089,12 +4111,12 @@ function importFrom(text, src) {
       (Array.isArray(j[k]) ? j[k] : []).forEach(r => { if (!Array.isArray(r) || !Array.isArray(r[0])) return; const pen = +r[0][0], raw = +r[0][1]; push(nm, scr, { ms: Math.round(raw), plus: pen === 2000 ? 1 : 0, dnf: pen < 0, date: (+r[3] || 0) * 1000, scr: String(r[1] || ""), cmt: String(r[2] || "") }); });
     });
   } else {
-    const ln = t.split(/\r?\n/).map(l => l.split(";").map(x => x.trim().replace(/^"|"$/g, ""))), h = (ln[0] || []).map(x => x.toLowerCase()), ix = n => h.findIndex(x => x.startsWith(n));
+    const ln = scvParse(t).map(r => r.map(x => x.trim())), h = (ln[0] || []).map(x => x.toLowerCase()), ix = n => h.findIndex(x => x.startsWith(n));
     if (ix("time(millis") < 0 || ix("date(millis") < 0) return null;
     ln.slice(1).forEach(r => {
-      if (r.length < 3) return; const pn = String(r[ix("penalty")] || "").toUpperCase(), pz = ix("puzzle") >= 0 ? r[ix("puzzle")] : "", ct = ix("category") >= 0 ? r[ix("category")] : "";
+      if (r.length < 3) return; const pn = scvPen(r[ix("penalty")], Math.round(+r[ix("time(millis")])), pz = ix("puzzle") >= 0 ? r[ix("puzzle")] : "", ct = ix("category") >= 0 ? r[ix("category")] : "";
       const nm = pz ? (ct && !/^(normal|default|standard)?$/i.test(ct) ? pz + " " + ct : pz) : "Twisty";
-      push(nm, pz, { ms: Math.round(+r[ix("time(millis")]), plus: pn.includes("PLUS") ? 1 : 0, dnf: pn.includes("DNF"), date: +r[ix("date(millis")], scr: ix("scramble") >= 0 ? r[ix("scramble")] || "" : "", cmt: ix("comment") >= 0 ? r[ix("comment")] || "" : "" });
+      push(nm, pz, { ms: pn.ms, plus: pn.plus, dnf: pn.dnf, date: +r[ix("date(millis")], scr: ix("scramble") >= 0 ? r[ix("scramble")] || "" : "", cmt: ix("comment") >= 0 ? r[ix("comment")] || "" : "" });
     });
   }
   if (!groups.size) return null;
@@ -4107,23 +4129,24 @@ function importFrom(text, src) {
   });
   save(); return res;
 }
+const impName = src => src === "cstimer" ? "csTimer" : src === "cubic" ? "Cubic Timer" : "Twisty Timer";
 function openImport(src) {
-  const w = $("tmDlg"), nm = src === "cstimer" ? "csTimer" : "Twisty Timer"; w.classList.remove("hidden");
-  const how = src === "cstimer" ? "En csTimer: Exportar → «Exportar a archivo». Cada sesión va a la categoría con el mismo nombre." : "En Twisty Timer: exportá el CSV. Se usa la columna «Puzzle» para elegir la categoría.";
-  w.querySelector(".tmbox").innerHTML = `<h3>Importar desde ${nm}</h3><div class="meta">${how}</div><div class="meta"><b>Importante:</b> poné las sesiones con los nombres exactos de acá: 3x3, 2x2, 4x4, 5x5, 6x6, 7x7, 3x3 a una mano, 3x3 a ciegas, Clock, Megaminx, Pyraminx, Skewb, Square-1. Reconocemos variantes comunes (3x3x3, 3*3, OH, BLD), pero si una sesión tiene otro nombre se crea una categoría nueva con ese nombre. FMC y multi-blind no se importan.</div><div id="imRes" class="meta"></div><div class="row"><button id="imX">Cerrar</button><span style="flex:1"></span><button class="main" id="imGo">Elegir archivo…</button></div>`;
+  const w = $("tmDlg"), nm = impName(src); w.classList.remove("hidden");
+  const how = src === "cstimer" ? "En csTimer: Exportar → «Exportar a archivo». Cada sesión va a la categoría con el mismo nombre." : src === "cubic" ? "Elegí el archivo exportado desde Cubic Timer. Se usan las columnas «Puzzle» y «Category» para elegir la categoría." : "En Twisty Timer: exportá el CSV. Se usa la columna «Puzzle» para elegir la categoría.";
+  w.querySelector(".tmbox").innerHTML = `<h3>Importar desde ${nm}</h3><div class="meta">${how}</div>` + (src === "cstimer" ? `<div class="meta"><b>Importante:</b> poné las sesiones con los nombres exactos de acá: 3x3, 2x2, 4x4, 5x5, 6x6, 7x7, 3x3 a una mano, 3x3 a ciegas, Clock, Megaminx, Pyraminx, Skewb, Square-1. Reconocemos variantes comunes (3x3x3, 3*3, OH, BLD), pero si una sesión tiene otro nombre se crea una categoría nueva con ese nombre. FMC y multi-blind no se importan.</div>` : `<div class="meta">FMC y multi-blind no se importan.</div>`) + `<div id="imRes" class="meta"></div><div class="row"><button id="imX">Cerrar</button><span style="flex:1"></span><button class="main" id="imGo">Elegir archivo…</button></div>`;
   $("tmImFile").dataset.src = src; $("imX").onclick = () => w.classList.add("hidden");
   $("imGo").onclick = () => $("tmImFile").click();
 }
 function openImportOthers() {
   const w = $("tmDlg"); w.classList.remove("hidden");
-  w.querySelector(".tmbox").innerHTML = `<h3>Importar desde otro timer</h3><div class="meta">Elegí de qué timer vienen tus tiempos.</div><div class="row"><button class="main" id="ioTw">Twisty Timer</button></div><div class="row"><button id="ioX">Cancelar</button></div>`;
-  $("ioX").onclick = () => w.classList.add("hidden"); $("ioTw").onclick = () => openImport("twisty");
+  w.querySelector(".tmbox").innerHTML = `<h3>Importar desde otro timer</h3><div class="meta">Elegí de qué timer vienen tus tiempos.</div><div class="row"><button class="main" id="ioCu">Cubic Timer</button><button class="main" id="ioTw">Twisty Timer</button></div><div class="row"><button id="ioX">Cancelar</button></div>`;
+  $("ioX").onclick = () => w.classList.add("hidden"); $("ioTw").onclick = () => openImport("twisty"); $("ioCu").onclick = () => openImport("cubic");
 }
 $("tmImCs").onclick = () => openImport("cstimer"); $("tmImOt").onclick = openImportOthers;
 $("tmImFile").onchange = async e => {
   const f = e.target.files[0], src = e.target.dataset.src; e.target.value = ""; if (!f) return;
   const r = importFrom(await f.text(), src), box = $("imRes");
-  if (!r) { if (box) { box.style.color = "var(--warn)"; box.textContent = "No se pudo leer el archivo: no parece ser una exportación de " + (src === "cstimer" ? "csTimer" : "Twisty Timer") + "."; } return; }
+  if (!r) { if (box) { box.style.color = "var(--warn)"; box.textContent = "No se pudo leer el archivo: no parece ser una exportación de " + impName(src) + "."; } return; }
   renderGrid();
   if (box) { box.style.color = ""; box.innerHTML = `<b>${r.add} tiempos agregados</b> · ${r.dup} repetidos omitidos · ${r.bad} filas inválidas` + (r.skipped ? ` · ${r.skipped} omitidos (FMC / multi-blind)` : "") + "<br>" + r.cats.map(c => esc(c.name) + ": " + c.add + (c.isNew ? " (categoría nueva)" : "")).join("<br>"); }
 };
