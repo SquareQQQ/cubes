@@ -452,7 +452,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
   .tmst small{display:block;color:var(--muted);font-size:.72rem}.tmst b{font-size:1.15rem;font-variant-numeric:tabular-nums}
   .tmlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;margin-top:10px;max-height:420px;overflow:auto}
   .tmcell{padding:8px 4px;font-variant-numeric:tabular-nums}.cases li.dragging{opacity:.45}.cases li.dropT{outline:2px dashed var(--accent,#3cc24a);outline-offset:-2px}button.drag{cursor:grab;touch-action:none;letter-spacing:-2px}
-  .tmcell.sel{outline:2px solid var(--accent);outline-offset:-2px;background:color-mix(in srgb,var(--accent) 20%,var(--panel))}.tmrun.wk :is(#rm2,#rmDnf,#rmCm,#rmAdd,#rmDel,#rmPeek,#rmNew,#rmShare,#rmCmtBox){display:none!important}.wkrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.wkrow b{flex:1;min-width:110px}.tmcell.bad{color:var(--warn)}
+  .tmcell.sel{outline:2px solid var(--accent);outline-offset:-2px;background:color-mix(in srgb,var(--accent) 20%,var(--panel))}.tmrun.wk :is(#rmCm,#rmAdd,#rmDel,#rmPeek,#rmNew,#rmShare,#rmCmtBox){display:none!important}.wkrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.wkrow b{flex:1;min-width:110px}.tmcell.bad{color:var(--warn)}
   .tmbig{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tmbig button{flex:1 1 120px;padding:14px 10px;font-weight:700}
   @media (pointer:coarse){.kbdhint{display:none}}
   .tmrun .tmmid{overflow-y:auto;overflow-x:hidden}
@@ -927,8 +927,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
     <p class="meta">Elegí una categoría. Las mezclas son pre-generadas con TNoodle (el generador oficial de la WCA).</p>
     <div class="tmgrid" id="tmCats"></div>
     <div class="row" style="margin-top:12px"><button id="tmAdd">+ Nueva categoría</button><button id="tmCsvAll">Descargar todos los tiempos (CSV)</button><button id="tmCsvUpAll">Importar CSV (Square-Q)</button><button id="tmImCs">Desde csTimer</button><button id="tmImOt">Otros ▾</button><input type="file" id="tmCsvFileAll" accept=".csv,text/csv" class="hidden"><input type="file" id="tmImFile" accept=".json,.csv,.txt,text/*,application/json" class="hidden"></div>
-    <section class="panel" id="tmWk" style="margin-top:14px"></section>
-    <section class="panel hidden" id="tmAddBox">
+    <section class="panel hidden" id="tmAddBox" style="margin-top:12px">
       <label>Nombre <input id="tmName" maxlength="30" placeholder="Ej: 3x3 con una mano izquierda"></label>
       <label>Imagen (opcional) <input type="file" id="tmFile" accept="image/*"></label> <span class="meta" id="tmImgOk"></span>
       <label>Mezclas de <select id="tmPool"></select></label> <button class="small" id="tmPoolAdd" type="button">+ Agregar</button>
@@ -936,6 +935,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
       <div class="meta">Podés agregar varios puzzles (por ejemplo 2x2, 3x3, 4x4): cada solve te da una mezcla de cada uno, con flechitas para pasar de una a otra. Si no agregás ninguno, la categoría no usa mezclas.</div>
       <div class="row"><button class="main" id="tmSaveCat">Crear</button><button id="tmCancel">Cancelar</button></div>
     </section>
+    <section class="panel" id="tmWk" style="margin-top:14px"></section>
   </div>
   <div id="tmCat" class="hidden">
     <a href="#timer" data-go="timer" class="fmckeep" style="font-size:.9rem;color:var(--muted)">← Categorías</a>
@@ -1119,25 +1119,25 @@ function render() {
   if (!T.items.length) R.append(el("p", "meta", x.empty));
   const types = [...new Set(T.items.map(i => i.type))]; if (ui.f && !types.includes(ui.f)) ui.f = "";
   if (types.length > 1) { const sel = el("select"); sel.setAttribute("aria-label", "Filtro"); sel.append(new Option(({ es: "Todos", en: "All", pt: "Todos" })[lg()] || "Todos", "")); types.forEach(k => sel.append(new Option((ICON[k] || "🗑") + " " + (x.ty[k] || k), k))); sel.value = ui.f || ""; sel.onchange = () => { ui.f = sel.value; render(); }; R.append(sel); }
-  const LL = (es, en, pt) => ({ en, pt })[lg()] || es, nfq = z => String(z).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), qn = nfq(ui.q || ""); ui.sel = ui.sel || new Set();
+  const LL = (es, en, pt) => ({ en, pt })[lg()] || es, nfq = z => String(z).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), qn = nfq(ui.q || ""); ui.sel = ui.sel || new Set(); { const ids = new Set(T.items.map(i => i.id)); [...ui.sel].forEach(i => { if (!ids.has(i)) ui.sel.delete(i); }); if (!T.items.length) ui.selMode = false; }
   if (T.items.length > 1) { const sr = document.createElement("input"); sr.type = "search"; sr.id = "trQ"; sr.value = ui.q || ""; sr.placeholder = LL("Buscar en la papelera…", "Search the trash…", "Buscar na lixeira…"); sr.setAttribute("aria-label", sr.placeholder); sr.style.cssText = "width:100%;max-width:420px;display:block;margin:6px 0"; sr.oninput = () => { ui.q = sr.value; const p = sr.selectionStart; render(); const n = $("trQ"); if (n) { n.focus(); n.setSelectionRange(p, p); } }; R.append(sr); }
   const vis0 = ui.f ? T.items.filter(i => i.type === ui.f) : T.items, vis = qn ? vis0.filter(i => nfq([i.name, x.ty[i.type] || i.type, detail(i)].join(" ")).includes(qn)) : vis0;
   if (qn && !vis.length) R.append(el("p", "meta", LL("Nada coincide con la búsqueda.", "Nothing matches your search.", "Nada corresponde à busca.")));
-  if (vis.length > 1 || ui.selMode) {
+  const arm = (key, label, fn, cls) => { const b = el("button", cls || "small", ui.arm === key ? x.sure : label); b.onclick = () => { if (ui.arm === key) { fn(); } else { ui.arm = key; render(); setTimeout(() => { if (ui.arm === key) { ui.arm = ""; render(); } }, 4000); } }; return b; };
+  if (vis.length > 1 || ui.selMode || T.items.length) {
     const br = el("div", "row"), sb = el("button", "small", ui.selMode ? LL("Cancelar selección", "Cancel selection", "Cancelar seleção") : LL("Seleccionar varios", "Select several", "Selecionar vários")); sb.onclick = () => { ui.selMode = !ui.selMode; ui.sel = new Set(); render(); }; br.append(sb);
     if (ui.selMode) { const all = el("button", "small", LL("Seleccionar todo", "Select all", "Selecionar tudo")); all.onclick = () => { vis.forEach(i => ui.sel.add(i.id)); render(); };
       const rs = el("button", "main small", LL("Restaurar seleccionados", "Restore selected", "Restaurar selecionados") + " (" + ui.sel.size + ")"); rs.disabled = !ui.sel.size; rs.onclick = () => restoreMany([...ui.sel]); br.append(all, rs); }
+    if (T.items.length) br.append(arm("all", ui.f ? x.clear + " · " + (x.ty[ui.f] || ui.f) : x.clear, () => { T.items = ui.f ? T.items.filter(i => i.type !== ui.f) : []; ui.sel = new Set(); ui.selMode = false; save(); ui.arm = ""; render(); link(); }, "small err"));
     R.append(br);
   }
-  const arm = (key, label, fn, cls) => { const b = el("button", cls || "small", ui.arm === key ? x.sure : label); b.onclick = () => { if (ui.arm === key) { fn(); } else { ui.arm = key; render(); setTimeout(() => { if (ui.arm === key) { ui.arm = ""; render(); } }, 4000); } }; return b; };
   vis.forEach(it => {
     const p = el("section", "panel"), d = Math.max(1, Math.ceil((MS - (Date.now() - it.ts)) / 864e5));
     p.append(el("div", "meta", `${ICON[it.type] || "🗑"} ${x.ty[it.type] || it.type}`), el("b", null, it.name || "—"), el("div", "meta", detail(it)), el("div", "meta", `${x.ago(Math.round((Date.now() - it.ts) / 6e4))} · ${x.left(d)}`));
     if (ui.selMode) { const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = ui.sel.has(it.id); cb.setAttribute("aria-label", LL("Seleccionar", "Select", "Selecionar")); cb.onchange = () => { cb.checked ? ui.sel.add(it.id) : ui.sel.delete(it.id); render(); }; p.prepend(cb); }
     const r = el("div", "row"), b = el("button", "main", x.restore); b.onclick = () => restore(it);
-    r.append(b, arm("f" + it.id, x.forever, () => { T.items = T.items.filter(z => z.id !== it.id); save(); ui.arm = ""; render(); link(); })); p.append(r); R.append(p);
+    r.append(b, arm("f" + it.id, x.forever, () => { T.items = T.items.filter(z => z.id !== it.id); ui.sel.delete(it.id); save(); ui.arm = ""; render(); link(); })); p.append(r); R.append(p);
   });
-  if (T.items.length) { const r = el("div", "row"); r.append(arm("all", ui.f ? x.clear + " · " + (x.ty[ui.f] || ui.f) : x.clear, () => { T.items = ui.f ? T.items.filter(i => i.type !== ui.f) : []; save(); ui.arm = ""; render(); link(); }, "small err")); R.append(r); }
 }
 window.sqTrashUI = { route(name) { if (name !== "trash") return; ui.msg = ""; ui.arm = ""; render(); scrollTo(0, 0); }, setLang() { link(); applyA11yLang(); renderToday(); if (window.sqView === "trash") render(); } };
 
@@ -2742,7 +2742,7 @@ try { if (localStorage.getItem("squareq_pc_open") === "1") pcOpen(true); } catch
 ["DNF por inspección (más de 17 s)","DNF from inspection (over 17 s)","DNF por inspeção (mais de 17 s)"],["+2 por inspección (más de 15 s)","+2 from inspection (over 15 s)","+2 por inspeção (mais de 15 s)"],
 ["Elegí una categoría. Las mezclas son pre-generadas con TNoodle (el generador oficial de la WCA).","Pick a category. Scrambles are pre-generated with TNoodle (the official WCA scramble program).","Escolha uma categoria. Os embaralhamentos são pré-gerados com o TNoodle (o gerador oficial da WCA)."],
 ["+ Nueva categoría","+ New category","+ Nova categoria"],["Nombre","Name","Nome"],["Ej: 3x3 con una mano izquierda","E.g. 3x3 left-handed","Ex.: 3x3 com a mão esquerda"],["Imagen (opcional)","Image (optional)","Imagem (opcional)"],
-["Mezclas de","Scrambles from","Embaralhamentos de"],["Sin mezcla","No scramble","Sem embaralhamento"],["← Categorías","← Categories","← Categorias"],["Otros promedios…","Other averages…","Outras médias…"],
+["Mezclas de","Scrambles from","Embaralhamentos de"],["Sin mezcla","No scramble","Sem embaralhamento"],["Solo podés agregar una penalización, no quitarla.","You can only add a penalty, not remove it.","Você só pode adicionar uma penalidade, não removê-la."],["Tocá un tiempo para marcarlo como +2 o DNF. Solo se puede agregar una penalización, no quitarla.","Tap a time to mark it as +2 or DNF. A penalty can only be added, not removed.","Toque em um tempo para marcá-lo como +2 ou DNF. Só é possível adicionar uma penalidade, não removê-la."],["¿Marcar este tiempo como +2? No se puede deshacer.","Mark this time as +2? This can’t be undone.","Marcar este tempo como +2? Isso não pode ser desfeito."],["¿Marcar este tiempo como DNF? No se puede deshacer.","Mark this time as DNF? This can’t be undone.","Marcar este tempo como DNF? Isso não pode ser desfeito."],["Revisar","Review","Revisar"],["Volver","Back","Voltar"],["«Sin mezcla» no se puede combinar con otros puzzles: borrá los otros primero.","“No scramble” can’t be combined with other puzzles: remove the others first.","«Sem embaralhamento» não pode ser combinado com outros puzzles: apague os outros primeiro."],["Borrá «Sin mezcla» antes de agregar un puzzle.","Remove “No scramble” before adding a puzzle.","Apague «Sem embaralhamento» antes de adicionar um puzzle."],["← Categorías","← Categories","← Categorias"],["Otros promedios…","Other averages…","Outras médias…"],
 ["ao (sin mejor ni peor)","ao (dropping best and worst)","ao (sem melhor e pior)"],["mo (media de todos)","mo (mean of all)","mo (média de todos)"],["Empezar","Start","Começar"],["Últimos","Last","Últimos"],["días","days","dias"],["Orden","Sort","Ordem"],
 ["Más recientes","Newest first","Mais recentes"],["Más rápidos primero","Fastest first","Mais rápidos primeiro"],["Más lentos primero","Slowest first","Mais lentos primeiro"],["Más antiguos","Oldest first","Mais antigos"],
 ["Borrar categoría","Delete category","Apagar categoria"],["¿Seguro? Se borran sus tiempos","Sure? Its times will be deleted","Tem certeza? Os tempos serão apagados"],["✕ Salir","✕ Exit","✕ Sair"],["Inspección: sí","Inspection: on","Inspeção: sim"],["Inspección: no","Inspection: off","Inspeção: não"],
@@ -3618,14 +3618,48 @@ function wkConfirm(c) {
 const wkLast = () => { const a = wkAtt(R.cat.shadowOf); return a[a.length - 1]; };
 function wkTrack(s) { const a = wkLast(); if (a) a.ids.push(s.id); }
 function wkFinish(aborted) {
-  const a = wkLast(); if (!a) return; const S = solvesOf(R.cat.id), L = a.ids.map(i => S.find(x => x.id === i)).filter(Boolean), v = L.map(eff).filter(x => x < Infinity), m = !aborted && L.length >= 5 ? avgOf(L, "ao") : Infinity;
-  a.done = true; a.aborted = !!aborted; a.single = v.length ? Math.round(Math.min.apply(null, v)) : null; a.avg = m === Infinity ? null : Math.round(m); a.date = Date.now(); save();
+  const a = wkLast(); if (!a) return; a.done = true; a.aborted = !!aborted; wkCalc(a); a.date = Date.now(); save();
+}
+function wkCalc(a, cid) {
+  const S = solvesOf(cid || R.cat.id), L = a.ids.map(i => S.find(x => x.id === i)).filter(Boolean), v = L.map(eff).filter(x => x < Infinity), m = !a.aborted && L.length >= 5 ? avgOf(L, "ao") : Infinity;
+  a.single = v.length ? Math.round(Math.min.apply(null, v)) : null; a.avg = m === Infinity ? null : Math.round(m);
+}
+/* +2 / DNF en el torneo: solo sobre la última solve, alternan (no se acumulan) y no pueden quitar una penalización de inspección */
+function wkPen(k) {
+  if (!R.last || R.phase === "running") return;
+  editLast(s => { const i = s.insp || {}; if (k === "plus") { if (i.plus) return; s.plus = s.plus ? 0 : 1; } else { if (i.dnf) return; s.dnf = !s.dnf; } });
+  const a = wkLast(); if (a && a.done) { wkCalc(a); save(); }
+}
+/* Marcar +2 / DNF sobre cualquier solve del torneo (también de intentos ya terminados). Solo se puede AGREGAR una penalización, nunca quitarla. */
+function wkApply(base, s, k) {
+  if (k === "plus") { if (s.plus) return false; s.plus = 1; } else { if (s.dnf) return false; s.dnf = true; }
+  const cid = "w_" + base; save(); recomputeAvgs(cid); wkAtt(base).filter(a => a.done && a.ids.includes(s.id)).forEach(a => wkCalc(a, cid)); save();
+  if (R.open && R.weekly && R.cat && R.cat.id === cid) { showLast(); if (R.rec && R.sess.length >= R.n) drawResult(); renderSide(); renderRec(); }
+  return true;
+}
+function wkSolveDlg(base, s, back) {
+  const w = $("tmDlg"); w.classList.remove("hidden");
+  const draw = () => {
+    w.querySelector(".tmbox").innerHTML = `<h3>${fmt(s.ms, s.plus, s.dnf)}${s.plus ? ` <small>(${fmt(s.ms)} + 2s)</small>` : ""}</h3><div class="meta">${new Date(s.date).toLocaleString()}</div><div class="meta">Solo podés agregar una penalización, no quitarla.</div><div class="row"><button id="wp"${s.plus || s.dnf ? " disabled" : ""}>+2</button><button id="wd"${s.dnf ? " disabled" : ""}>DNF</button></div><div class="row"><span style="flex:1"></span><button class="main" id="wc">${back ? "Volver" : "Cerrar"}</button></div>`;
+    const go = (k, q) => { const t = window.sqTr ? window.sqTr(q) : q; if (!confirm(t)) return; if (wkApply(base, s, k)) draw(); };
+    $("wp").onclick = () => go("plus", "¿Marcar este tiempo como +2? No se puede deshacer.");
+    $("wd").onclick = () => go("dnf", "¿Marcar este tiempo como DNF? No se puede deshacer.");
+    $("wc").onclick = () => { if (back) back(); else w.classList.add("hidden"); };
+  };
+  draw();
+}
+function openWkAttempts(c) {
+  const w = $("tmDlg"); w.classList.remove("hidden"); const cid = "w_" + c.id, S = solvesOf(cid), A = wkAtt(c.id).filter(a => a.done).slice().reverse();
+  w.querySelector(".tmbox").innerHTML = `<h3>${esc(c.name)}</h3><div class="meta">Tocá un tiempo para marcarlo como +2 o DNF. Solo se puede agregar una penalización, no quitarla.</div><div style="max-height:55vh;overflow:auto">` + A.map((a, ai) => `<div class="wkrow" style="display:block"><div class="meta">${new Date(a.date || a.start).toLocaleDateString()} · ao5 <b>${a.avg != null ? fmt(a.avg) : "DNF"}</b></div><div class="row">` + a.ids.map(i => S.find(x => x.id === i)).filter(Boolean).map(x => `<button class="small" data-s="${x.id}" data-a="${ai}">${fmt(x.ms, x.plus, x.dnf)}</button>`).join("") + `</div></div>`).join("") + `</div><div class="row"><button class="main" id="wkAX">Volver</button></div>`;
+  $("wkAX").onclick = openWkRecords;
+  w.querySelectorAll("[data-s]").forEach(b => { b.onclick = () => { const x = S.find(z => z.id === b.dataset.s); if (x) wkSolveDlg(c.id, x, () => openWkAttempts(c)); }; });
 }
 function openWkRecords() {
   const w = $("tmDlg"); w.classList.remove("hidden");
-  const rows = wkCats().map(c => { const A = wkAtt(c.id).filter(a => a.done); if (!A.length) return ""; const ba = A.filter(a => a.avg != null).sort((a, b) => a.avg - b.avg)[0], bs = A.filter(a => a.single != null).sort((a, b) => a.single - b.single)[0]; return `<tr><td>${esc(c.name)}</td><td>${ba ? fmt(ba.avg) : "DNF"}</td><td>${bs ? fmt(bs.single) : "—"}</td><td>${A.length}</td></tr>`; }).join("");
-  w.querySelector(".tmbox").innerHTML = `<h3>Mis récords del torneo semanal</h3>` + (rows ? `<div style="overflow:auto;max-height:55vh"><table style="width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums"><tr><th align="left">Categoría</th><th align="left">Mejor ao5</th><th align="left">Mejor single</th><th align="left">Intentos</th></tr>${rows}</table></div>` : `<div class="meta">Todavía no hiciste ningún torneo semanal.</div>`) + `<div class="row"><button class="main" id="wkRX">Cerrar</button></div>`;
+  const rows = wkCats().map(c => { const A = wkAtt(c.id).filter(a => a.done); if (!A.length) return ""; const ba = A.filter(a => a.avg != null).sort((a, b) => a.avg - b.avg)[0], bs = A.filter(a => a.single != null).sort((a, b) => a.single - b.single)[0]; return `<tr><td>${esc(c.name)}</td><td>${ba ? fmt(ba.avg) : "DNF"}</td><td>${bs ? fmt(bs.single) : "—"}</td><td>${A.length}</td><td><button class="small" data-wr="${c.id}">Revisar</button></td></tr>`; }).join("");
+  w.querySelector(".tmbox").innerHTML = `<h3>Mis récords del torneo semanal</h3>` + (rows ? `<div style="overflow:auto;max-height:55vh"><table style="width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums"><tr><th align="left">Categoría</th><th align="left">Mejor ao5</th><th align="left">Mejor single</th><th align="left">Intentos</th><th></th></tr>${rows}</table></div>` : `<div class="meta">Todavía no hiciste ningún torneo semanal.</div>`) + `<div class="row"><button class="main" id="wkRX">Cerrar</button></div>`;
   $("wkRX").onclick = () => w.classList.add("hidden");
+  w.querySelectorAll("[data-wr]").forEach(b => { b.onclick = () => openWkAttempts(wkCats().find(c => c.id === b.dataset.wr)); });
 }
 function renderGrid() {
   const box = $("tmCats"); box.innerHTML = "";
@@ -4104,7 +4138,7 @@ function renderScrBox(box, comps, parts, idx, onMove) {
   box.querySelectorAll("button[data-d]").forEach(b => { b.onclick = () => onMove((idx + +b.dataset.d + n) % n); });
 }
 function openDlg(s) {
-  if (R.open && R.weekly) return;
+  if (R.open && R.weekly) { wkSolveDlg(R.cat.shadowOf, s, null); return; }
   const c = cur || {}, w = $("tmDlg"); w.classList.remove("hidden"); const comps = compsOf(c), parts = (s.scramble || "").split("\n").filter(Boolean);
   const draw = () => {
     w.querySelector(".tmbox").innerHTML = `<h3>${fmt(s.ms, s.plus, s.dnf)}${s.plus ? ` <small>(${fmt(s.ms)} + ${2 * s.plus}s)</small>` : ""}</h3>
@@ -4349,15 +4383,21 @@ function recomputeAvgs(id) {
 }
 
 /* ---- Alta de categorías ---- */
-$("tmAdd").onclick = () => { $("tmAddBox").classList.toggle("hidden"); };
-$("tmCancel").onclick = () => { $("tmAddBox").classList.add("hidden"); };
-$("tmPool").innerHTML = Object.entries(POOLS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("") + Object.entries(EXTRA).map(([k, v]) => `<option value="${k}">${v} (no oficial)</option>`).join("");
-let newPools = [];
+$("tmAdd").onclick = () => { const b = $("tmAddBox"); b.classList.toggle("hidden"); if (!b.classList.contains("hidden")) { $("tmPool").value = ""; b.scrollIntoView({ block: "nearest" }); } };
+$("tmCancel").onclick = () => { $("tmAddBox").classList.add("hidden"); newPools = []; newNone = false; $("tmPool").value = ""; drawChips(); };
+$("tmPool").innerHTML = `<option value="">Sin mezcla</option>` + Object.entries(POOLS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("") + Object.entries(EXTRA).map(([k, v]) => `<option value="${k}">${v} (no oficial)</option>`).join("");
+let newPools = [], newNone = false;
 function drawChips() {
   const box = $("tmChips"); box.innerHTML = "";
+  if (newNone) { const b = el("button", "small"); b.append(el("span", null, "Sin mezcla"), el("span", null, " ✕")); b.onclick = () => { newNone = false; drawChips(); }; box.appendChild(b); }
   newPools.forEach((p, i) => { const b = el("button", "small", (POOLNAME[p] || p) + " ✕"); b.onclick = () => { newPools.splice(i, 1); drawChips(); }; box.appendChild(b); });
 }
-$("tmPoolAdd").onclick = () => { if (newPools.length < 12) { newPools.push($("tmPool").value); drawChips(); } };
+$("tmPoolAdd").onclick = () => {
+  const v = $("tmPool").value;
+  if (!v) { if (newPools.length) { toast("«Sin mezcla» no se puede combinar con otros puzzles: borrá los otros primero."); return; } newNone = true; drawChips(); return; }
+  if (newNone) { toast("Borrá «Sin mezcla» antes de agregar un puzzle."); return; }
+  if (newPools.length < 12) { newPools.push(v); $("tmPool").value = ""; drawChips(); }
+};
 let newImg = "";
 $("tmFile").onchange = e => {
   const f = e.target.files[0]; if (!f) return; const r = new FileReader();
@@ -4367,7 +4407,8 @@ $("tmFile").onchange = e => {
 };
 $("tmSaveCat").onclick = () => {
   const name = $("tmName").value.trim(); if (!name) { toast("Escribí un nombre."); return; }
-  const c = { id: "c_" + uid(), name, pool: newPools[0] || "", pools: newPools.slice(), img: newImg }; D.cats.push(c); save(); newPools = []; drawChips();
+  const sv = $("tmPool").value; if (sv && !newNone && !newPools.includes(sv) && newPools.length < 12) newPools.push(sv);   /* eligió un puzzle y no tocó Agregar: se toma igual */
+  const c = { id: "c_" + uid(), name, pool: newPools[0] || "", pools: newPools.slice(), img: newImg }; D.cats.push(c); save(); newPools = []; newNone = false; $("tmPool").value = ""; drawChips();
   $("tmName").value = ""; $("tmFile").value = ""; $("tmImgOk").textContent = ""; newImg = ""; $("tmAddBox").classList.add("hidden"); renderGrid();
 };
 let delArm = false;
@@ -4505,7 +4546,7 @@ function startSolve(now, fromStack) {
 function finish(ms, manual) {
   cancelAnimationFrame(R.raf); delSeq++; const c = R.cat, S = solvesOf(c.id), prev = S.map(eff).filter(x => x < Infinity);
   const note = manual ? "" : R.dnf ? `DNF por inspección (más de ${inspLen() + 2} s)` : R.pen ? `+2 por inspección (más de ${inspLen()} s)` : "";
-  const s = { id: uid(), ms: Math.round(ms), plus: R.pen, dnf: R.dnf, date: Date.now(), scramble: R.scr, comment: R.pend || "" }; if (manual) s.manual = true; R.pend = ""; S.push(s); if (R.weekly) wkTrack(s); save();
+  const s = { id: uid(), ms: Math.round(ms), plus: R.pen, dnf: R.dnf, date: Date.now(), scramble: R.scr, comment: R.pend || "" }; if (R.weekly && (R.pen || R.dnf)) s.insp = { plus: R.pen, dnf: R.dnf }; if (manual) s.manual = true; R.pend = ""; S.push(s); if (R.weekly) wkTrack(s); save();
   R.sess.push(s); R.last = s; R.phase = "idle"; $("tmRun").classList.remove("tmfocus"); R.cool = performance.now() + 450; R.pen = 0; R.dnf = false;
   R.pbMsg = !s.dnf && prev.length && eff(s) < sqMin(prev) ? "🎉 ¡PB single!" : "";
   if (R.mode !== "avg") {   /* en Single cuenta cualquier grupo de n solves seguidas: avisa si la que acabás de hacer cierra el mejor */
@@ -4549,8 +4590,8 @@ function afterEdit() {
   showLast(); updProg(); renderSide(); renderRec(); cmtSync(); if (R.rec && !$("rmRes").classList.contains("hidden")) drawResult();
 }
 function editLast(fn) { if (!R.last || R.phase === "running") return; fn(R.last); save(); recomputeAvgs(R.cat.id); showLast(); if (R.rec && R.sess.length >= R.n) drawResult(); renderSide(); renderRec(); }
-$("rm2").onclick = () => editLast(s => { s.plus = (s.plus || 0) + 1; });
-$("rmDnf").onclick = () => editLast(s => { s.dnf = !s.dnf; });
+$("rm2").onclick = () => R.weekly ? wkPen("plus") : editLast(s => { s.plus = (s.plus || 0) + 1; });
+$("rmDnf").onclick = () => R.weekly ? wkPen("dnf") : editLast(s => { s.dnf = !s.dnf; });
 $("rmCm").onclick = () => { const b = $("rmCmtBox");   /* sin resolución previa: el comentario queda para la próxima */ b.classList.toggle("hidden"); if (!b.classList.contains("hidden")) $("rmCmt").focus(); };
 $("rmCmt").oninput = e => { if (R.last) { R.last.comment = e.target.value; save(); renderSide(); } else R.pend = e.target.value; };
 $("rmDel").onclick = () => {
