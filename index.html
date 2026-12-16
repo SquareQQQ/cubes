@@ -23,6 +23,9 @@ window.sqImgPass=function(items,save,max,q,minLen){max=max||480;q=q||.62;minLen=
   addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ip = e; });
   /* Contador de eventos (GoatCounter). Si el script de estadísticas no cargó (adblock, offline), no pasa nada. */
   window.sqCount = function (name) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (x) {} };
+  /* La app instalada (PWA) casi nunca se recarga: se cuenta una visita cada vez que vuelve a primer plano después de 30 min */
+  var lastSeen = Date.now();
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState !== "visible") return; var n = Date.now(); if (n - lastSeen > 30 * 60 * 1000) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "/reapertura", title: "reapertura" }); } catch (x) {} } lastSeen = n; });
   addEventListener("appinstalled", function () { ip = null; window.sqCount("app-instalada"); });
   /* clicks al sponsor (logo y botón) y al botón de descargar/instalar; delegado, funciona aunque los elementos se dibujen después */
   function track(e) {
@@ -452,7 +455,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
   .tmst small{display:block;color:var(--muted);font-size:.72rem}.tmst b{font-size:1.15rem;font-variant-numeric:tabular-nums}
   .tmlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;margin-top:10px;max-height:420px;overflow:auto}
   .tmcell{padding:8px 4px;font-variant-numeric:tabular-nums}.cases li.dragging{opacity:.45}.cases li.dropT{outline:2px dashed var(--accent,#3cc24a);outline-offset:-2px}button.drag{cursor:grab;touch-action:none;letter-spacing:-2px}
-  .tmcell.sel{outline:2px solid var(--accent);outline-offset:-2px;background:color-mix(in srgb,var(--accent) 20%,var(--panel))}.tmrun.wk :is(#rmCm,#rmAdd,#rmDel,#rmPeek,#rmNew,#rmShare,#rmCmtBox){display:none!important}.wkrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.wkrow b{flex:1;min-width:110px}.tmcell.bad{color:var(--warn)}.stkwrap{position:relative}.stkmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:240px;display:flex;flex-direction:column;gap:4px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.35)}.stkmenu.hidden{display:none}.stkmenu button{text-align:left;width:100%}.stkmenu .stkh{padding:4px 8px;font-size:.8rem;opacity:.7}
+  .tmcell.sel{outline:2px solid var(--accent);outline-offset:-2px;background:color-mix(in srgb,var(--accent) 20%,var(--panel))}.tmrun.wk :is(#rmCm,#rmAdd,#rmDel,#rmPeek,#rmNew,#rmShare,#rmCmtBox){display:none!important}.wkrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.wkrow b{flex:1;min-width:110px}.tmcell.bad{color:var(--warn)}.tmrun.hscr #rmPrev{visibility:hidden}.stkwrap{position:relative}.stkmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:240px;display:flex;flex-direction:column;gap:4px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.35)}.stkmenu.hidden{display:none}.stkmenu button{text-align:left;width:100%}.stkmenu .stkh{padding:4px 8px;font-size:.8rem;opacity:.7}
   .tmbig{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tmbig button{flex:1 1 120px;padding:14px 10px;font-weight:700}
   @media (pointer:coarse){.kbdhint{display:none}}
   .tmrun .tmmid{overflow-y:auto;overflow-x:hidden}
@@ -1029,7 +1032,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
 
 <div id="tmDlg" class="tmov hidden"><div class="tmbox"></div></div>
 <div id="tmRun" class="tmrun hidden">
-  <div class="tmtop"><button id="rmExit">✕ Salir</button><b id="rmTitle"></b><span class="meta" id="rmProg"></span><span style="flex:1"></span><button id="rmPeek" class="hidden"></button><button id="rmInsp"></button><span class="stkwrap"><button id="rmStack" aria-haspopup="menu" aria-expanded="false" aria-pressed="false">Tipos de stackmat ▾</button><div id="rmStkMenu" class="stkmenu hidden" role="menu"></div></span></div>
+  <div class="tmtop"><button id="rmExit">✕ Salir</button><b id="rmTitle"></b><span class="meta" id="rmProg"></span><span style="flex:1"></span><button id="rmPeek" class="hidden"></button><button id="rmHideScr" aria-pressed="false">Ocultar mezcla</button><button id="rmInsp"></button><span class="stkwrap"><button id="rmStack" aria-haspopup="menu" aria-expanded="false" aria-pressed="false">Tipos de stackmat ▾</button><div id="rmStkMenu" class="stkmenu hidden" role="menu"></div></span></div>
   <div class="tmbody">
     <div class="tmmid"><div class="tmrbar"><div id="rmRec" class="tmrec"></div><div class="meta tmstk" id="rmStk" role="status" aria-live="polite"></div></div><div id="rmScr" class="tmscr"></div><div class="meta" id="rmSrc"></div><button id="rmIbox" class="tmibox"></button><div id="rmRes" class="panel hidden"><div id="rmResT"></div><div class="row" style="justify-content:center"><button class="main" id="rmNew"></button><button id="rmExit2">Salir</button></div></div><div id="rmTime" class="tmtime">0.00</div><div class="meta" id="rmMsg" role="status" aria-live="polite"></div><div id="rmPeekBox" class="tmpeek hidden"></div></div>
     <aside class="tmside"><div id="rmPrev"></div><div class="meta" id="rmSideT"></div><div id="rmSide" class="tmsidelist"></div></aside>
@@ -1311,6 +1314,8 @@ function expand(node, out = []) {
   return out;
 }
 const invTok = t => t.endsWith("'") ? t.slice(0, -1) : /2$/.test(t) ? t : t + "'";   // R' -> R ; R2 -> R2
+/* Megaminx: el giro "2" son 144° (no 180°), así que R2 se invierte a R2' y R2' a R2 (a diferencia de un cubo, donde R2 queda igual) */
+const invMega = t => t.endsWith("'") ? t.slice(0, -1) : t + "'";
 const invGeneric = text => expand(parseSeq(text)).reverse().map(invTok).join(" ");
 
 const SUF = "(?:2'|2|')?";
@@ -1337,7 +1342,7 @@ const CATS = {
     help: "Mayúsculas U L R B: giran la punta y la capa (120°). Minúsculas u l r b: solo la punta. ' = antihorario. No existen los giros dobles (2)." },
   "mega": { name: "Megaminx", short: "Megaminx",
     valid: t => /^(?:[RD](?:\+\+|--)|U'?)$/.test(t) || /^(?:U|F|R|L|BL|BR|DR|DL|DBL|DBR|B|D)(?:2'|2|')?$/.test(t) || /^[xyz](?:2'|2|')?$/.test(t) || /^\[[urflbd]\](?:2'|2|')?$/.test(t),
-    inv: text => expand(parseSeq(text)).reverse().map(t => t === "R++" ? "R--" : t === "R--" ? "R++" : t === "D++" ? "D--" : t === "D--" ? "D++" : invTok(t)).join(" "),
+    inv: text => expand(parseSeq(text)).reverse().map(t => t === "R++" ? "R--" : t === "R--" ? "R++" : t === "D++" ? "D--" : t === "D--" ? "D++" : invMega(t)).join(" "),
     help: "Scrambles WCA: R++ R-- D++ D-- U U'. En algoritmos se usan caras: U F R L BL BR DR DL DBL DBR B D (con ' o 2), rotaciones x y z y rotaciones entre corchetes como [u]. Inverso: ++ pasa a -- y viceversa." },
   "skewb": { name: "Skewb", short: "Skewb",
     valid: t => /^[UFRLBufrlb]'?$/.test(t) || /^[xyz](?:2'|2|')?$/.test(t),
@@ -1659,7 +1664,7 @@ function next() {
 
 const AUFCATS = new Set(["333", "222", "444", "555", "666", "777", "mega", "pyra", "fto"]);
 function shownScr(c) { return [cur && cur.pre, base(c), cur && cur.post].filter(Boolean).join(" "); }
-function solText(c) { if (!c.alg) return ""; return [cur && cur.post && invTok(cur.post), c.alg, cur && cur.pre && invTok(cur.pre)].filter(Boolean).join(" "); }
+function solText(c) { if (!c.alg) return ""; return [cur && cur.post && invertText(cur.post, curCat()), c.alg, cur && cur.pre && invertText(cur.pre, curCat())].filter(Boolean).join(" "); }
 function startSolve() {
   cur.phase = "solving"; startT(ctm); document.body.classList.add("solving");
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -2745,7 +2750,7 @@ try { if (localStorage.getItem("squareq_pc_open") === "1") pcOpen(true); } catch
 ["DNF por inspección (más de 17 s)","DNF from inspection (over 17 s)","DNF por inspeção (mais de 17 s)"],["+2 por inspección (más de 15 s)","+2 from inspection (over 15 s)","+2 por inspeção (mais de 15 s)"],
 ["Elegí una categoría. Las mezclas son pre-generadas con TNoodle (el generador oficial de la WCA).","Pick a category. Scrambles are pre-generated with TNoodle (the official WCA scramble program).","Escolha uma categoria. Os embaralhamentos são pré-gerados com o TNoodle (o gerador oficial da WCA)."],
 ["+ Nueva categoría","+ New category","+ Nova categoria"],["Nombre","Name","Nome"],["Ej: 3x3 con una mano izquierda","E.g. 3x3 left-handed","Ex.: 3x3 com a mão esquerda"],["Imagen (opcional)","Image (optional)","Imagem (opcional)"],
-["Mezclas de","Scrambles from","Embaralhamentos de"],["Sin mezcla","No scramble","Sem embaralhamento"],["Importante:","Important:","Importante:"],["En Cubic Timer tenés que descargar el archivo como copia de seguridad, no con la opción para exportar a otros timers.","In Cubic Timer you must download the file as a backup, not with the option to export to other timers.","No Cubic Timer você precisa baixar o arquivo como cópia de segurança, não com a opção de exportar para outros timers."],["Megaminx y 3x3 a ciegas (3BLD) se ponen en carpetas aparte, no en las que ya vienen hechas.","Megaminx and 3x3 blindfolded (3BLD) go in separate folders, not in the ones that come already made.","Megaminx e 3x3 às cegas (3BLD) ficam em pastas separadas, não nas que já vêm prontas."],["Importar desde otras apps","Import from other apps","Importar de outros apps"],["Elegí la app y el archivo, y después qué sesiones querés cargar en esta categoría. Todo lo que elijas va directo acá, sin importar cómo se llamen.","Pick the app and the file, then which sessions you want to load into this category. Everything you choose goes straight here, whatever it’s called.","Escolha o app e o arquivo e depois quais sessões quer carregar nesta categoria. Tudo o que escolher vai direto para cá, não importa o nome."],["Los tiempos van a esta categoría:","The times go to this category:","Os tempos vão para esta categoria:"],["Elegí qué sesiones cargar en esta categoría:","Choose which sessions to load into this category:","Escolha quais sessões carregar nesta categoria:"],["En csTimer: Exportar → «Exportar a archivo».","In csTimer: Export → “Export to file”.","No csTimer: Exportar → «Exportar para arquivo»."],["Elegí el archivo exportado desde Cubic Timer.","Choose the file exported from Cubic Timer.","Escolha o arquivo exportado do Cubic Timer."],["En Twisty Timer: exportá el CSV.","In Twisty Timer: export the CSV.","No Twisty Timer: exporte o CSV."],["Seleccionar todas","Select all","Selecionar todas"],["Importar seleccionadas","Import selected","Importar selecionadas"],["tiempos","times","tempos"],["Tipos de stackmat ▾","Types of stackmat ▾","Tipos de stackmat ▾"],["Stackmat (cable)","Stackmat (cable)","Stackmat (cabo)"],["Stackmat con Bluetooth","Stackmat with Bluetooth","Stackmat com Bluetooth"],["Cubo con Bluetooth","Bluetooth cube","Cubo com Bluetooth"],["Bluetooth: conectando…","Bluetooth: connecting…","Bluetooth: conectando…"],["Bluetooth: desconectado","Bluetooth: disconnected","Bluetooth: desconectado"],["Bluetooth: este navegador no lo permite (usá Chrome o Edge)","Bluetooth: this browser doesn’t support it (use Chrome or Edge)","Bluetooth: este navegador não suporta (use Chrome ou Edge)"],["Bluetooth: no elegiste ningún dispositivo","Bluetooth: no device was chosen","Bluetooth: nenhum dispositivo escolhido"],["Bluetooth: no se pudo conectar","Bluetooth: couldn’t connect","Bluetooth: não foi possível conectar"],["Cubo Bluetooth: por ahora solo se soportan cubos 3x3","Bluetooth cube: only 3x3 cubes are supported for now","Cubo Bluetooth: por enquanto só cubos 3x3 são suportados"],["Cubo Bluetooth: leyendo estado…","Bluetooth cube: reading state…","Cubo Bluetooth: lendo estado…"],["Cubo Bluetooth: listo · mové para empezar","Bluetooth cube: ready · move to start","Cubo Bluetooth: pronto · mova para começar"],["Cubo Bluetooth: resuelto · armá la mezcla","Bluetooth cube: solved · set up the scramble","Cubo Bluetooth: resolvido · faça o embaralhamento"],["Cubo Bluetooth: conectado · armá la mezcla","Bluetooth cube: connected · set up the scramble","Cubo Bluetooth: conectado · faça o embaralhamento"],["No pude leer la dirección MAC del cubo automáticamente. Ingresala (formato AA:BB:CC:DD:EE:FF):","I couldn’t read the cube’s MAC address automatically. Enter it (format AA:BB:CC:DD:EE:FF):","Não consegui ler o endereço MAC do cubo automaticamente. Digite (formato AA:BB:CC:DD:EE:FF):"],["Solo podés agregar una penalización, no quitarla.","You can only add a penalty, not remove it.","Você só pode adicionar uma penalidade, não removê-la."],["Tocá un tiempo para marcarlo como +2 o DNF. Solo se puede agregar una penalización, no quitarla.","Tap a time to mark it as +2 or DNF. A penalty can only be added, not removed.","Toque em um tempo para marcá-lo como +2 ou DNF. Só é possível adicionar uma penalidade, não removê-la."],["¿Marcar este tiempo como +2? No se puede deshacer.","Mark this time as +2? This can’t be undone.","Marcar este tempo como +2? Isso não pode ser desfeito."],["¿Marcar este tiempo como DNF? No se puede deshacer.","Mark this time as DNF? This can’t be undone.","Marcar este tempo como DNF? Isso não pode ser desfeito."],["Revisar","Review","Revisar"],["Volver","Back","Voltar"],["«Sin mezcla» no se puede combinar con otros puzzles: borrá los otros primero.","“No scramble” can’t be combined with other puzzles: remove the others first.","«Sem embaralhamento» não pode ser combinado com outros puzzles: apague os outros primeiro."],["Borrá «Sin mezcla» antes de agregar un puzzle.","Remove “No scramble” before adding a puzzle.","Apague «Sem embaralhamento» antes de adicionar um puzzle."],["← Categorías","← Categories","← Categorias"],["Otros promedios…","Other averages…","Outras médias…"],
+["Mezclas de","Scrambles from","Embaralhamentos de"],["Sin mezcla","No scramble","Sem embaralhamento"],["Solución","Solution","Solução"],["movimientos","moves","movimentos"],["mov/s","moves/s","mov/s"],["Pausas","Pauses","Pausas"],["antes del movimiento","before move","antes do movimento"],["Sin pausas largas.","No long pauses.","Sem pausas longas."],["Información que se muestra","Information shown","Informação exibida"],["Tag para agregar o quitar","Tag to add or remove","Tag para adicionar ou remover"],["Cerrar edición","Close editing","Fechar edição"],["Nombre (opcional)","Name (optional)","Nome (opcional)"],["AUF (oculto hasta que lo pidas)","AUF (hidden until you ask for it)","AUF (oculto até você pedir)"],["Algoritmo (oculto hasta que lo pidas)","Algorithm (hidden until you ask for it)","Algoritmo (oculto até você pedir)"],["Tocá un tag para elegirle color","Tap a tag to pick its color","Toque numa tag para escolher a cor"],["Ocultar mezcla","Hide scramble","Ocultar embaralhamento"],["Mostrar mezcla","Show scramble","Mostrar embaralhamento"],["Importante:","Important:","Importante:"],["En Cubic Timer tenés que descargar el archivo como copia de seguridad, no con la opción para exportar a otros timers.","In Cubic Timer you must download the file as a backup, not with the option to export to other timers.","No Cubic Timer você precisa baixar o arquivo como cópia de segurança, não com a opção de exportar para outros timers."],["Megaminx y 3x3 a ciegas (3BLD) se ponen en carpetas aparte, no en las que ya vienen hechas.","Megaminx and 3x3 blindfolded (3BLD) go in separate folders, not in the ones that come already made.","Megaminx e 3x3 às cegas (3BLD) ficam em pastas separadas, não nas que já vêm prontas."],["Importar desde otras apps","Import from other apps","Importar de outros apps"],["Elegí la app y el archivo, y después qué sesiones querés cargar en esta categoría. Todo lo que elijas va directo acá, sin importar cómo se llamen.","Pick the app and the file, then which sessions you want to load into this category. Everything you choose goes straight here, whatever it’s called.","Escolha o app e o arquivo e depois quais sessões quer carregar nesta categoria. Tudo o que escolher vai direto para cá, não importa o nome."],["Los tiempos van a esta categoría:","The times go to this category:","Os tempos vão para esta categoria:"],["Elegí qué sesiones cargar en esta categoría:","Choose which sessions to load into this category:","Escolha quais sessões carregar nesta categoria:"],["En csTimer: Exportar → «Exportar a archivo».","In csTimer: Export → “Export to file”.","No csTimer: Exportar → «Exportar para arquivo»."],["Elegí el archivo exportado desde Cubic Timer.","Choose the file exported from Cubic Timer.","Escolha o arquivo exportado do Cubic Timer."],["En Twisty Timer: exportá el CSV.","In Twisty Timer: export the CSV.","No Twisty Timer: exporte o CSV."],["Seleccionar todas","Select all","Selecionar todas"],["Importar seleccionadas","Import selected","Importar selecionadas"],["tiempos","times","tempos"],["Tipos de stackmat ▾","Types of stackmat ▾","Tipos de stackmat ▾"],["Stackmat (cable)","Stackmat (wired)","Stackmat (cabo)"],["Stackmat con Bluetooth","Stackmat with Bluetooth","Stackmat com Bluetooth"],["Cubo con Bluetooth","Bluetooth cube","Cubo com Bluetooth"],["Bluetooth: conectando…","Bluetooth: connecting…","Bluetooth: conectando…"],["Bluetooth: desconectado","Bluetooth: disconnected","Bluetooth: desconectado"],["Bluetooth: este navegador no lo permite (usá Chrome o Edge)","Bluetooth: this browser doesn’t support it (use Chrome or Edge)","Bluetooth: este navegador não suporta (use Chrome ou Edge)"],["Bluetooth: no elegiste ningún dispositivo","Bluetooth: no device was chosen","Bluetooth: nenhum dispositivo escolhido"],["Bluetooth: no se pudo conectar","Bluetooth: couldn’t connect","Bluetooth: não foi possível conectar"],["Cubo Bluetooth: por ahora solo se soportan cubos 3x3","Bluetooth cube: only 3x3 cubes are supported for now","Cubo Bluetooth: por enquanto só cubos 3x3 são suportados"],["Cubo Bluetooth: leyendo estado…","Bluetooth cube: reading state…","Cubo Bluetooth: lendo estado…"],["Cubo Bluetooth: listo · mové para empezar","Bluetooth cube: ready · move to start","Cubo Bluetooth: pronto · mova para começar"],["Cubo Bluetooth: resuelto · armá la mezcla","Bluetooth cube: solved · set up the scramble","Cubo Bluetooth: resolvido · faça o embaralhamento"],["Cubo Bluetooth: conectado · armá la mezcla","Bluetooth cube: connected · set up the scramble","Cubo Bluetooth: conectado · faça o embaralhamento"],["No pude leer la dirección MAC del cubo automáticamente. Ingresala (formato AA:BB:CC:DD:EE:FF):","I couldn’t read the cube’s MAC address automatically. Enter it (format AA:BB:CC:DD:EE:FF):","Não consegui ler o endereço MAC do cubo automaticamente. Digite (formato AA:BB:CC:DD:EE:FF):"],["Solo podés agregar una penalización, no quitarla.","You can only add a penalty, not remove it.","Você só pode adicionar uma penalidade, não removê-la."],["Tocá un tiempo para marcarlo como +2 o DNF. Solo se puede agregar una penalización, no quitarla.","Tap a time to mark it as +2 or DNF. A penalty can only be added, not removed.","Toque em um tempo para marcá-lo como +2 ou DNF. Só é possível adicionar uma penalidade, não removê-la."],["¿Marcar este tiempo como +2? No se puede deshacer.","Mark this time as +2? This can’t be undone.","Marcar este tempo como +2? Isso não pode ser desfeito."],["¿Marcar este tiempo como DNF? No se puede deshacer.","Mark this time as DNF? This can’t be undone.","Marcar este tempo como DNF? Isso não pode ser desfeito."],["Revisar","Review","Revisar"],["Volver","Back","Voltar"],["«Sin mezcla» no se puede combinar con otros puzzles: borrá los otros primero.","“No scramble” can’t be combined with other puzzles: remove the others first.","«Sem embaralhamento» não pode ser combinado com outros puzzles: apague os outros primeiro."],["Borrá «Sin mezcla» antes de agregar un puzzle.","Remove “No scramble” before adding a puzzle.","Apague «Sem embaralhamento» antes de adicionar um puzzle."],["← Categorías","← Categories","← Categorias"],["Otros promedios…","Other averages…","Outras médias…"],
 ["ao (sin mejor ni peor)","ao (dropping best and worst)","ao (sem melhor e pior)"],["mo (media de todos)","mo (mean of all)","mo (média de todos)"],["Empezar","Start","Começar"],["Últimos","Last","Últimos"],["días","days","dias"],["Orden","Sort","Ordem"],
 ["Más recientes","Newest first","Mais recentes"],["Más rápidos primero","Fastest first","Mais rápidos primeiro"],["Más lentos primero","Slowest first","Mais lentos primeiro"],["Más antiguos","Oldest first","Mais antigos"],
 ["Borrar categoría","Delete category","Apagar categoria"],["¿Seguro? Se borran sus tiempos","Sure? Its times will be deleted","Tem certeza? Os tempos serão apagados"],["✕ Salir","✕ Exit","✕ Sair"],["Inspección: sí","Inspection: on","Inspeção: sim"],["Inspección: no","Inspection: off","Inspeção: não"],
@@ -2886,7 +2891,7 @@ try { if (localStorage.getItem("squareq_pc_open") === "1") pcOpen(true); } catch
 [/Color de «(.+)»/,"Color of “$1”","Cor de «$1»"],
 [/Caso (\d+) de (\d+) en esta ronda/g,"Case $1 of $2 in this round","Caso $1 de $2 nesta rodada"],
 [/ · errores en este caso: (\d+)/g," · mistakes in this case: $1"," · erros neste caso: $1"],
-[/^Stackmat: Ok · (.+)$/,"Stackmat: OK · $1","Stackmat: OK · $1"],[/^Timer Bluetooth: conectado · (.+)$/,"Bluetooth timer: connected · $1","Timer Bluetooth: conectado · $1"],[/^Cubo Bluetooth: conectado · (?!armá)(.+)$/,"Bluetooth cube: connected · $1","Cubo Bluetooth: conectado · $1"],[/^Stackmat: Sin encontrar$/,"Stackmat: Not found","Stackmat: Não encontrado"],
+[/^Stackmat: Ok · (.+)$/,"Stackmat: OK · $1","Stackmat: OK · $1"],[/^Timer Bluetooth: conectado · (.+)$/,"Bluetooth timer: connected · $1","Timer Bluetooth: conectado · $1"],[/^Cubo Bluetooth: conectado · (?!armá)(.+)$/,"Bluetooth cube: connected · $1","Cubo Bluetooth: conectado · $1"],[/^Cubo Bluetooth: ¡te equivocaste! Deshacé: (.+)$/,"Bluetooth cube: you made a mistake! Undo: $1","Cubo Bluetooth: você errou! Desfaça: $1"],[/^Cubo Bluetooth: mezcla (\d+)\/(\d+)$/,"Bluetooth cube: scramble $1/$2","Cubo Bluetooth: embaralhamento $1/$2"],[/^Stackmat: Sin encontrar$/,"Stackmat: Not found","Stackmat: Não encontrado"],
 [/^(\d+) de (\d+)$/,"$1 of $2","$1 de $2"],
 [/Racha sin errores · récord (\d+)/,"Streak without mistakes · best $1","Sequência sem erros · recorde $1"],
 [/¡Racha de (\d+)! Seguí así\./,"Streak of $1! Keep it up.","Sequência de $1! Continue assim."],
@@ -10234,12 +10239,20 @@ function renderScrBox(box, comps, parts, idx, onMove) {
   box.innerHTML = h + preview(p, parts[idx], true);
   box.querySelectorAll("button[data-d]").forEach(b => { b.onclick = () => onMove((idx + +b.dataset.d + n) % n); });
 }
+function solHtml(s) {
+  const o = s.sol; if (!o || !o.m || !o.m.length) return "";
+  const g = o.t.map((x, i) => i ? x - o.t[i - 1] : 0), sorted = g.slice(1).sort((a, b) => a - b), med = sorted.length ? sorted[sorted.length >> 1] : 0, th = Math.max(500, med * 3), pauses = [];
+  const mv = o.m.map((m, i) => (i && g[i] >= th ? `<b class="meta">· ${(g[i] / 1000).toFixed(2)} s ·</b> ` : "") + esc(m));
+  g.forEach((x, i) => { if (i && x >= th) pauses.push(`<div class="meta">${(x / 1000).toFixed(2)} s <span>antes del movimiento</span> ${i + 1} (${esc(o.m[i])})</div>`); });
+  const tot = o.t[o.t.length - 1] || 0, tps = tot > 0 ? (o.m.length / (tot / 1000)).toFixed(2) : "—";
+  return `<div class="meta" style="margin-top:8px"><b>Solución</b> · ${o.m.length} <span>movimientos</span> · ${tps} <span>mov/s</span></div><div class="tmscr2" style="font-size:.9rem">${mv.join(" ")}</div>` + (pauses.length ? `<div class="meta"><b>Pausas</b></div>${pauses.join("")}` : `<div class="meta">Sin pausas largas.</div>`);
+}
 function openDlg(s) {
   if (R.open && R.weekly) { wkSolveDlg(R.cat.shadowOf, s, null); return; }
   const c = cur || {}, w = $("tmDlg"); w.classList.remove("hidden"); const comps = compsOf(c), parts = (s.scramble || "").split("\n").filter(Boolean);
   const draw = () => {
     w.querySelector(".tmbox").innerHTML = `<h3>${fmt(s.ms, s.plus, s.dnf)}${s.plus ? ` <small>(${fmt(s.ms)} + ${2 * s.plus}s)</small>` : ""}</h3>
-    <div class="meta">${new Date(s.date).toLocaleString()}${s.manual ? " · cargado a mano" : ""}<button id="dSh" class="small" title="Compartir" aria-label="Compartir" style="padding:0 6px">📤</button>${parts.length ? ` <button id="dCp" class="small" title="Copiar mezcla" aria-label="Copiar mezcla" style="padding:0 6px">⧉</button>` : ""}</div><div class="tmscr2">${parts.length ? parts.map(esc).join("<br>") : "(sin mezcla)"}</div><div id="dPrev"></div>
+    <div class="meta">${new Date(s.date).toLocaleString()}${s.manual ? " · cargado a mano" : ""}<button id="dSh" class="small" title="Compartir" aria-label="Compartir" style="padding:0 6px">📤</button>${parts.length ? ` <button id="dCp" class="small" title="Copiar mezcla" aria-label="Copiar mezcla" style="padding:0 6px">⧉</button>` : ""}</div><div class="tmscr2">${parts.length ? parts.map(esc).join("<br>") : "(sin mezcla)"}</div><div id="dPrev"></div>${solHtml(s)}
     <div class="row"><button id="d2">+2 (${s.plus || 0})</button><button id="dm" ${s.plus ? "" : "disabled"}>−2</button><button id="dn" aria-pressed="${!!s.dnf}">${s.dnf ? "Quitar DNF" : "DNF"}</button></div>
     <textarea id="dc" rows="3" placeholder="Comentario…">${esc(s.comment || "")}</textarea>
     <div class="row"><button id="dx">Borrar solve</button><span style="flex:1"></span><button class="main" id="dk">Cerrar</button></div>`;
@@ -10543,7 +10556,7 @@ async function openRun(mode, n, kind, resume, weekly) {
   if (pr) { R.sess = pr.ids.map(i => solvesOf(c.id).find(s => s.id === i)).filter(Boolean); R.last = R.sess[R.sess.length - 1] || null; D.pending[c.id] = D.pending[c.id].filter(p => p !== pr); save(); }
   $("tmRun").classList.remove("hidden"); document.body.style.overflow = "hidden"; wlOn(); $("rmRes").classList.add("hidden"); $("rmCmtBox").classList.add("hidden");
   $("rmTitle").textContent = c.name + " · " + (mode === "single" ? "Single" : (kind + n)); $("rmNew").textContent = mode === "avg" ? "Empezar un " + kind + n + " nuevo" : "Reiniciar";
-  $("rmInsp").textContent = "Inspección: " + (R.inspOn ? "sí" : "no"); cancelAnimationFrame(R.iRaf); boxIdle();
+  $("rmInsp").textContent = "Inspección: " + (R.inspOn ? "sí" : "no"); cancelAnimationFrame(R.iRaf); boxIdle(); applyHideScr();
   newScr(); R.last ? showLast() : setTime("0.00", ""); updProg(); $("rmMsg").textContent = ""; renderSide(); renderRec(); cmtSync();
   if (actx && actx.state === "suspended") actx.resume(); else beep(1, .001);
 }
@@ -10717,6 +10730,8 @@ $("rmShare").onclick = () => { if (!window.sqShareTime || !R.cat) return; const 
   else if (R.last) { oo.kind = "Single"; window.sqShareTime(title, fmt(R.last.ms, R.last.plus, R.last.dnf), new Date(R.last.date).toLocaleString(), badge, R.last.scramble || "", oo); } };
 $("rmNew").onclick = () => { delSeq++; R.sess = []; R.last = null; R.rec = null; R.pbMsg = ""; $("rmShare").classList.add("hidden"); $("rmRes").classList.add("hidden"); setTime("0.00", ""); updProg(); newScr(); $("rmMsg").textContent = ""; renderSide(); cmtSync(); };
 $("rmExit").onclick = () => closeRun(); $("rmExit2").onclick = () => closeRun();
+function applyHideScr() { const h = !!(D.set && D.set.hideScr); $("tmRun").classList.toggle("hscr", h); const b = $("rmHideScr"); b.textContent = h ? "Mostrar mezcla" : "Ocultar mezcla"; b.setAttribute("aria-pressed", String(h)); }
+$("rmHideScr").onclick = () => { D.set = D.set || {}; D.set.hideScr = !D.set.hideScr; save(); applyHideScr(); };
 $("rmInsp").onclick = () => { R.inspOn = !R.inspOn; D.set.insp = R.inspOn; save(); $("rmInsp").textContent = "Inspección: " + (R.inspOn ? "sí" : "no"); inspStop(); };
 $("rmIbox").onclick = inspStart;
 
@@ -10847,9 +10862,27 @@ async function btTimer() {
   stkSay(btTr("Timer Bluetooth: conectado · ") + BT.name);
 }
 const cubeTarget = () => { if (BT._s !== R.scr) { BT._s = R.scr; BT._t = cubeFromScramble(R.scr); } return BT._t; };
+/* Seguimiento de la mezcla: estados «buenos» = después de cada giro de la mezcla (y a mitad de un giro doble). Si el cubo sale de ahí, se marca el error y se dice cómo deshacerlo. */
+function scrMap() {
+  if (BT._m && BT._ms === R.scr) return BT._m; BT._ms = R.scr; BT._m = null;
+  const tk = String(R.scr || "").split("\n")[0].trim().split(/\s+/).filter(Boolean); if (!tk.length || tk.some(t => !CUBE_MOVES[t])) return null;
+  const m = new Map(); let f = CUBE_SOLVED; m.set(f, 0);
+  tk.forEach((t, i) => { if (t.endsWith("2")) { const h = cubeApply(f, t[0]), h2 = cubeApply(f, t[0] + "'"); if (!m.has(h)) m.set(h, i); if (!m.has(h2)) m.set(h2, i); } f = cubeApply(f, t); m.set(f, i + 1); });
+  return BT._m = { m, n: tk.length };
+}
+const invMv = mv => mv.endsWith("2") ? mv : mv.endsWith("'") ? mv[0] : mv + "'";
+function scrCheck(mv) {
+  const g = scrMap(); if (!g || !BT.fl) { BT.err = ""; BT.prog = -1; return; }
+  if (g.m.has(BT.fl)) { BT.done = []; BT.err = ""; BT.prog = g.m.get(BT.fl); return; }
+  if (mv) (BT.done = BT.done || []).push(mv);
+  BT.err = (BT.done || []).slice().reverse().map(invMv).join(" ") || "?";
+}
 function cubeStatus() {
   if (BT.kind !== "cube" || R.phase !== "idle") return;
   if (BT.unsup) { stkSay("Cubo Bluetooth: por ahora solo se soportan cubos 3x3"); return; }
+  if (BT.err) { stkSay("Cubo Bluetooth: ¡te equivocaste! Deshacé: " + BT.err); const e = $("rmStk"); if (e) e.style.color = "var(--warn)"; return; }
+  { const e = $("rmStk"); if (e) e.style.color = ""; }
+  if (BT.prog > 0 && BT.fl && BT.fl !== (cubeTarget() || "")) { const g = scrMap(); if (g) { stkSay("Cubo Bluetooth: mezcla " + BT.prog + "/" + g.n); return; } }
   const t = cubeTarget(); stkSay(!BT.fl ? btTr("Cubo Bluetooth: leyendo estado…") : t && BT.fl === t ? btTr("Cubo Bluetooth: listo · mové para empezar") : BT.fl === CUBE_SOLVED ? btTr("Cubo Bluetooth: resuelto · armá la mezcla") : btTr("Cubo Bluetooth: conectado · armá la mezcla"));
 }
 function cubeElapsed() {
@@ -10857,7 +10890,13 @@ function cubeElapsed() {
   if (L.every(m => m.cubeTimestamp != null)) { const f = window.sqBT.cubeTimestampLinearFit(L.map(m => Object.assign({}, m))); const v = f[f.length - 1].cubeTimestamp; if (v > 0) return v; }
   const lt = L.map(m => m.localTimestamp).filter(x => x != null); return Math.max(1, lt[lt.length - 1] - lt[0]);
 }
-function cubeEnd() { const ms = BT.pend ? BT.pend.ms : cubeElapsed(); clearTimeout(BT.pend && BT.pend.t); BT.pend = null; BT.run = false; BT.mv = []; if (R.phase === "running") finish(ms); }
+function cubeSol() {   /* movimientos de la solve con su tiempo (ms desde el primero) */
+  const L = BT.mv; if (!L.length) return null; let t;
+  if (L.length > 1 && L.every(m => m.cubeTimestamp != null)) { try { t = window.sqBT.cubeTimestampLinearFit(L.map(m => Object.assign({}, m))).map(m => m.cubeTimestamp); } catch (e) {} }
+  if (!t) { const b = L.find(m => m.localTimestamp != null); const l0 = b ? b.localTimestamp : 0; t = L.map(m => (m.localTimestamp != null ? m.localTimestamp : l0) - l0); }
+  return { m: L.map(m => m.move), t: t.map(x => Math.max(0, Math.round(x))) };
+}
+function cubeEnd() { const ms = BT.pend ? BT.pend.ms : cubeElapsed(), sol = cubeSol(); clearTimeout(BT.pend && BT.pend.t); BT.pend = null; BT.run = false; BT.mv = []; BT.done = []; BT.err = ""; BT.prog = -1; if (R.phase === "running") { finish(ms); if (sol && R.last) { R.last.sol = sol; save(); } } }
 async function btCube() {
   const mac = async (dev, last) => { let k = "sq_btmac_" + dev.id, v = null; try { v = localStorage.getItem(k); } catch (e) {} if (v) return v; if (!last) return null;
     const q = "No pude leer la dirección MAC del cubo automáticamente. Ingresala (formato AA:BB:CC:DD:EE:FF):"; v = prompt(window.sqTr ? window.sqTr(q) : q); if (v && /^([0-9a-f]{2}[:-]){5}[0-9a-f]{2}$/i.test(v.trim())) { try { localStorage.setItem(k, v.trim()); } catch (e) {} return v.trim(); } return null; };
@@ -10867,11 +10906,12 @@ async function btCube() {
     if (ev.type === "FACELETS") {
       if (ev.facelets.length !== 54) { BT.unsup = true; cubeStatus(); return; }
       if (BT.pend) { if (ev.facelets === CUBE_SOLVED) { BT.fl = ev.facelets; cubeEnd(); return; } BT.pend = null; }
-      BT.fl = ev.facelets; cubeStatus(); return;
+      BT.fl = ev.facelets; scrCheck(""); cubeStatus(); return;
     }
     if (ev.type !== "MOVE" || BT.unsup) return;
     const before = BT.fl, nowH = performance.now(), lt = ev.localTimestamp != null ? ev.localTimestamp : ev.timestamp, quiet = nowH - BT.lastMv > 2000; BT.lastMv = nowH;
     if (before) BT.fl = cubeApply(before, ev.move);
+    if (R.phase === "idle") scrCheck(ev.move);
     if (R.phase === "idle" && btOk() && nowH > R.cool && before && before !== CUBE_SOLVED) {
       const t = cubeTarget();
       if ((t && before === t) || R.iOn || (!t && quiet)) { startSolve(nowH, true); BT.run = true; BT.mv = []; }
