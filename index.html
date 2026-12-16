@@ -1012,7 +1012,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
       <div class="row" style="margin-top:0"><input id="vsLink" class="full" readonly style="flex:1"><button class="small" id="vsCopy" data-v="copy"></button></div>
       <div class="meta" id="vsCodeTxt" style="margin-top:6px"></div>
       <div class="row"><span class="meta" data-v="mixes"></span><select id="vsPzR"></select><span class="meta" data-v="mode"></span><select id="vsMdR"><option value="pts" data-v="mdPts"></option><option value="elim" data-v="mdElim"></option></select><span class="meta" id="vsHostNote"></span><button class="small" id="vsAway" type="button" data-v="absentBtn"></button></div>
-      <div class="row"><button class="small" id="vsStack" aria-pressed="false"></button><span class="meta" id="vsStk"></span></div>
+      <div class="row"><span class="stkwrap"><button class="small" id="vsStack" aria-haspopup="menu" aria-expanded="false" aria-pressed="false"></button><div id="vsStkMenu" class="stkmenu hidden" role="menu" style="left:0;right:auto"></div></span><span class="meta" id="vsStk"></span></div>
     </div>
     <div class="panel" id="vsMain"></div>
     <div class="panel"><h3 style="margin:0 0 6px" data-v="rank"></h3><div class="row" id="vsSortRow"><span class="meta" data-v="sortBy"></span><select id="vsSort"><option value="pts" data-v="sPts"></option><option value="single" data-v="sSingle"></option><option value="avg" data-v="sAvg"></option></select></div><div class="tw"><table id="vsRank"></table></div><div class="meta" style="margin-top:8px" id="vsRankNote" data-v="rankNote"></div></div>
@@ -2750,7 +2750,7 @@ try { if (localStorage.getItem("squareq_pc_open") === "1") pcOpen(true); } catch
 ["DNF por inspección (más de 17 s)","DNF from inspection (over 17 s)","DNF por inspeção (mais de 17 s)"],["+2 por inspección (más de 15 s)","+2 from inspection (over 15 s)","+2 por inspeção (mais de 15 s)"],
 ["Elegí una categoría. Las mezclas son pre-generadas con TNoodle (el generador oficial de la WCA).","Pick a category. Scrambles are pre-generated with TNoodle (the official WCA scramble program).","Escolha uma categoria. Os embaralhamentos são pré-gerados com o TNoodle (o gerador oficial da WCA)."],
 ["+ Nueva categoría","+ New category","+ Nova categoria"],["Nombre","Name","Nome"],["Ej: 3x3 con una mano izquierda","E.g. 3x3 left-handed","Ex.: 3x3 com a mão esquerda"],["Imagen (opcional)","Image (optional)","Imagem (opcional)"],
-["Mezclas de","Scrambles from","Embaralhamentos de"],["Sin mezcla","No scramble","Sem embaralhamento"],["Solución","Solution","Solução"],["movimientos","moves","movimentos"],["mov/s","moves/s","mov/s"],["Pausas","Pauses","Pausas"],["antes del movimiento","before move","antes do movimento"],["Sin pausas largas.","No long pauses.","Sem pausas longas."],["Información que se muestra","Information shown","Informação exibida"],["Tag para agregar o quitar","Tag to add or remove","Tag para adicionar ou remover"],["Cerrar edición","Close editing","Fechar edição"],["Nombre (opcional)","Name (optional)","Nome (opcional)"],["AUF (oculto hasta que lo pidas)","AUF (hidden until you ask for it)","AUF (oculto até você pedir)"],["Algoritmo (oculto hasta que lo pidas)","Algorithm (hidden until you ask for it)","Algoritmo (oculto até você pedir)"],["Tocá un tag para elegirle color","Tap a tag to pick its color","Toque numa tag para escolher a cor"],["Ocultar mezcla","Hide scramble","Ocultar embaralhamento"],["Mostrar mezcla","Show scramble","Mostrar embaralhamento"],["Importante:","Important:","Importante:"],["En Cubic Timer tenés que descargar el archivo como copia de seguridad, no con la opción para exportar a otros timers.","In Cubic Timer you must download the file as a backup, not with the option to export to other timers.","No Cubic Timer você precisa baixar o arquivo como cópia de segurança, não com a opção de exportar para outros timers."],["Megaminx y 3x3 a ciegas (3BLD) se ponen en carpetas aparte, no en las que ya vienen hechas.","Megaminx and 3x3 blindfolded (3BLD) go in separate folders, not in the ones that come already made.","Megaminx e 3x3 às cegas (3BLD) ficam em pastas separadas, não nas que já vêm prontas."],["Importar desde otras apps","Import from other apps","Importar de outros apps"],["Elegí la app y el archivo, y después qué sesiones querés cargar en esta categoría. Todo lo que elijas va directo acá, sin importar cómo se llamen.","Pick the app and the file, then which sessions you want to load into this category. Everything you choose goes straight here, whatever it’s called.","Escolha o app e o arquivo e depois quais sessões quer carregar nesta categoria. Tudo o que escolher vai direto para cá, não importa o nome."],["Los tiempos van a esta categoría:","The times go to this category:","Os tempos vão para esta categoria:"],["Elegí qué sesiones cargar en esta categoría:","Choose which sessions to load into this category:","Escolha quais sessões carregar nesta categoria:"],["En csTimer: Exportar → «Exportar a archivo».","In csTimer: Export → “Export to file”.","No csTimer: Exportar → «Exportar para arquivo»."],["Elegí el archivo exportado desde Cubic Timer.","Choose the file exported from Cubic Timer.","Escolha o arquivo exportado do Cubic Timer."],["En Twisty Timer: exportá el CSV.","In Twisty Timer: export the CSV.","No Twisty Timer: exporte o CSV."],["Seleccionar todas","Select all","Selecionar todas"],["Importar seleccionadas","Import selected","Importar selecionadas"],["tiempos","times","tempos"],["Tipos de stackmat ▾","Types of stackmat ▾","Tipos de stackmat ▾"],["Stackmat (cable)","Stackmat (wired)","Stackmat (cabo)"],["Stackmat con Bluetooth","Stackmat with Bluetooth","Stackmat com Bluetooth"],["Cubo con Bluetooth","Bluetooth cube","Cubo com Bluetooth"],["Bluetooth: conectando…","Bluetooth: connecting…","Bluetooth: conectando…"],["Bluetooth: desconectado","Bluetooth: disconnected","Bluetooth: desconectado"],["Bluetooth: este navegador no lo permite (usá Chrome o Edge)","Bluetooth: this browser doesn’t support it (use Chrome or Edge)","Bluetooth: este navegador não suporta (use Chrome ou Edge)"],["Bluetooth: no elegiste ningún dispositivo","Bluetooth: no device was chosen","Bluetooth: nenhum dispositivo escolhido"],["Bluetooth: no se pudo conectar","Bluetooth: couldn’t connect","Bluetooth: não foi possível conectar"],["Cubo Bluetooth: por ahora solo se soportan cubos 3x3","Bluetooth cube: only 3x3 cubes are supported for now","Cubo Bluetooth: por enquanto só cubos 3x3 são suportados"],["Cubo Bluetooth: leyendo estado…","Bluetooth cube: reading state…","Cubo Bluetooth: lendo estado…"],["Cubo Bluetooth: listo · mové para empezar","Bluetooth cube: ready · move to start","Cubo Bluetooth: pronto · mova para começar"],["Cubo Bluetooth: resuelto · armá la mezcla","Bluetooth cube: solved · set up the scramble","Cubo Bluetooth: resolvido · faça o embaralhamento"],["Cubo Bluetooth: conectado · armá la mezcla","Bluetooth cube: connected · set up the scramble","Cubo Bluetooth: conectado · faça o embaralhamento"],["No pude leer la dirección MAC del cubo automáticamente. Ingresala (formato AA:BB:CC:DD:EE:FF):","I couldn’t read the cube’s MAC address automatically. Enter it (format AA:BB:CC:DD:EE:FF):","Não consegui ler o endereço MAC do cubo automaticamente. Digite (formato AA:BB:CC:DD:EE:FF):"],["Solo podés agregar una penalización, no quitarla.","You can only add a penalty, not remove it.","Você só pode adicionar uma penalidade, não removê-la."],["Tocá un tiempo para marcarlo como +2 o DNF. Solo se puede agregar una penalización, no quitarla.","Tap a time to mark it as +2 or DNF. A penalty can only be added, not removed.","Toque em um tempo para marcá-lo como +2 ou DNF. Só é possível adicionar uma penalidade, não removê-la."],["¿Marcar este tiempo como +2? No se puede deshacer.","Mark this time as +2? This can’t be undone.","Marcar este tempo como +2? Isso não pode ser desfeito."],["¿Marcar este tiempo como DNF? No se puede deshacer.","Mark this time as DNF? This can’t be undone.","Marcar este tempo como DNF? Isso não pode ser desfeito."],["Revisar","Review","Revisar"],["Volver","Back","Voltar"],["«Sin mezcla» no se puede combinar con otros puzzles: borrá los otros primero.","“No scramble” can’t be combined with other puzzles: remove the others first.","«Sem embaralhamento» não pode ser combinado com outros puzzles: apague os outros primeiro."],["Borrá «Sin mezcla» antes de agregar un puzzle.","Remove “No scramble” before adding a puzzle.","Apague «Sem embaralhamento» antes de adicionar um puzzle."],["← Categorías","← Categories","← Categorias"],["Otros promedios…","Other averages…","Outras médias…"],
+["Mezclas de","Scrambles from","Embaralhamentos de"],["Sin mezcla","No scramble","Sem embaralhamento"],["Pausa desde (s)","Pause from (s)","Pausa a partir de (s)"],["Tiempo entre movimientos","Time between moves","Tempo entre movimentos"],["Ver solve en 3D","Watch solve in 3D","Ver solve em 3D"],["Ocultar 3D","Hide 3D","Ocultar 3D"],["Velocidad","Speed","Velocidade"],["Reiniciar","Restart","Reiniciar"],["Reproducir","Play","Reproduzir"],["Pausa","Pause","Pausa"],["Cubo Bluetooth: esta sala no es de 3x3","Bluetooth cube: this room is not 3x3","Cubo Bluetooth: esta sala não é 3x3"],["Solución","Solution","Solução"],["movimientos","moves","movimentos"],["mov/s","moves/s","mov/s"],["Pausas","Pauses","Pausas"],["antes del movimiento","before move","antes do movimento"],["Sin pausas largas.","No long pauses.","Sem pausas longas."],["Información que se muestra","Information shown","Informação exibida"],["Tag para agregar o quitar","Tag to add or remove","Tag para adicionar ou remover"],["Cerrar edición","Close editing","Fechar edição"],["Nombre (opcional)","Name (optional)","Nome (opcional)"],["AUF (oculto hasta que lo pidas)","AUF (hidden until you ask for it)","AUF (oculto até você pedir)"],["Algoritmo (oculto hasta que lo pidas)","Algorithm (hidden until you ask for it)","Algoritmo (oculto até você pedir)"],["Tocá un tag para elegirle color","Tap a tag to pick its color","Toque numa tag para escolher a cor"],["Ocultar mezcla","Hide scramble","Ocultar embaralhamento"],["Mostrar mezcla","Show scramble","Mostrar embaralhamento"],["Importante:","Important:","Importante:"],["En Cubic Timer tenés que descargar el archivo como copia de seguridad, no con la opción para exportar a otros timers.","In Cubic Timer you must download the file as a backup, not with the option to export to other timers.","No Cubic Timer você precisa baixar o arquivo como cópia de segurança, não com a opção de exportar para outros timers."],["Megaminx y 3x3 a ciegas (3BLD) se ponen en carpetas aparte, no en las que ya vienen hechas.","Megaminx and 3x3 blindfolded (3BLD) go in separate folders, not in the ones that come already made.","Megaminx e 3x3 às cegas (3BLD) ficam em pastas separadas, não nas que já vêm prontas."],["Importar desde otras apps","Import from other apps","Importar de outros apps"],["Elegí la app y el archivo, y después qué sesiones querés cargar en esta categoría. Todo lo que elijas va directo acá, sin importar cómo se llamen.","Pick the app and the file, then which sessions you want to load into this category. Everything you choose goes straight here, whatever it’s called.","Escolha o app e o arquivo e depois quais sessões quer carregar nesta categoria. Tudo o que escolher vai direto para cá, não importa o nome."],["Los tiempos van a esta categoría:","The times go to this category:","Os tempos vão para esta categoria:"],["Elegí qué sesiones cargar en esta categoría:","Choose which sessions to load into this category:","Escolha quais sessões carregar nesta categoria:"],["En csTimer: Exportar → «Exportar a archivo».","In csTimer: Export → “Export to file”.","No csTimer: Exportar → «Exportar para arquivo»."],["Elegí el archivo exportado desde Cubic Timer.","Choose the file exported from Cubic Timer.","Escolha o arquivo exportado do Cubic Timer."],["En Twisty Timer: exportá el CSV.","In Twisty Timer: export the CSV.","No Twisty Timer: exporte o CSV."],["Seleccionar todas","Select all","Selecionar todas"],["Importar seleccionadas","Import selected","Importar selecionadas"],["tiempos","times","tempos"],["Tipos de stackmat ▾","Types of stackmat ▾","Tipos de stackmat ▾"],["Stackmat (cable)","Stackmat (wired)","Stackmat (cabo)"],["Stackmat con Bluetooth","Stackmat with Bluetooth","Stackmat com Bluetooth"],["Cubo con Bluetooth","Bluetooth cube","Cubo com Bluetooth"],["Bluetooth: conectando…","Bluetooth: connecting…","Bluetooth: conectando…"],["Bluetooth: desconectado","Bluetooth: disconnected","Bluetooth: desconectado"],["Bluetooth: este navegador no lo permite (usá Chrome o Edge)","Bluetooth: this browser doesn’t support it (use Chrome or Edge)","Bluetooth: este navegador não suporta (use Chrome ou Edge)"],["Bluetooth: no elegiste ningún dispositivo","Bluetooth: no device was chosen","Bluetooth: nenhum dispositivo escolhido"],["Bluetooth: no se pudo conectar","Bluetooth: couldn’t connect","Bluetooth: não foi possível conectar"],["Cubo Bluetooth: por ahora solo se soportan cubos 3x3","Bluetooth cube: only 3x3 cubes are supported for now","Cubo Bluetooth: por enquanto só cubos 3x3 são suportados"],["Cubo Bluetooth: leyendo estado…","Bluetooth cube: reading state…","Cubo Bluetooth: lendo estado…"],["Cubo Bluetooth: listo · mové para empezar","Bluetooth cube: ready · move to start","Cubo Bluetooth: pronto · mova para começar"],["Cubo Bluetooth: resuelto · armá la mezcla","Bluetooth cube: solved · set up the scramble","Cubo Bluetooth: resolvido · faça o embaralhamento"],["Cubo Bluetooth: conectado · armá la mezcla","Bluetooth cube: connected · set up the scramble","Cubo Bluetooth: conectado · faça o embaralhamento"],["No pude leer la dirección MAC del cubo automáticamente. Ingresala (formato AA:BB:CC:DD:EE:FF):","I couldn’t read the cube’s MAC address automatically. Enter it (format AA:BB:CC:DD:EE:FF):","Não consegui ler o endereço MAC do cubo automaticamente. Digite (formato AA:BB:CC:DD:EE:FF):"],["Solo podés agregar una penalización, no quitarla.","You can only add a penalty, not remove it.","Você só pode adicionar uma penalidade, não removê-la."],["Tocá un tiempo para marcarlo como +2 o DNF. Solo se puede agregar una penalización, no quitarla.","Tap a time to mark it as +2 or DNF. A penalty can only be added, not removed.","Toque em um tempo para marcá-lo como +2 ou DNF. Só é possível adicionar uma penalidade, não removê-la."],["¿Marcar este tiempo como +2? No se puede deshacer.","Mark this time as +2? This can’t be undone.","Marcar este tempo como +2? Isso não pode ser desfeito."],["¿Marcar este tiempo como DNF? No se puede deshacer.","Mark this time as DNF? This can’t be undone.","Marcar este tempo como DNF? Isso não pode ser desfeito."],["Revisar","Review","Revisar"],["Volver","Back","Voltar"],["«Sin mezcla» no se puede combinar con otros puzzles: borrá los otros primero.","“No scramble” can’t be combined with other puzzles: remove the others first.","«Sem embaralhamento» não pode ser combinado com outros puzzles: apague os outros primeiro."],["Borrá «Sin mezcla» antes de agregar un puzzle.","Remove “No scramble” before adding a puzzle.","Apague «Sem embaralhamento» antes de adicionar um puzzle."],["← Categorías","← Categories","← Categorias"],["Otros promedios…","Other averages…","Outras médias…"],
 ["ao (sin mejor ni peor)","ao (dropping best and worst)","ao (sem melhor e pior)"],["mo (media de todos)","mo (mean of all)","mo (média de todos)"],["Empezar","Start","Começar"],["Últimos","Last","Últimos"],["días","days","dias"],["Orden","Sort","Ordem"],
 ["Más recientes","Newest first","Mais recentes"],["Más rápidos primero","Fastest first","Mais rápidos primeiro"],["Más lentos primero","Slowest first","Mais lentos primeiro"],["Más antiguos","Oldest first","Mais antigos"],
 ["Borrar categoría","Delete category","Apagar categoria"],["¿Seguro? Se borran sus tiempos","Sure? Its times will be deleted","Tem certeza? Os tempos serão apagados"],["✕ Salir","✕ Exit","✕ Sair"],["Inspección: sí","Inspection: on","Inspeção: sim"],["Inspección: no","Inspection: off","Inspeção: não"],
@@ -10239,13 +10239,62 @@ function renderScrBox(box, comps, parts, idx, onMove) {
   box.innerHTML = h + preview(p, parts[idx], true);
   box.querySelectorAll("button[data-d]").forEach(b => { b.onclick = () => onMove((idx + +b.dataset.d + n) % n); });
 }
+const pauseTh = () => { const v = D.set && +D.set.pauseMs; return v >= 100 && v <= 30000 ? v : 500; };
 function solHtml(s) {
   const o = s.sol; if (!o || !o.m || !o.m.length) return "";
-  const g = o.t.map((x, i) => i ? x - o.t[i - 1] : 0), sorted = g.slice(1).sort((a, b) => a - b), med = sorted.length ? sorted[sorted.length >> 1] : 0, th = Math.max(500, med * 3), pauses = [];
-  const mv = o.m.map((m, i) => (i && g[i] >= th ? `<b class="meta">· ${(g[i] / 1000).toFixed(2)} s ·</b> ` : "") + esc(m));
+  const g = o.t.map((x, i) => i ? x - o.t[i - 1] : 0), th = pauseTh(), all = !!(D.set && D.set.gapAll), pauses = [];
+  const mv = o.m.map((m, i) => (i && g[i] >= th ? `<b class="meta">· ${(g[i] / 1000).toFixed(2)} s ·</b> ` : "") + esc(m) + (all && i ? `<sub class="meta">${(g[i] / 1000).toFixed(2)}</sub>` : ""));
   g.forEach((x, i) => { if (i && x >= th) pauses.push(`<div class="meta">${(x / 1000).toFixed(2)} s <span>antes del movimiento</span> ${i + 1} (${esc(o.m[i])})</div>`); });
   const tot = o.t[o.t.length - 1] || 0, tps = tot > 0 ? (o.m.length / (tot / 1000)).toFixed(2) : "—";
-  return `<div class="meta" style="margin-top:8px"><b>Solución</b> · ${o.m.length} <span>movimientos</span> · ${tps} <span>mov/s</span></div><div class="tmscr2" style="font-size:.9rem">${mv.join(" ")}</div>` + (pauses.length ? `<div class="meta"><b>Pausas</b></div>${pauses.join("")}` : `<div class="meta">Sin pausas largas.</div>`);
+  return `<div class="meta" style="margin-top:8px"><b>Solución</b> · ${o.m.length} <span>movimientos</span> · ${tps} <span>mov/s</span></div><div class="tmscr2" style="font-size:.9rem">${mv.join(" ")}</div>
+  <div class="row" style="margin-top:4px"><span class="meta">Pausa desde (s)</span><input id="dPth" type="number" min="0.1" max="30" step="0.1" value="${(th / 1000).toFixed(1)}" style="width:70px"><button class="small" id="dGap" aria-pressed="${all}">Tiempo entre movimientos</button><button class="small" id="dRepB">Ver solve en 3D</button></div>
+  <div id="dRep" class="hidden"></div>` + (pauses.length ? `<div class="meta"><b>Pausas</b></div>${pauses.join("")}` : `<div class="meta">Sin pausas largas.</div>`);
+}
+/* Animación 3D de la solve: pegatinas proyectadas en canvas; parte del estado resuelto deshaciendo la solución, así no depende de la mezcla guardada */
+function cubeReplay(host, o) {
+  const G = CUBE_GEO, P = G.P, AX = G.AX, N = o.m.length, COL = { U: "#f4f4f4", R: "#d6342c", F: "#2fa84f", D: "#f2c200", L: "#f08a1c", B: "#2b63d9" };
+  let f = CUBE_SOLVED; for (let i = N - 1; i >= 0; i--) f = cubeApply(f, invMv(o.m[i]));
+  const st = [f]; for (let i = 0; i < N; i++) st.push(cubeApply(st[i], o.m[i]));
+  const LEAD = 300, end = o.t.map(x => x + LEAD), dur = o.t.map((x, i) => i ? Math.max(60, Math.min(220, (x - o.t[i - 1]) * .9)) : 220), total = end[N - 1] + 500;
+  let T = 0, play = false, speed = 1, last = 0, yaw = -.6, pit = .5, drag = null;
+  host.innerHTML = `<canvas width="560" height="560" style="width:100%;max-width:280px;touch-action:none;display:block;margin:6px auto;cursor:grab"></canvas>
+  <div class="row" style="justify-content:center"><button class="small" id="rpR" title="Reiniciar">⏮</button><button class="small" id="rpP" title="Reproducir">▶</button><span class="meta">Velocidad</span>${[.25, .5, 1, 2, 4].map(v => `<button class="small rpS" data-v="${v}" aria-pressed="${v === 1}">×${v}</button>`).join("")}</div>
+  <input id="rpT" type="range" min="0" max="${total}" value="0" style="width:100%"><div class="meta" id="rpL" style="text-align:center"></div>`;
+  const cv = host.querySelector("canvas"), cx = cv.getContext("2d"), sl = host.querySelector("#rpT"), lb = host.querySelector("#rpL"), pb = host.querySelector("#rpP");
+  const rotV = (v, a, th) => { const c = Math.cos(th), s2 = Math.sin(th), d = v[0] * a[0] + v[1] * a[1] + v[2] * a[2], x = [a[1] * v[2] - a[2] * v[1], a[2] * v[0] - a[0] * v[2], a[0] * v[1] - a[1] * v[0]]; return [0, 1, 2].map(k => v[k] * c + x[k] * s2 + a[k] * d * (1 - c)); };
+  const tang = n => Math.abs(n[0]) ? [[0, 1, 0], [0, 0, 1]] : Math.abs(n[1]) ? [[1, 0, 0], [0, 0, 1]] : [[1, 0, 0], [0, 1, 0]];
+  const cam = v => { const a = rotV(v, [0, 1, 0], yaw); return rotV(a, [1, 0, 0], pit); };
+  function draw() {
+    let k = 0; while (k < N && end[k] <= T) k++;
+    let mvI = -1, th = 0, ax = null; if (k < N && T > end[k] - dur[k]) { mvI = k; const q = (T - (end[k] - dur[k])) / dur[k], m = o.m[k], n = m.endsWith("2") ? 2 : 1; ax = AX[m[0]]; th = (m.endsWith("'") ? 1 : -1) * n * Math.PI / 2 * q; }
+    const S = cv.width, sc = S / 5.4, W = Math.min(1, 1); cx.clearRect(0, 0, S, S);
+    const L = [], cur = st[k];
+    const tr = (v) => { const c = cam(v); return [S / 2 + c[0] * sc, S / 2 - c[1] * sc, c[2]]; };
+    for (let i = 0; i < 54; i++) {
+      let c = P[i].pos.slice(), n = P[i].n.slice(), mv = mvI >= 0 && ax && P[i].pos[0] * ax[0] + P[i].pos[1] * ax[1] + P[i].pos[2] * ax[2] === 1;
+      c = [c[0] + n[0] * .5, c[1] + n[1] * .5, c[2] + n[2] * .5]; let tg = tang(n);
+      if (mv) { c = rotV(c, ax, th); n = rotV(n, ax, th); tg = tg.map(u => rotV(u, ax, th)); }
+      const cn = cam(n); if (cn[2] < .02) continue;
+      const q = (h) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(e => tr([c[0] + (tg[0][0] * e[0] + tg[1][0] * e[1]) * h, c[1] + (tg[0][1] * e[0] + tg[1][1] * e[1]) * h, c[2] + (tg[0][2] * e[0] + tg[1][2] * e[1]) * h]));
+      L.push({ z: cam(c)[2], body: q(.5), face: q(.4), col: COL[cur[i]] });
+    }
+    L.sort((a, b) => a.z - b.z);
+    const poly = (pts, fill) => { cx.beginPath(); pts.forEach((p, j) => j ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fillStyle = fill; cx.fill(); };
+    /* núcleo negro: se ve por los huecos cuando gira una capa */
+    [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].forEach(n => { if (cam(n)[2] <= 0) return; const tg = tang(n), c = n.map(x => x * 1.45); poly([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(e => tr([0, 1, 2].map(j => c[j] + (tg[0][j] * e[0] + tg[1][j] * e[1]) * 1.45))), "#111"); });
+    L.forEach(l => { poly(l.body, "#111"); poly(l.face, l.col); });
+    sl.value = T; const mi = Math.min(N, k + (mvI >= 0 && T > end[k] - dur[k] / 2 ? 1 : 0));
+    lb.textContent = `${(Math.max(0, T - LEAD) / 1000).toFixed(2)} s · ${mi}/${N}` + (mi ? " · " + o.m[mi - 1] : "");
+  }
+  function loop(now) { if (!cv.isConnected) return; if (play) { T += (now - last) * speed; if (T >= total) { T = total; play = false; pb.textContent = "▶"; } } last = now; draw(); requestAnimationFrame(loop); }
+  pb.onclick = () => { if (T >= total) T = 0; play = !play; pb.textContent = play ? "⏸" : "▶"; pb.title = play ? "Pausa" : "Reproducir"; };
+  host.querySelector("#rpR").onclick = () => { T = 0; play = false; pb.textContent = "▶"; };
+  host.querySelectorAll(".rpS").forEach(b => b.onclick = () => { speed = +b.dataset.v; host.querySelectorAll(".rpS").forEach(x => x.setAttribute("aria-pressed", String(x === b))); });
+  sl.oninput = () => { T = +sl.value; };
+  cv.onpointerdown = e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; };
+  cv.onpointermove = e => { if (!drag) return; yaw += (e.clientX - drag[0]) * .01; pit = Math.max(-1.4, Math.min(1.4, pit + (e.clientY - drag[1]) * .01)); drag = [e.clientX, e.clientY]; };
+  cv.onpointerup = cv.onpointercancel = () => { drag = null; cv.style.cursor = "grab"; };
+  requestAnimationFrame(t0 => { last = t0; loop(t0); });
 }
 function openDlg(s) {
   if (R.open && R.weekly) { wkSolveDlg(R.cat.shadowOf, s, null); return; }
@@ -10257,6 +10306,11 @@ function openDlg(s) {
     <textarea id="dc" rows="3" placeholder="Comentario…">${esc(s.comment || "")}</textarea>
     <div class="row"><button id="dx">Borrar solve</button><span style="flex:1"></span><button class="main" id="dk">Cerrar</button></div>`;
     if (parts.length) { const mv = i => renderScrBox($("dPrev"), comps, parts, i, mv); mv(0); }
+    if ($("dPth")) {
+      $("dPth").onchange = e => { const v = Math.round(parseFloat(String(e.target.value).replace(",", ".")) * 1000); D.set.pauseMs = v >= 100 && v <= 30000 ? v : 500; save(); draw(); };
+      $("dGap").onclick = () => { D.set.gapAll = !D.set.gapAll; save(); draw(); };
+      $("dRepB").onclick = () => { const h = $("dRep"), op = h.classList.contains("hidden"); h.classList.toggle("hidden", !op); $("dRepB").textContent = op ? "Ocultar 3D" : "Ver solve en 3D"; if (op) cubeReplay(h, s.sol); else h.innerHTML = ""; };
+    }
     if ($("dCp")) $("dCp").onclick = () => { const b = $("dCp"), tx = parts.join("\n"), ok = () => { b.textContent = "✓"; setTimeout(() => { if (b.isConnected) b.textContent = "⧉"; }, 1200); };
       const fb = () => { const t = document.createElement("textarea"); t.value = tx; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); ok(); } catch (e) {} t.remove(); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(ok, fb); else fb(); };
@@ -10815,6 +10869,7 @@ function stPkt(p) {
 }
 /* Motor de caras (3x3, notación Kociemba URFDLB): sirve para saber el estado del cubo a partir de sus movimientos y para comparar con la mezcla. */
 const CUBE_SOLVED = "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB";
+var CUBE_GEO;
 const CUBE_MOVES = (() => {
   const AX = { U: [0, 1, 0], R: [1, 0, 0], F: [0, 0, 1], D: [0, -1, 0], L: [-1, 0, 0], B: [0, 0, -1] };
   const place = i => { const f = Math.floor(i / 9), r = Math.floor(i % 9 / 3), c = i % 3;
@@ -10824,6 +10879,7 @@ const CUBE_MOVES = (() => {
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const rot = (a, v) => { const c = cross(a, v), d = dot(a, v); return [a[0] * d - c[0], a[1] * d - c[1], a[2] * d - c[2]].map(x => x + 0); };   /* -90° sobre el eje de la cara = horario visto desde afuera */
+  CUBE_GEO = { P, AX };
   const M = {};
   "URFDLB".split("").forEach(m => {
     const a = AX[m], perm = Array.from({ length: 54 }, (_, i) => i);
@@ -10861,57 +10917,61 @@ async function btTimer() {
   });
   stkSay(btTr("Timer Bluetooth: conectado · ") + BT.name);
 }
-const cubeTarget = () => { if (BT._s !== R.scr) { BT._s = R.scr; BT._t = cubeFromScramble(R.scr); } return BT._t; };
+const cubeTarget = (S = BT, scr = R.scr) => { if (S._s !== scr) { S._s = scr; S._t = cubeFromScramble(scr); } return S._t; };
 /* Seguimiento de la mezcla: estados «buenos» = después de cada giro de la mezcla (y a mitad de un giro doble). Si el cubo sale de ahí, se marca el error y se dice cómo deshacerlo. */
-function scrMap() {
-  if (BT._m && BT._ms === R.scr) return BT._m; BT._ms = R.scr; BT._m = null;
-  const tk = String(R.scr || "").split("\n")[0].trim().split(/\s+/).filter(Boolean); if (!tk.length || tk.some(t => !CUBE_MOVES[t])) return null;
+let SCM = { s: null, v: null };
+function scrMap(scr) {
+  if (SCM.s === scr) return SCM.v; SCM = { s: scr, v: null };
+  const tk = String(scr || "").split("\n")[0].trim().split(/\s+/).filter(Boolean); if (!tk.length || tk.some(t => !CUBE_MOVES[t])) return null;
   const m = new Map(); let f = CUBE_SOLVED; m.set(f, 0);
   tk.forEach((t, i) => { if (t.endsWith("2")) { const h = cubeApply(f, t[0]), h2 = cubeApply(f, t[0] + "'"); if (!m.has(h)) m.set(h, i); if (!m.has(h2)) m.set(h2, i); } f = cubeApply(f, t); m.set(f, i + 1); });
-  return BT._m = { m, n: tk.length };
+  return SCM.v = { m, n: tk.length };
 }
 const invMv = mv => mv.endsWith("2") ? mv : mv.endsWith("'") ? mv[0] : mv + "'";
-function scrCheck(mv) {
-  const g = scrMap(); if (!g || !BT.fl) { BT.err = ""; BT.prog = -1; return; }
-  if (g.m.has(BT.fl)) { BT.done = []; BT.err = ""; BT.prog = g.m.get(BT.fl); return; }
-  if (mv) (BT.done = BT.done || []).push(mv);
-  BT.err = (BT.done || []).slice().reverse().map(invMv).join(" ") || "?";
+function scrCheck(S, scr, mv) {
+  const g = scrMap(scr); if (!g || !S.fl) { S.err = ""; S.prog = -1; return; }
+  if (g.m.has(S.fl)) { S.done = []; S.err = ""; S.prog = g.m.get(S.fl); return; }
+  if (mv) (S.done = S.done || []).push(mv);
+  S.err = (S.done || []).slice().reverse().map(invMv).join(" ") || "?";
+}
+function cubeMsg(S, scr) {
+  if (S.unsup) return ["Cubo Bluetooth: por ahora solo se soportan cubos 3x3", 0];
+  if (S.err) return ["Cubo Bluetooth: ¡te equivocaste! Deshacé: " + S.err, 1];
+  if (S.prog > 0 && S.fl && S.fl !== (cubeTarget(S, scr) || "")) { const g = scrMap(scr); if (g) return ["Cubo Bluetooth: mezcla " + S.prog + "/" + g.n, 0]; }
+  const t = cubeTarget(S, scr); return [!S.fl ? "Cubo Bluetooth: leyendo estado…" : t && S.fl === t ? "Cubo Bluetooth: listo · mové para empezar" : S.fl === CUBE_SOLVED ? "Cubo Bluetooth: resuelto · armá la mezcla" : "Cubo Bluetooth: conectado · armá la mezcla", 0];
 }
 function cubeStatus() {
   if (BT.kind !== "cube" || R.phase !== "idle") return;
-  if (BT.unsup) { stkSay("Cubo Bluetooth: por ahora solo se soportan cubos 3x3"); return; }
-  if (BT.err) { stkSay("Cubo Bluetooth: ¡te equivocaste! Deshacé: " + BT.err); const e = $("rmStk"); if (e) e.style.color = "var(--warn)"; return; }
-  { const e = $("rmStk"); if (e) e.style.color = ""; }
-  if (BT.prog > 0 && BT.fl && BT.fl !== (cubeTarget() || "")) { const g = scrMap(); if (g) { stkSay("Cubo Bluetooth: mezcla " + BT.prog + "/" + g.n); return; } }
-  const t = cubeTarget(); stkSay(!BT.fl ? btTr("Cubo Bluetooth: leyendo estado…") : t && BT.fl === t ? btTr("Cubo Bluetooth: listo · mové para empezar") : BT.fl === CUBE_SOLVED ? btTr("Cubo Bluetooth: resuelto · armá la mezcla") : btTr("Cubo Bluetooth: conectado · armá la mezcla"));
+  const m = cubeMsg(BT, R.scr); stkSay(m[0]); const e = $("rmStk"); if (e) e.style.color = m[1] ? "var(--warn)" : "";
 }
-function cubeElapsed() {
-  const L = BT.mv; if (L.length < 2) return 1;
+function cubeElapsed(L) {
+  L = L || BT.mv; if (L.length < 2) return 1;
   if (L.every(m => m.cubeTimestamp != null)) { const f = window.sqBT.cubeTimestampLinearFit(L.map(m => Object.assign({}, m))); const v = f[f.length - 1].cubeTimestamp; if (v > 0) return v; }
   const lt = L.map(m => m.localTimestamp).filter(x => x != null); return Math.max(1, lt[lt.length - 1] - lt[0]);
 }
-function cubeSol() {   /* movimientos de la solve con su tiempo (ms desde el primero) */
-  const L = BT.mv; if (!L.length) return null; let t;
+function cubeSol(L) {   /* movimientos de la solve con su tiempo (ms desde el primero) */
+  L = L || BT.mv; if (!L.length) return null; let t;
   if (L.length > 1 && L.every(m => m.cubeTimestamp != null)) { try { t = window.sqBT.cubeTimestampLinearFit(L.map(m => Object.assign({}, m))).map(m => m.cubeTimestamp); } catch (e) {} }
   if (!t) { const b = L.find(m => m.localTimestamp != null); const l0 = b ? b.localTimestamp : 0; t = L.map(m => (m.localTimestamp != null ? m.localTimestamp : l0) - l0); }
   return { m: L.map(m => m.move), t: t.map(x => Math.max(0, Math.round(x))) };
 }
 function cubeEnd() { const ms = BT.pend ? BT.pend.ms : cubeElapsed(), sol = cubeSol(); clearTimeout(BT.pend && BT.pend.t); BT.pend = null; BT.run = false; BT.mv = []; BT.done = []; BT.err = ""; BT.prog = -1; if (R.phase === "running") { finish(ms); if (sol && R.last) { R.last.sol = sol; save(); } } }
-async function btCube() {
-  const mac = async (dev, last) => { let k = "sq_btmac_" + dev.id, v = null; try { v = localStorage.getItem(k); } catch (e) {} if (v) return v; if (!last) return null;
+const btMac = async (dev, last) => { let k = "sq_btmac_" + dev.id, v = null; try { v = localStorage.getItem(k); } catch (e) {} if (v) return v; if (!last) return null;
     const q = "No pude leer la dirección MAC del cubo automáticamente. Ingresala (formato AA:BB:CC:DD:EE:FF):"; v = prompt(window.sqTr ? window.sqTr(q) : q); if (v && /^([0-9a-f]{2}[:-]){5}[0-9a-f]{2}$/i.test(v.trim())) { try { localStorage.setItem(k, v.trim()); } catch (e) {} return v.trim(); } return null; };
+async function btCube() {
+  const mac = btMac;
   const conn = await window.sqBT.connectSmartCube({ macAddressProvider: mac }); BT.conn = conn; BT.kind = "cube"; BT.name = conn.deviceName; BT.fl = null; BT.run = false; BT.mv = []; BT.unsup = false; stkMark();
   conn.events$.subscribe(ev => {
     if (ev.type === "DISCONNECT") { if (BT.conn === conn) { clearInterval(BT.rs); BT.conn = null; BT.kind = ""; stkMark(); stkSay(btTr("Bluetooth: desconectado")); } return; }
     if (ev.type === "FACELETS") {
       if (ev.facelets.length !== 54) { BT.unsup = true; cubeStatus(); return; }
       if (BT.pend) { if (ev.facelets === CUBE_SOLVED) { BT.fl = ev.facelets; cubeEnd(); return; } BT.pend = null; }
-      BT.fl = ev.facelets; scrCheck(""); cubeStatus(); return;
+      BT.fl = ev.facelets; scrCheck(BT, R.scr, ""); cubeStatus(); return;
     }
     if (ev.type !== "MOVE" || BT.unsup) return;
     const before = BT.fl, nowH = performance.now(), lt = ev.localTimestamp != null ? ev.localTimestamp : ev.timestamp, quiet = nowH - BT.lastMv > 2000; BT.lastMv = nowH;
     if (before) BT.fl = cubeApply(before, ev.move);
-    if (R.phase === "idle") scrCheck(ev.move);
+    if (R.phase === "idle") scrCheck(BT, R.scr, ev.move);
     if (R.phase === "idle" && btOk() && nowH > R.cool && before && before !== CUBE_SOLVED) {
       const t = cubeTarget();
       if ((t && before === t) || R.iOn || (!t && quiet)) { startSolve(nowH, true); BT.run = true; BT.mv = []; }
@@ -10926,6 +10986,52 @@ async function btCube() {
   BT.rs = setInterval(() => { if (BT.conn === conn && R.phase !== "running") { conn.sendCommand({ type: "REQUEST_FACELETS" }).catch(() => {}); cubeStatus(); } }, 3000);
   await conn.sendCommand({ type: "REQUEST_FACELETS" }); stkSay(btTr("Cubo Bluetooth: conectado · ") + BT.name);
 }
+/* ---- Conexiones Bluetooth para las salas VS: mismo motor, avisan con paquetes tipo Stackmat ---- */
+const EX = { kind: "", name: "", conn: null, fl: null, run: false, mv: [], pend: null, rs: 0, env: null, err: "", prog: -1, done: [], unsup: false };
+function exOff() {
+  clearInterval(EX.rs); clearTimeout(EX.pend && EX.pend.t); const c = EX.conn; EX.conn = null; EX.kind = ""; EX.name = ""; EX.fl = null; EX.run = false; EX.mv = []; EX.pend = null; EX.env = null; EX.err = ""; EX.prog = -1; EX.done = []; EX.unsup = false;
+  try { c && c.disconnect(); } catch (e) {}
+}
+async function exTimer(env) {
+  const conn = await window.sqBT.connectGanTimer(); EX.conn = conn; EX.kind = "timer"; EX.name = "GAN Smart Timer"; EX.env = env; const S = window.sqBT.GanTimerState;
+  conn.events$.subscribe(e => {
+    if (EX.conn !== conn) return;
+    if (e.state === S.DISCONNECT) { EX.conn = null; EX.kind = ""; env.say("Bluetooth: desconectado", 0); env.gone(); return; }
+    if (e.state === S.HANDS_ON) env.pk({ st: "L", ms: 0 }); else if (e.state === S.GET_SET) env.pk({ st: "A", ms: 0 });
+    else if (e.state === S.RUNNING) env.pk({ st: " ", ms: 0 }); else if (e.state === S.STOPPED && e.recordedTime) env.pk({ st: "S", ms: e.recordedTime.asTimestamp });
+  });
+  env.say("Timer Bluetooth: conectado · " + EX.name, 0);
+}
+function exEnd() {
+  const env = EX.env, ms = EX.pend ? EX.pend.ms : cubeElapsed(EX.mv); clearTimeout(EX.pend && EX.pend.t); EX.pend = null; EX.run = false; EX.mv = []; EX.done = []; EX.err = ""; EX.prog = -1;
+  if (env && env.ph() === "run") env.pk({ st: "S", ms });
+}
+async function exCube(env) {
+  const conn = await window.sqBT.connectSmartCube({ macAddressProvider: btMac }); EX.conn = conn; EX.kind = "cube"; EX.name = conn.deviceName; EX.env = env; EX.fl = null; EX.run = false; EX.mv = []; EX.unsup = false;
+  const stat = () => { if (EX.conn !== conn || EX.run) return; if (!env.is3()) { env.say("Cubo Bluetooth: esta sala no es de 3x3", 0); return; } const m = cubeMsg(EX, env.scr()); env.say(m[0], m[1]); };
+  conn.events$.subscribe(ev => {
+    if (EX.conn !== conn) return;
+    if (ev.type === "DISCONNECT") { clearInterval(EX.rs); EX.conn = null; EX.kind = ""; env.say("Bluetooth: desconectado", 0); env.gone(); return; }
+    if (ev.type === "FACELETS") {
+      if (ev.facelets.length !== 54) { EX.unsup = true; stat(); return; }
+      if (EX.pend) { if (ev.facelets === CUBE_SOLVED) { EX.fl = ev.facelets; exEnd(); return; } EX.pend = null; }
+      EX.fl = ev.facelets; scrCheck(EX, env.scr(), ""); stat(); return;
+    }
+    if (ev.type !== "MOVE" || EX.unsup) return;
+    const ph = env.ph(), before = EX.fl, lt = ev.localTimestamp != null ? ev.localTimestamp : ev.timestamp;
+    if (EX.run && ph !== "run") { EX.run = false; clearTimeout(EX.pend && EX.pend.t); EX.pend = null; EX.mv = []; }
+    if (before) EX.fl = cubeApply(before, ev.move);
+    if (!EX.run) scrCheck(EX, env.scr(), ev.move);
+    if (!EX.run && ph === "cd" && before && env.is3()) { EX.run = true; EX.mv = []; EX.done = []; EX.err = ""; EX.prog = -1; env.pk({ st: " ", ms: 0 }); }
+    if (EX.run && env.ph() === "run") {
+      EX.mv.push({ face: ev.face, direction: ev.direction, move: ev.move, localTimestamp: lt, cubeTimestamp: ev.cubeTimestamp });
+      if (EX.fl === CUBE_SOLVED && !EX.pend) { EX.pend = { ms: cubeElapsed(EX.mv), t: setTimeout(exEnd, 900) }; conn.sendCommand({ type: "REQUEST_FACELETS" }).catch(() => {}); }
+    } else stat();
+  });
+  EX.rs = setInterval(() => { if (EX.conn === conn && !EX.run) { conn.sendCommand({ type: "REQUEST_FACELETS" }).catch(() => {}); stat(); } }, 3000);
+  await conn.sendCommand({ type: "REQUEST_FACELETS" }); env.say("Cubo Bluetooth: conectado · " + EX.name, 0);
+}
+const cubeOk = () => { const c = compsOf(R.cat); return c.length === 1 && c[0] === "333"; };
 const BT_ITEMS = [
   { id: "cable", icon: "🎙", label: "Stackmat (cable)", on: () => SM.on, go: async () => { await stackOn(); } },
   { id: "timer", icon: "⏱", label: "Stackmat con Bluetooth", on: () => BT.kind === "timer", go: btTimer },
@@ -10934,7 +11040,7 @@ const BT_ITEMS = [
 function stkMenu(open) { const m = $("rmStkMenu"); m.classList.toggle("hidden", !open); $("rmStack").setAttribute("aria-expanded", String(open)); if (open) drawStkMenu(); }
 function drawStkMenu() {
   const m = $("rmStkMenu"); m.innerHTML = "";
-  BT_ITEMS.forEach(it => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitem"); const lb = document.createElement("span"); lb.textContent = it.label; b.append(document.createTextNode((it.on() ? "✓ " : "") + it.icon + " "), lb); if (it.on()) b.setAttribute("aria-pressed", "true");
+  BT_ITEMS.filter(it => it.id !== "cube" || cubeOk()).forEach(it => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitem"); const lb = document.createElement("span"); lb.textContent = it.label; b.append(document.createTextNode((it.on() ? "✓ " : "") + it.icon + " "), lb); if (it.on()) b.setAttribute("aria-pressed", "true");
     b.onclick = async () => {
       stkMenu(false); if (BT.busy) return; const was = it.on(); stackOff(); btOff(); stkSay(""); if (was) return;
       if (it.id !== "cable" && !navigator.bluetooth) { stkSay(btTr("Bluetooth: este navegador no lo permite (usá Chrome o Edge)")); return; }
@@ -10965,7 +11071,7 @@ $("sqApp").onclick = async () => {
 };
 try { $("sqStrip").innerHTML = ["333", "pyra", "minx", "skewb", "sq1", "clock"].map(i => icon(i, 38)).join(""); } catch (e) {}
 window.sqCore = { loadPool, getPool: p => pools[p] || null, fallbackScramble, cubeSvg, sqPrev, NX, POOLS, POOLNAME, fmt, beep };
-window.sqStackmat = { async on(cb) { if (SM.on) { SM.ext = cb; return true; } SM.ext = cb; await stackOn(); if (!SM.on) SM.ext = null; return SM.on; }, off() { SM.ext = null; stackOff(); }, get isOn() { return SM.on; } };
+window.sqStackmat = { async on(cb) { exOff(); if (SM.on) { SM.ext = cb; return true; } SM.ext = cb; await stackOn(); if (!SM.on) SM.ext = null; return SM.on; }, off() { SM.ext = null; stackOff(); exOff(); }, async btOn(kind, env) { exOff(); if (kind === "timer") await exTimer(env); else await exCube(env); }, btOff: exOff, get btKind() { return EX.kind; }, get isOn() { return SM.on; } };
 window.sqTimer = { route };
 route(window.sqView, window.sqSub);
 
@@ -10998,7 +11104,7 @@ const VT = {
     iscr: "Ya terminé la mezcla (espacio)", waiting: w => "Esperando a: " + w, allReady: "Todos listos…", notYet: "Todavía no", insp: "Inspección", cdHelp: "Mantené apretado y soltá para empezar (o usá el Stackmat). Cada uno empieza cuando quiere.",
     stopHelp: "Tocá la pantalla o apretá una tecla al terminar", showScr: "Ver mezcla", hideScr: "Ocultar mezcla", penalty: "Penalidad", dnf: "DNF", undnf: "Quitar DNF", next: "Siguiente ronda", waitOthers: "Esperando a los demás…",
     L_scr: "Mezclando", L_rdy: "Listo ✓", L_cd: "En inspección", L_run: "Resolviendo…", L_done: "Terminó", you: "vos", roundN: r => "Ronda " + r, pen2: "+2 por inspección (más de 15 s)", penD: "DNF por inspección (más de 17 s)",
-    stackBtn: "🎙 Stackmat", stackErr: "No se pudo acceder a la entrada de audio (permiso denegado o sin micrófono).", stackWait: "Stackmat: esperando señal…", stackNo: "Stackmat: sin señal (revisá el cable y el volumen)", stackOk: s => "Stackmat: señal OK · estado «" + s + "»",
+    stackBtn: "🎙 Stackmat", stackMenuBtn: "Tipos de stackmat ▾", stackErr: "No se pudo acceder a la entrada de audio (permiso denegado o sin micrófono).", stackWait: "Stackmat: esperando señal…", stackNo: "Stackmat: sin señal (revisá el cable y el volumen)", stackOk: s => "Stackmat: señal OK · estado «" + s + "»",
     rank: "Ranking", rounds: "Tiempos por ronda", colPos: "#", colPlayer: "Jugador", colPts: "Puntos", colWins: "Rondas ganadas", colAvg: "Prom.", colState: "Estado",
     rankNote: "En cada ronda: 1.º lugar = tantos puntos como jugadores, 2.º = uno menos, y así. DNF = 0 puntos. Solo cuentan las rondas que todos terminaron.",
     rankNoteElim: "Eliminación: en cada ronda queda afuera quien hace el peor tiempo (un DNF o no terminar cuenta como el peor). Si empatan en el peor tiempo, sale quien tenga el peor promedio hasta ese momento; si el empate sigue, nadie sale esa ronda. Gana quien queda último en carrera.",
@@ -11012,7 +11118,7 @@ const VT = {
     iscr: "I finished scrambling (space)", waiting: w => "Waiting for: " + w, allReady: "Everyone is ready…", notYet: "Not yet", insp: "Inspection", cdHelp: "Hold and release to start (or use the Stackmat). Everyone starts whenever they want.",
     stopHelp: "Tap the screen or press a key when you finish", showScr: "Show scramble", hideScr: "Hide scramble", penalty: "Penalty", dnf: "DNF", undnf: "Remove DNF", next: "Next round", waitOthers: "Waiting for the others…",
     L_scr: "Scrambling", L_rdy: "Ready ✓", L_cd: "Inspecting", L_run: "Solving…", L_done: "Finished", you: "you", roundN: r => "Round " + r, pen2: "+2 from inspection (over 15 s)", penD: "DNF from inspection (over 17 s)",
-    stackBtn: "🎙 Stackmat", stackErr: "Couldn't access the audio input (permission denied or no microphone).", stackWait: "Stackmat: waiting for signal…", stackNo: "Stackmat: no signal (check the cable and volume)", stackOk: s => "Stackmat: signal OK · state «" + s + "»",
+    stackBtn: "🎙 Stackmat", stackMenuBtn: "Types of stackmat ▾", stackErr: "Couldn't access the audio input (permission denied or no microphone).", stackWait: "Stackmat: waiting for signal…", stackNo: "Stackmat: no signal (check the cable and volume)", stackOk: s => "Stackmat: signal OK · state «" + s + "»",
     rank: "Ranking", rounds: "Times per round", colPos: "#", colPlayer: "Player", colPts: "Points", colWins: "Rounds won", colAvg: "Avg", colState: "Status",
     rankNote: "Each round: 1st place = as many points as players, 2nd = one less, and so on. DNF = 0 points. Only rounds everyone finished count.",
     rankNoteElim: "Elimination: each round, whoever sets the slowest time is out (a DNF or not finishing counts as the slowest). If the slowest time is tied, the player with the worst average so far goes out; if it is still tied, nobody goes out that round. The last player still in wins.",
@@ -11026,7 +11132,7 @@ const VT = {
     iscr: "Terminei de embaralhar (espaço)", waiting: w => "Aguardando: " + w, allReady: "Todos prontos…", notYet: "Ainda não", insp: "Inspeção", cdHelp: "Segure e solte para começar (ou use o Stackmat). Cada um começa quando quiser.",
     stopHelp: "Toque na tela ou aperte uma tecla ao terminar", showScr: "Ver embaralhamento", hideScr: "Ocultar embaralhamento", penalty: "Penalidade", dnf: "DNF", undnf: "Remover DNF", next: "Próxima rodada", waitOthers: "Aguardando os outros…",
     L_scr: "Embaralhando", L_rdy: "Pronto ✓", L_cd: "Em inspeção", L_run: "Resolvendo…", L_done: "Terminou", you: "você", roundN: r => "Rodada " + r, pen2: "+2 por inspeção (mais de 15 s)", penD: "DNF por inspeção (mais de 17 s)",
-    stackBtn: "🎙 Stackmat", stackErr: "Não foi possível acessar a entrada de áudio (permissão negada ou sem microfone).", stackWait: "Stackmat: aguardando sinal…", stackNo: "Stackmat: sem sinal (verifique o cabo e o volume)", stackOk: s => "Stackmat: sinal OK · estado «" + s + "»",
+    stackBtn: "🎙 Stackmat", stackMenuBtn: "Tipos de stackmat ▾", stackErr: "Não foi possível acessar a entrada de áudio (permissão negada ou sem microfone).", stackWait: "Stackmat: aguardando sinal…", stackNo: "Stackmat: sem sinal (verifique o cabo e o volume)", stackOk: s => "Stackmat: sinal OK · estado «" + s + "»",
     rank: "Ranking", rounds: "Tempos por rodada", colPos: "#", colPlayer: "Jogador", colPts: "Pontos", colWins: "Rodadas ganhas", colAvg: "Média", colState: "Estado",
     rankNote: "Em cada rodada: 1º lugar = tantos pontos quantos jogadores, 2º = um a menos, e assim por diante. DNF = 0 pontos. Só contam as rodadas que todos terminaram.",
     rankNoteElim: "Eliminação: em cada rodada sai quem faz o pior tempo (DNF ou não terminar conta como o pior). Se empatar no pior tempo, sai quem tiver a pior média até então; se o empate continuar, ninguém sai nessa rodada. Vence quem ficar por último na disputa.",
@@ -11153,19 +11259,32 @@ function up() { if (!hold.on) return; hold.on = false; clearTimeout(hold.t); if 
 /* ---------- Stackmat (reutiliza el decodificador del Timer) ---------- */
 function onPack(p) {
   sm.last = performance.now(); const prev = sm.prevMs; sm.prevMs = p.ms; const moving = prev !== null && p.ms > prev; sm.same = prev !== null && p.ms === prev && p.ms > 0 ? sm.same + 1 : 0;
-  sm.st = p.st === " " ? "␣" : p.st; $("vsStk").textContent = t("stackOk", sm.st);
+  sm.st = p.st === " " ? "␣" : p.st; if (!p.bt) $("vsStk").textContent = t("stackOk", sm.st);
   if (!inRoom) return;
   if (st.ph === "cd") {
     if (p.st === " " || (moving && p.ms < 3000 && p.st !== "S")) { startRun(performance.now(), true); setTm("run", core().fmt(p.ms)); }
     else if (p.st === "A") setTm("ready", "0.00"); else if ("CLR".includes(p.st)) setTm("hold", "0.00");
   } else if (st.ph === "run") { if (p.st === "S" || (tm.fromStack && sm.same >= 4)) { sm.same = 0; stopRun(p.ms); } }
 }
-async function toggleStack() {
-  const S = window.sqStackmat; if (!S) return;
-  if (S.isOn) { S.off(); $("vsStack").setAttribute("aria-pressed", "false"); $("vsStk").textContent = ""; return; }
-  $("vsStk").textContent = t("stackWait"); const ok = await S.on(onPack);
-  if (!ok) { $("vsStk").textContent = t("stackErr"); return; } $("vsStack").setAttribute("aria-pressed", "true"); sm.last = performance.now();
+const vsBtEnv = () => ({ scr: () => scrFor(st.r).s || "", ph: () => st.ph, is3: () => cfg.pz === "333", pk: p => onPack(Object.assign({ bt: 1 }, p)),
+  say: (m, w) => { const e = $("vsStk"); e.textContent = m; e.style.color = w ? "var(--warn)" : ""; }, gone: () => vsStkMark() });
+function vsStkMark() { const S = window.sqStackmat; $("vsStack").setAttribute("aria-pressed", String(!!(S && (S.isOn || S.btKind)))); }
+function vsStkMenu(open) { const m = $("vsStkMenu"); m.classList.toggle("hidden", !open); $("vsStack").setAttribute("aria-expanded", String(open)); if (open) vsStkDraw(); }
+function vsStkDraw() {
+  const S = window.sqStackmat, m = $("vsStkMenu"); m.innerHTML = ""; if (!S) return;
+  const items = [{ id: "cable", icon: "🎙", label: "Stackmat (cable)", on: () => S.isOn }, { id: "timer", icon: "⏱", label: "Stackmat con Bluetooth", on: () => S.btKind === "timer" }];
+  if (cfg.pz === "333") items.push({ id: "cube", icon: "🧊", label: "Cubo con Bluetooth", on: () => S.btKind === "cube" });
+  items.forEach(it => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitem"); const lb = document.createElement("span"); lb.textContent = it.label; b.append(document.createTextNode((it.on() ? "✓ " : "") + it.icon + " "), lb);
+    b.onclick = async () => {
+      vsStkMenu(false); const was = it.on(); S.off(); $("vsStk").textContent = ""; $("vsStk").style.color = ""; vsStkMark(); if (was) return;
+      if (it.id === "cable") { $("vsStk").textContent = t("stackWait"); const ok = await S.on(onPack); if (!ok) { $("vsStk").textContent = t("stackErr"); return; } vsStkMark(); sm.last = performance.now(); return; }
+      if (!navigator.bluetooth) { $("vsStk").textContent = "Bluetooth: este navegador no lo permite (usá Chrome o Edge)"; return; }
+      $("vsStk").textContent = "Bluetooth: conectando…";
+      try { await S.btOn(it.id, vsBtEnv()); } catch (e) { S.btOff(); $("vsStk").textContent = e && e.name === "NotFoundError" ? "Bluetooth: no elegiste ningún dispositivo" : "Bluetooth: no se pudo conectar"; }
+      vsStkMark();
+    }; m.appendChild(b); });
 }
+document.addEventListener("click", e => { const m = $("vsStkMenu"); if (m && !m.classList.contains("hidden") && !e.target.closest(".stkwrap")) vsStkMenu(false); });
 
 /* ---------- pantalla ---------- */
 function upd() {
@@ -11311,14 +11430,14 @@ function sessionTick() {
 async function leaveRoom() {
   if (!inRoom) return; saveHist(); try { await send("bye"); } catch (e) {}
   inRoom = false; timers.forEach(clearInterval); timers = []; cancelAnimationFrame(raf); clearTimeout(goT); clearTimeout(hold.t);
-  try { cli && cli.end(true); } catch (e) {} cli = null; if (window.sqStackmat && window.sqStackmat.isOn) window.sqStackmat.off(); $("vsStack").setAttribute("aria-pressed", "false"); $("vsStk").textContent = "";
+  try { cli && cli.end(true); } catch (e) {} cli = null; if (window.sqStackmat) window.sqStackmat.off(); $("vsStack").setAttribute("aria-pressed", "false"); $("vsStk").textContent = "";
   $("vsRoom").classList.add("hidden"); $("vsHome").classList.remove("hidden"); $("vsMain").replaceChildren(); renderKey = "";
 }
 function applyStatic() {
   document.querySelectorAll("#viewVs [data-v]").forEach(e => { e.textContent = t(e.dataset.v); });
   document.querySelectorAll("#viewVs [data-vp]").forEach(e => { e.placeholder = t(e.dataset.vp); });
   const pz = $("vsPz"); if (!pz.options.length) { Object.entries(core().POOLS).forEach(([k, v]) => { pz.add(new Option(v, k)); $("vsPzR").add(new Option(v, k)); }); try { pz.value = localStorage.getItem("sqrace_pz") || "333"; } catch (e) {} if (!pz.value) pz.value = "333"; }
-  $("vsStack").textContent = t("stackBtn");
+  $("vsStack").textContent = t("stackMenuBtn");
 }
 function setLang() { applyStatic(); if (inRoom) { renderKey = ""; $("vsCodeTxt").textContent = t("code", fmtCode(code)); applyCfgUi(); drawStatus(); upd(); updPlayers(); renderChat(); } }
 function route(name, sub) {
@@ -11338,7 +11457,7 @@ $("vsAway").onclick = () => { absent = !absent; $("vsAway").textContent = t(abse
 $("vsSort").onchange = () => updPlayers();
 $("vsReact").onclick = e => { const b = e.target.closest("[data-e]"); if (!b) return; const old = $("vsChatIn").value; $("vsChatIn").value = b.dataset.e; $("vsChatB").click(); $("vsChatIn").value = old; };
 $("vsPzR").onchange = e => { if (!me.host || st.ph !== "scr") { applyCfgUi(); return; } cfg = { pz: e.target.value, pv: Date.now(), md: cfg.md }; renderKey = ""; bcast(); ensurePool(); };
-$("vsStack").onclick = toggleStack;
+$("vsStack").onclick = e => { e.stopPropagation(); vsStkMenu($("vsStkMenu").classList.contains("hidden")); };
 $("vsMain").addEventListener("pointerdown", e => { if (!inRoom || e.target.closest("button,a,input,select,textarea")) return; if (st.ph === "run") { e.preventDefault(); stopRun(performance.now() - tm.start); } else if (st.ph === "cd") { e.preventDefault(); down(); } });
 addEventListener("pointerup", () => { if (inRoom && st.ph === "cd") up(); });
 document.addEventListener("keydown", e => {
