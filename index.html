@@ -1004,7 +1004,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
   <section class="sqsp" id="spSec"><div class="spBrand"><a id="spLogoA" class="hidden" target="_blank" rel="noopener sponsored" aria-label="REYCUBE"><img id="spLogo" alt="REYCUBE" width="64" height="64"></a><div><small data-i="spons"></small><div id="spName"></div></div></div><a class="sqbtn" id="spLink" target="_blank" rel="noopener sponsored"></a></section>
   <details class="panel" id="sqBug" style="margin-top:18px"><summary id="sqBugS" style="cursor:pointer"></summary><div id="sqBugB"></div></details>
   <p class="meta" style="text-align:center;margin-top:24px" data-i="foot"></p>
-  <p class="meta" style="text-align:center"><a href="#" id="sqPrivLnk" style="color:var(--muted)"></a></p>
+  <p class="meta" style="text-align:center"><a href="#" id="sqPrivLnk" style="color:var(--muted)"></a> · <a href="#" id="sqLicLnk" style="color:var(--muted)"></a></p>
 </main>
 <main id="viewTimer" class="hidden">
   <div id="tmGrid">
@@ -1048,6 +1048,12 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
     </div><div class="meta" id="tmPoolInfo"></div><div class="meta" id="tmToday"></div>
     <div class="tmstats" id="tmStats"></div>
     <div class="tmbig"><button class="main" id="tmSingle">Single</button><button id="tmAo5">Ao5</button><button id="tmOther">Otros promedios…</button></div>
+    <details class="panel hidden" id="tmClrBox"><summary><b>Colores del cubo</b></summary>
+      <div class="meta" id="tmClrHint" style="margin:6px 0">Tocá un color del cubo para cambiarlo.</div>
+      <div id="tmClrSvg" style="max-width:340px"></div>
+      <div id="tmClrPick" class="hidden"><div class="meta" style="margin-top:8px">Elegí el nuevo color:</div><div class="row" id="tmClrSw" style="gap:6px"></div></div>
+      <div class="row" style="margin-top:8px"><button class="small hidden" id="tmClrRst">Restaurar colores</button></div>
+    </details>
     <div id="tmPend"></div>
     <details class="panel" id="tmCfg"><summary>Ajustes del timer</summary><div class="row" style="margin-top:8px"><label><input type="checkbox" id="tmFocus"> Ocultar todo mientras resolvés</label></div><div class="row" style="margin-top:8px"><label>Inspección <select id="tmInspLen"><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option><option value="30">30 s</option></select></label></div><div style="margin-top:8px"><div class="meta">Pitidos durante la inspección (segundo en que suenan)</div><div class="row" id="tmBeeps" style="margin-top:4px;gap:6px"></div><div class="row" style="margin-top:6px"><input id="tmBeepN" type="number" min="1" max="59" placeholder="8" style="width:80px"><button class="small" id="tmBeepAdd">Agregar pitido</button></div></div></details>
     <section class="panel hidden" id="tmOtherBox">
@@ -1064,7 +1070,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
     <details class="panel" id="tmPer"><summary>Comparar períodos</summary><div id="tmPerBody" style="margin-top:8px"></div><div class="row" style="margin-top:10px"><label>Gráfico por <select id="tmPerU"><option value="w">Semanas</option><option value="m">Meses</option><option value="y">Años</option></select></label></div><div id="tmPerChart" style="margin-top:6px"></div></details>
     <section class="panel"><h3 style="margin:0">Estadísticas · últimos 30 días</h3><div class="tmcal" id="tmCal"></div><div class="meta" id="tmCalHint">Más brillante = mejor tiempo del día, comparado con tus otros días</div><div class="meta" id="tmCalSum"></div><div class="meta" id="tmCalDay" role="status" aria-live="polite"></div><div id="tmTop"></div></section>
     <section class="panel"><h3 style="margin:0 0 6px">Cargar un tiempo a mano</h3>
-      <div class="row"><input id="tmMTime" placeholder="12.34 o 1:02.34" style="width:140px"><input id="tmMDate" type="date"><input id="tmMCmt" placeholder="Comentario (opcional)" style="flex:1 1 140px"></div>
+      <div class="row"><input id="tmMTime" placeholder="12.34, 1:02.34 o 1234" style="width:140px"><input id="tmMDate" type="date"><input id="tmMCmt" placeholder="Comentario (opcional)" style="flex:1 1 140px"></div>
       <div class="row" style="margin-top:6px"><textarea id="tmMScr" rows="2" placeholder="Mezcla (opcional): si la pegás, se arma la imagen" style="flex:1 1 100%;font-family:ui-monospace,Menlo,Consolas,monospace" spellcheck="false" autocomplete="off"></textarea></div><div id="tmMPrev"></div>
       <div class="row" style="margin-top:6px"><button class="main" id="tmMAdd">Agregar tiempo</button><button id="tmCsvUp" title="Acepta el CSV de Square-Q, el JSON de csTimer y el CSV de Twisty Timer">Subir CSV de tiempos</button><input type="file" id="tmCsvFile" accept=".csv,.json,.txt,text/csv,application/json,text/plain" class="hidden"></div>
       <div class="meta">Los tiempos cargados a mano cuentan solo como single.</div></section>
@@ -1767,10 +1773,17 @@ function weakest() {
   for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
   return ids;
 }
+let _pdS = null, _pdV = new Set();
+/* Días de práctica = días con solves en el timer + días del entrenador (y de abrir la página). Es el mismo conjunto para el inicio y el perfil. */
+window.sqPracDays = function () {
+  let s = null; try { s = localStorage.getItem("squareq_timer_v1"); } catch (e) {}
+  if (s !== _pdS) { _pdS = s; const set = new Set(); try { const D = JSON.parse(s || "null"); if (D && D.solves) Object.keys(D.solves).forEach(id => (D.solves[id] || []).forEach(x => { if (x && x.date) set.add(dayKey(new Date(x.date))); })); } catch (e) {} _pdV = set; }
+  const all = new Set(_pdV); (state.days || []).forEach(d => all.add(d)); return all;
+};
 const dayKey = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 function markDay() { const k = dayKey(); if (!state.days.includes(k)) { state.days.push(k); if (state.days.length > 800) state.days.shift(); save(); } }
 function dayStreaks() {
-  const ds = [...new Set(state.days)].sort(), t = s => Date.parse(s + "T12:00:00");
+  const ds = [...window.sqPracDays()].sort(), t = s => Date.parse(s + "T12:00:00");
   let best = 0, run = 0, prev = null;
   ds.forEach(d => { run = prev !== null && Math.round((t(d) - t(prev)) / 864e5) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = d; });
   return { cur: prev === dayKey() || prev === dayKey(new Date(Date.now() - 864e5)) ? run : 0, best };
@@ -2824,9 +2837,9 @@ try { if (localStorage.getItem("squareq_pc_open") === "1") pcOpen(true); } catch
 ["No se pudo leer el CSV (tiene que ser el que se descarga desde acá).","Couldn't read the CSV (it must be the one downloaded from here).","Não foi possível ler o CSV (precisa ser o baixado daqui)."],
 ["Mezclas oficiales (TNoodle)","Official scrambles (TNoodle)","Embaralhamentos oficiais (TNoodle)"],["Mezclas mixtas: oficiales (TNoodle) cuando hay pool y generadas por la página (no oficiales) en el resto","Mixed scrambles: official (TNoodle) when there is a pool and page-generated (unofficial) for the rest","Embaralhamentos mistos: oficiais (TNoodle) quando há pool e gerados pela página (não oficiais) no resto"],
 ["💬 Comentario","💬 Comment","💬 Comentário"],["Estadísticas · últimos 30 días","Stats · last 30 days","Estatísticas · últimos 30 dias"],["Cargar un tiempo a mano","Add a time manually","Adicionar um tempo manualmente"],["Agregar tiempo","Add time","Adicionar tempo"],
-["Comentario (opcional)","Comment (optional)","Comentário (opcional)"],["12.34 o 1:02.34","12.34 or 1:02.34","12.34 ou 1:02.34"],["Los tiempos cargados a mano cuentan solo como single.","Manually added times only count as singles.","Tempos adicionados manualmente contam só como single."],
+["Comentario (opcional)","Comment (optional)","Comentário (opcional)"],["12.34 o 1:02.34","12.34 or 1:02.34","12.34 ou 1:02.34"],["12.34, 1:02.34 o 1234","12.34, 1:02.34 or 1234","12.34, 1:02.34 ou 1234"],["Los tiempos cargados a mano cuentan solo como single.","Manually added times only count as singles.","Tempos adicionados manualmente contam só como single."],
 ["Últimos 10 tiempos","Last 10 times","Últimos 10 tempos"],["¿Borrar?","Delete?","Apagar?"],["Mejores tiempos de los últimos 30 días","Best times of the last 30 days","Melhores tempos dos últimos 30 dias"],["cargado a mano","added manually","adicionado manualmente"],
-["Tiempo inválido. Usá 12.34 o 1:02.34.","Invalid time. Use 12.34 or 1:02.34.","Tempo inválido. Use 12.34 ou 1:02.34."],["Fecha inválida.","Invalid date.","Data inválida."],["Tiempo agregado.","Time added.","Tempo adicionado."],
+["Tiempo inválido. Usá 12.34 o 1:02.34.","Invalid time. Use 12.34 or 1:02.34.","Tempo inválido. Use 12.34 ou 1:02.34."],["Tiempo inválido. Usá 12.34, 1:02.34 o 1234.","Invalid time. Use 12.34, 1:02.34 or 1234.","Tempo inválido. Use 12.34, 1:02.34 ou 1234."],["Fecha inválida.","Invalid date.","Data inválida."],["Tiempo agregado.","Time added.","Tempo adicionado."],
 ["Esta es la última mezcla oficial de TNoodle de esta categoría. Después se usan mezclas generadas por la página (no oficiales) hasta que se renueven.","This is the last official TNoodle scramble for this category. After that, scrambles generated by the page (unofficial) are used until they are renewed.","Este é o último embaralhamento oficial do TNoodle desta categoria. Depois são usados embaralhamentos gerados pela página (não oficiais) até serem renovados."],
 ["Se agotaron las mezclas oficiales de TNoodle de esta categoría: se usan mezclas generadas por la página (no oficiales) hasta que se renueven.","The official TNoodle scrambles for this category ran out: scrambles generated by the page (unofficial) are used until they are renewed.","Os embaralhamentos oficiais do TNoodle desta categoria acabaram: são usados embaralhamentos gerados pela página (não oficiais) até serem renovados."],
 ["Se agotaron las mezclas oficiales: mezcla generada por la página (no oficial) hasta que se renueven","Official scrambles ran out: scramble generated by the page (unofficial) until they are renewed","Embaralhamentos oficiais acabaram: embaralhamento gerado pela página (não oficial) até serem renovados"],
@@ -2834,7 +2847,7 @@ try { if (localStorage.getItem("squareq_pc_open") === "1") pcOpen(true); } catch
 ["DNF por inspección (más de 17 s)","DNF from inspection (over 17 s)","DNF por inspeção (mais de 17 s)"],["+2 por inspección (más de 15 s)","+2 from inspection (over 15 s)","+2 por inspeção (mais de 15 s)"],
 ["Elegí una categoría. Las mezclas son pre-generadas con TNoodle (el generador oficial de la WCA).","Pick a category. Scrambles are pre-generated with TNoodle (the official WCA scramble program).","Escolha uma categoria. Os embaralhamentos são pré-gerados com o TNoodle (o gerador oficial da WCA)."],
 ["+ Nueva categoría","+ New category","+ Nova categoria"],["Nombre","Name","Nome"],["Ej: 3x3 con una mano izquierda","E.g. 3x3 left-handed","Ex.: 3x3 com a mão esquerda"],["Imagen (opcional)","Image (optional)","Imagem (opcional)"],
-["Mezclas de","Scrambles from","Embaralhamentos de"],["Sin mezcla","No scramble","Sem embaralhamento"],["◀ Mezcla anterior","◀ Previous scramble","◀ Embaralhamento anterior"],["Mezcla siguiente ▶","Next scramble ▶","Próximo embaralhamento ▶"],["No hay una mezcla anterior.","There is no previous scramble.","Não há embaralhamento anterior."],["Mezcla (opcional): si la pegás, se arma la imagen","Scramble (optional): paste it to get the image","Embaralhamento (opcional): cole para gerar a imagem"],["Pausa desde (s)","Pause from (s)","Pausa a partir de (s)"],["Tiempo entre movimientos","Time between moves","Tempo entre movimentos"],["Ver solve en 3D","Watch solve in 3D","Ver solve em 3D"],["Ocultar 3D","Hide 3D","Ocultar 3D"],["Velocidad","Speed","Velocidade"],["Reiniciar","Restart","Reiniciar"],["Reproducir","Play","Reproduzir"],["Pausa","Pause","Pausa"],["Cubo Bluetooth: esta sala no es de 3x3","Bluetooth cube: this room is not 3x3","Cubo Bluetooth: esta sala não é 3x3"],["Solución","Solution","Solução"],["movimientos","moves","movimentos"],["mov/s","moves/s","mov/s"],["Pausas","Pauses","Pausas"],["antes del movimiento","before move","antes do movimento"],["Sin pausas largas.","No long pauses.","Sem pausas longas."],["Información que se muestra","Information shown","Informação exibida"],["Tag para agregar o quitar","Tag to add or remove","Tag para adicionar ou remover"],["Cerrar edición","Close editing","Fechar edição"],["Nombre (opcional)","Name (optional)","Nome (opcional)"],["AUF (oculto hasta que lo pidas)","AUF (hidden until you ask for it)","AUF (oculto até você pedir)"],["Algoritmo (oculto hasta que lo pidas)","Algorithm (hidden until you ask for it)","Algoritmo (oculto até você pedir)"],["Tocá un tag para elegirle color","Tap a tag to pick its color","Toque numa tag para escolher a cor"],["Ocultar mezcla","Hide scramble","Ocultar embaralhamento"],["Mostrar mezcla","Show scramble","Mostrar embaralhamento"],["Importante:","Important:","Importante:"],["En Cubic Timer tenés que descargar el archivo como copia de seguridad, no con la opción para exportar a otros timers.","In Cubic Timer you must download the file as a backup, not with the option to export to other timers.","No Cubic Timer você precisa baixar o arquivo como cópia de segurança, não com a opção de exportar para outros timers."],["Megaminx y 3x3 a ciegas (3BLD) se ponen en carpetas aparte, no en las que ya vienen hechas.","Megaminx and 3x3 blindfolded (3BLD) go in separate folders, not in the ones that come already made.","Megaminx e 3x3 às cegas (3BLD) ficam em pastas separadas, não nas que já vêm prontas."],["Importar desde otras apps","Import from other apps","Importar de outros apps"],["Elegí la app y el archivo, y después qué sesiones querés cargar en esta categoría. Todo lo que elijas va directo acá, sin importar cómo se llamen.","Pick the app and the file, then which sessions you want to load into this category. Everything you choose goes straight here, whatever it’s called.","Escolha o app e o arquivo e depois quais sessões quer carregar nesta categoria. Tudo o que escolher vai direto para cá, não importa o nome."],["Los tiempos van a esta categoría:","The times go to this category:","Os tempos vão para esta categoria:"],["Elegí qué sesiones cargar en esta categoría:","Choose which sessions to load into this category:","Escolha quais sessões carregar nesta categoria:"],["En csTimer: Exportar → «Exportar a archivo».","In csTimer: Export → “Export to file”.","No csTimer: Exportar → «Exportar para arquivo»."],["Elegí el archivo exportado desde Cubic Timer.","Choose the file exported from Cubic Timer.","Escolha o arquivo exportado do Cubic Timer."],["En Twisty Timer: exportá el CSV.","In Twisty Timer: export the CSV.","No Twisty Timer: exporte o CSV."],["Seleccionar todas","Select all","Selecionar todas"],["Importar seleccionadas","Import selected","Importar selecionadas"],["tiempos","times","tempos"],["Tipos de stackmat ▾","Types of stackmat ▾","Tipos de stackmat ▾"],["Stackmat (cable)","Stackmat (wired)","Stackmat (cabo)"],["Stackmat con Bluetooth","Stackmat with Bluetooth","Stackmat com Bluetooth"],["Cubo con Bluetooth","Bluetooth cube","Cubo com Bluetooth"],["Bluetooth: conectando…","Bluetooth: connecting…","Bluetooth: conectando…"],["Bluetooth: desconectado","Bluetooth: disconnected","Bluetooth: desconectado"],["Bluetooth: este navegador no lo permite (usá Chrome o Edge)","Bluetooth: this browser doesn’t support it (use Chrome or Edge)","Bluetooth: este navegador não suporta (use Chrome ou Edge)"],["Bluetooth: no elegiste ningún dispositivo","Bluetooth: no device was chosen","Bluetooth: nenhum dispositivo escolhido"],["Bluetooth: no se pudo conectar","Bluetooth: couldn’t connect","Bluetooth: não foi possível conectar"],["Cubo Bluetooth: por ahora solo se soportan cubos 3x3","Bluetooth cube: only 3x3 cubes are supported for now","Cubo Bluetooth: por enquanto só cubos 3x3 são suportados"],["Cubo Bluetooth: leyendo estado…","Bluetooth cube: reading state…","Cubo Bluetooth: lendo estado…"],["Cubo Bluetooth: listo · mové para empezar","Bluetooth cube: ready · move to start","Cubo Bluetooth: pronto · mova para começar"],["Cubo Bluetooth: resuelto · armá la mezcla","Bluetooth cube: solved · set up the scramble","Cubo Bluetooth: resolvido · faça o embaralhamento"],["Cubo Bluetooth: conectado · armá la mezcla","Bluetooth cube: connected · set up the scramble","Cubo Bluetooth: conectado · faça o embaralhamento"],["No pude leer la dirección MAC del cubo automáticamente. Ingresala (formato AA:BB:CC:DD:EE:FF):","I couldn’t read the cube’s MAC address automatically. Enter it (format AA:BB:CC:DD:EE:FF):","Não consegui ler o endereço MAC do cubo automaticamente. Digite (formato AA:BB:CC:DD:EE:FF):"],["Solo podés agregar una penalización, no quitarla.","You can only add a penalty, not remove it.","Você só pode adicionar uma penalidade, não removê-la."],["Tocá un tiempo para marcarlo como +2 o DNF. Solo se puede agregar una penalización, no quitarla.","Tap a time to mark it as +2 or DNF. A penalty can only be added, not removed.","Toque em um tempo para marcá-lo como +2 ou DNF. Só é possível adicionar uma penalidade, não removê-la."],["¿Marcar este tiempo como +2? No se puede deshacer.","Mark this time as +2? This can’t be undone.","Marcar este tempo como +2? Isso não pode ser desfeito."],["¿Marcar este tiempo como DNF? No se puede deshacer.","Mark this time as DNF? This can’t be undone.","Marcar este tempo como DNF? Isso não pode ser desfeito."],["Revisar","Review","Revisar"],["Volver","Back","Voltar"],["«Sin mezcla» no se puede combinar con otros puzzles: borrá los otros primero.","“No scramble” can’t be combined with other puzzles: remove the others first.","«Sem embaralhamento» não pode ser combinado com outros puzzles: apague os outros primeiro."],["Borrá «Sin mezcla» antes de agregar un puzzle.","Remove “No scramble” before adding a puzzle.","Apague «Sem embaralhamento» antes de adicionar um puzzle."],["← Categorías","← Categories","← Categorias"],["Otros promedios…","Other averages…","Outras médias…"],
+["Mezclas de","Scrambles from","Embaralhamentos de"],["Sin mezcla","No scramble","Sem embaralhamento"],["Colores del cubo","Cube colors","Cores do cubo"],["Tocá un color del cubo para cambiarlo.","Tap a cube color to change it.","Toque em uma cor do cubo para mudá-la."],["Elegí el nuevo color:","Pick the new color:","Escolha a nova cor:"],["Restaurar colores","Reset colors","Restaurar cores"],["Bluetooth: no hay ningún timer GAN para elegir (por ahora solo funcionan los GAN)","Bluetooth: no GAN timer to choose from (only GAN timers work for now)","Bluetooth: nenhum timer GAN para escolher (por enquanto só funcionam os GAN)"],["◀ Mezcla anterior","◀ Previous scramble","◀ Embaralhamento anterior"],["Mezcla siguiente ▶","Next scramble ▶","Próximo embaralhamento ▶"],["No hay una mezcla anterior.","There is no previous scramble.","Não há embaralhamento anterior."],["Mezcla (opcional): si la pegás, se arma la imagen","Scramble (optional): paste it to get the image","Embaralhamento (opcional): cole para gerar a imagem"],["Pausa desde (s)","Pause from (s)","Pausa a partir de (s)"],["Tiempo entre movimientos","Time between moves","Tempo entre movimentos"],["Ver solve en 3D","Watch solve in 3D","Ver solve em 3D"],["Ocultar 3D","Hide 3D","Ocultar 3D"],["Velocidad","Speed","Velocidade"],["Reiniciar","Restart","Reiniciar"],["Reproducir","Play","Reproduzir"],["Pausa","Pause","Pausa"],["Cubo Bluetooth: esta sala no es de 3x3","Bluetooth cube: this room is not 3x3","Cubo Bluetooth: esta sala não é 3x3"],["Solución","Solution","Solução"],["movimientos","moves","movimentos"],["mov/s","moves/s","mov/s"],["Pausas","Pauses","Pausas"],["antes del movimiento","before move","antes do movimento"],["Sin pausas largas.","No long pauses.","Sem pausas longas."],["Información que se muestra","Information shown","Informação exibida"],["Tag para agregar o quitar","Tag to add or remove","Tag para adicionar ou remover"],["Cerrar edición","Close editing","Fechar edição"],["Nombre (opcional)","Name (optional)","Nome (opcional)"],["AUF (oculto hasta que lo pidas)","AUF (hidden until you ask for it)","AUF (oculto até você pedir)"],["Algoritmo (oculto hasta que lo pidas)","Algorithm (hidden until you ask for it)","Algoritmo (oculto até você pedir)"],["Tocá un tag para elegirle color","Tap a tag to pick its color","Toque numa tag para escolher a cor"],["Ocultar mezcla","Hide scramble","Ocultar embaralhamento"],["Mostrar mezcla","Show scramble","Mostrar embaralhamento"],["Importante:","Important:","Importante:"],["En Cubic Timer tenés que descargar el archivo como copia de seguridad, no con la opción para exportar a otros timers.","In Cubic Timer you must download the file as a backup, not with the option to export to other timers.","No Cubic Timer você precisa baixar o arquivo como cópia de segurança, não com a opção de exportar para outros timers."],["Megaminx y 3x3 a ciegas (3BLD) se ponen en carpetas aparte, no en las que ya vienen hechas.","Megaminx and 3x3 blindfolded (3BLD) go in separate folders, not in the ones that come already made.","Megaminx e 3x3 às cegas (3BLD) ficam em pastas separadas, não nas que já vêm prontas."],["Importar desde otras apps","Import from other apps","Importar de outros apps"],["Elegí la app y el archivo, y después qué sesiones querés cargar en esta categoría. Todo lo que elijas va directo acá, sin importar cómo se llamen.","Pick the app and the file, then which sessions you want to load into this category. Everything you choose goes straight here, whatever it’s called.","Escolha o app e o arquivo e depois quais sessões quer carregar nesta categoria. Tudo o que escolher vai direto para cá, não importa o nome."],["Los tiempos van a esta categoría:","The times go to this category:","Os tempos vão para esta categoria:"],["Elegí qué sesiones cargar en esta categoría:","Choose which sessions to load into this category:","Escolha quais sessões carregar nesta categoria:"],["En csTimer: Exportar → «Exportar a archivo».","In csTimer: Export → “Export to file”.","No csTimer: Exportar → «Exportar para arquivo»."],["Elegí el archivo exportado desde Cubic Timer.","Choose the file exported from Cubic Timer.","Escolha o arquivo exportado do Cubic Timer."],["En Twisty Timer: exportá el CSV.","In Twisty Timer: export the CSV.","No Twisty Timer: exporte o CSV."],["Seleccionar todas","Select all","Selecionar todas"],["Importar seleccionadas","Import selected","Importar selecionadas"],["tiempos","times","tempos"],["Tipos de stackmat ▾","Types of stackmat ▾","Tipos de stackmat ▾"],["Stackmat (cable)","Stackmat (wired)","Stackmat (cabo)"],["Stackmat con Bluetooth","Stackmat with Bluetooth","Stackmat com Bluetooth"],["Cubo con Bluetooth","Bluetooth cube","Cubo com Bluetooth"],["Bluetooth: conectando…","Bluetooth: connecting…","Bluetooth: conectando…"],["Bluetooth: desconectado","Bluetooth: disconnected","Bluetooth: desconectado"],["Bluetooth: este navegador no lo permite (usá Chrome o Edge)","Bluetooth: this browser doesn’t support it (use Chrome or Edge)","Bluetooth: este navegador não suporta (use Chrome ou Edge)"],["Bluetooth: no elegiste ningún dispositivo","Bluetooth: no device was chosen","Bluetooth: nenhum dispositivo escolhido"],["Bluetooth: no se pudo conectar","Bluetooth: couldn’t connect","Bluetooth: não foi possível conectar"],["Cubo Bluetooth: por ahora solo se soportan cubos 3x3","Bluetooth cube: only 3x3 cubes are supported for now","Cubo Bluetooth: por enquanto só cubos 3x3 são suportados"],["Cubo Bluetooth: leyendo estado…","Bluetooth cube: reading state…","Cubo Bluetooth: lendo estado…"],["Cubo Bluetooth: listo · mové para empezar","Bluetooth cube: ready · move to start","Cubo Bluetooth: pronto · mova para começar"],["Cubo Bluetooth: resuelto · armá la mezcla","Bluetooth cube: solved · set up the scramble","Cubo Bluetooth: resolvido · faça o embaralhamento"],["Cubo Bluetooth: conectado · armá la mezcla","Bluetooth cube: connected · set up the scramble","Cubo Bluetooth: conectado · faça o embaralhamento"],["No pude leer la dirección MAC del cubo automáticamente. Ingresala (formato AA:BB:CC:DD:EE:FF):","I couldn’t read the cube’s MAC address automatically. Enter it (format AA:BB:CC:DD:EE:FF):","Não consegui ler o endereço MAC do cubo automaticamente. Digite (formato AA:BB:CC:DD:EE:FF):"],["Solo podés agregar una penalización, no quitarla.","You can only add a penalty, not remove it.","Você só pode adicionar uma penalidade, não removê-la."],["Tocá un tiempo para marcarlo como +2 o DNF. Solo se puede agregar una penalización, no quitarla.","Tap a time to mark it as +2 or DNF. A penalty can only be added, not removed.","Toque em um tempo para marcá-lo como +2 ou DNF. Só é possível adicionar uma penalidade, não removê-la."],["¿Marcar este tiempo como +2? No se puede deshacer.","Mark this time as +2? This can’t be undone.","Marcar este tempo como +2? Isso não pode ser desfeito."],["¿Marcar este tiempo como DNF? No se puede deshacer.","Mark this time as DNF? This can’t be undone.","Marcar este tempo como DNF? Isso não pode ser desfeito."],["Revisar","Review","Revisar"],["Volver","Back","Voltar"],["«Sin mezcla» no se puede combinar con otros puzzles: borrá los otros primero.","“No scramble” can’t be combined with other puzzles: remove the others first.","«Sem embaralhamento» não pode ser combinado com outros puzzles: apague os outros primeiro."],["Borrá «Sin mezcla» antes de agregar un puzzle.","Remove “No scramble” before adding a puzzle.","Apague «Sem embaralhamento» antes de adicionar um puzzle."],["← Categorías","← Categories","← Categorias"],["Otros promedios…","Other averages…","Outras médias…"],
 ["ao (sin mejor ni peor)","ao (dropping best and worst)","ao (sem melhor e pior)"],["mo (media de todos)","mo (mean of all)","mo (média de todos)"],["Empezar","Start","Começar"],["Últimos","Last","Últimos"],["días","days","dias"],["Orden","Sort","Ordem"],
 ["Más recientes","Newest first","Mais recentes"],["Más rápidos primero","Fastest first","Mais rápidos primeiro"],["Más lentos primero","Slowest first","Mais lentos primeiro"],["Más antiguos","Oldest first","Mais antigos"],
 ["Borrar categoría","Delete category","Apagar categoria"],["¿Seguro? Se borran sus tiempos","Sure? Its times will be deleted","Tem certeza? Os tempos serão apagados"],["✕ Salir","✕ Exit","✕ Sair"],["Inspección: sí","Inspection: on","Inspeção: sim"],["Inspección: no","Inspection: off","Inspeção: não"],
@@ -3512,7 +3525,7 @@ render();
 })();
 </script>
 <script type="text/sq-app">
-/* smartcube-web-bluetooth © Paulo Poliva y gan-web-bluetooth © Andy Fedotov — licencia MIT (https://github.com/poliva/smartcube-web-bluetooth). Adaptada: sin rxjs, aes-js ni lz-string (reemplazos propios verificados contra node:crypto y contra las capturas de cubos reales del repositorio). */
+/* smartcube-web-bluetooth © Pau Oliva y Andy Fedotov, gan-web-bluetooth © Andy Fedotov — licencia MIT (texto completo en «Licencias de terceros», al pie de la página) (https://github.com/poliva/smartcube-web-bluetooth). Adaptada: sin rxjs, aes-js ni lz-string (reemplazos propios verificados contra node:crypto y contra las capturas de cubos reales del repositorio). */
 (function(){
 "use strict";
 const __defs = {};
@@ -9585,14 +9598,14 @@ function cubeState(N, scr) {
   return st;
 }
 function cubeSvg(N, scr, cell) {
-  cell = cell || 14; const M = N - 1, off = { U: [1, 0], L: [0, 1], F: [1, 1], R: [2, 1], B: [3, 1], D: [1, 2] };
+  cell = cell || 14; const M = N - 1, off = { U: [1, 0], L: [0, 1], F: [1, 1], R: [2, 1], B: [3, 1], D: [1, 2] }, SCH = window.sqCubeScheme ? window.sqCubeScheme() : null;
   const st = cubeState(N, scr), o = [];
   st.forEach(k => {
     const f = nl(k.n), [x, y, z] = k.p; let c, r;
     if (f === "U") { c = (x + M) / 2; r = (z + M) / 2; } else if (f === "D") { c = (x + M) / 2; r = (M - z) / 2; }
     else if (f === "F") { c = (x + M) / 2; r = (M - y) / 2; } else if (f === "B") { c = (M - x) / 2; r = (M - y) / 2; }
     else if (f === "R") { c = (M - z) / 2; r = (M - y) / 2; } else { c = (z + M) / 2; r = (M - y) / 2; }
-    o.push(`<rect x="${(off[f][0] * N + c) * cell + off[f][0] * 3}" y="${(off[f][1] * N + r) * cell + off[f][1] * 3}" width="${cell - 1}" height="${cell - 1}" rx="2" fill="${CLR[k.c]}"/>`);
+    o.push(`<rect x="${(off[f][0] * N + c) * cell + off[f][0] * 3}" y="${(off[f][1] * N + r) * cell + off[f][1] * 3}" width="${cell - 1}" height="${cell - 1}" rx="2" data-c="${k.c}" fill="${(SCH && SCH[k.c]) || CLR[k.c]}"/>`);
   });
   return `<svg viewBox="0 0 ${4 * N * cell + 9} ${3 * N * cell + 6}" width="${4 * N * cell + 9}" height="${3 * N * cell + 6}" style="max-width:100%;height:auto">${o.join("")}</svg>`;
 }
@@ -9822,9 +9835,26 @@ window.sqTimerCats = () => allCats().map(c => ({ id: c.id, name: c.name }));
 const bestSolve = id => { let b = null; solvesOf(id).forEach(s => { if (!s.dnf && (!b || eff(s) < eff(b))) b = s; }); return b; };
 const best = id => { const b = bestSolve(id); return b ? eff(b) : null; };
 const tip = s => new Date(s.date).toLocaleString() + (s.comment ? "\nComentario: " + s.comment : "");
+window.sqCubeScheme = () => { if (window.sqView === "vs") return null; const c = (typeof R !== "undefined" && R.open && R.cat) || cur; return c && D.clr && D.clr[c.id] ? D.clr[c.id] : null; };
+const CLR_SW = ["#f4f4f4", "#f2c200", "#d6342c", "#f08a1c", "#2fa84f", "#2b63d9", "#e84a9a", "#8b5cf6", "#9aa0a6", "#111111"];
+let clrFace = null;
+function renderClr() {
+  const box = $("tmClrBox"), c = cur, comps = compsOf(c), ok = c.id !== "fmc" && comps.length && comps.every(p => NX[p]);
+  box.classList.toggle("hidden", !ok); if (!ok) return;
+  $("tmClrSvg").innerHTML = cubeSvg(3, "", 20); $("tmClrRst").classList.toggle("hidden", !(D.clr && D.clr[c.id])); $("tmClrPick").classList.toggle("hidden", !clrFace);
+  if (clrFace) { const cur0 = (D.clr && D.clr[c.id] && D.clr[c.id][clrFace]) || CLR[clrFace]; $("tmClrSvg").querySelectorAll("rect").forEach(r => { if (r.dataset.c === clrFace) { r.setAttribute("stroke", "var(--accent)"); r.setAttribute("stroke-width", "2"); } }); $("tmClrIn").value = /^#[0-9a-f]{6}$/i.test(cur0) ? cur0 : "#ffffff"; }
+}
+function setClr(col) { if (!clrFace) return; D.clr = D.clr || {}; D.clr[cur.id] = Object.assign({}, D.clr[cur.id], { [clrFace]: col }); save(); renderClr(); }
+(function () {
+  const sw = $("tmClrSw"); CLR_SW.forEach(col => { const b = document.createElement("button"); b.type = "button"; b.className = "small"; b.style.cssText = "width:34px;height:34px;padding:0;border-radius:8px;background:" + col; b.setAttribute("aria-label", col); b.onclick = () => setClr(col); sw.append(b); });
+  const inp = document.createElement("input"); inp.type = "color"; inp.id = "tmClrIn"; inp.style.cssText = "width:44px;height:34px;padding:0;border:none;background:none"; inp.oninput = () => setClr(inp.value); sw.append(inp);
+  $("tmClrSvg").onclick = e => { const f = e.target && e.target.dataset && e.target.dataset.c; if (!f) return; clrFace = f; renderClr(); };
+  $("tmClrRst").onclick = () => { if (D.clr) delete D.clr[cur.id]; clrFace = null; save(); renderClr(); };
+})();
 function renderCat() {
+  clrFace = null;
   if (pruneAvgs(cur.id)) save();
-  const c = cur, S = solvesOf(c.id); $("tmTitle").textContent = c.name; $("tmCat").classList.toggle("fmcmode", c.id === "fmc"); if (c.id === "fmc") { renderFmc(); return; }
+  const c = cur, S = solvesOf(c.id); $("tmTitle").textContent = c.name; $("tmCat").classList.toggle("fmcmode", c.id === "fmc"); if (c.id === "fmc") { $("tmClrBox").classList.add("hidden"); renderFmc(); return; }
   const pbS = bestSolve(c.id), cells = [["PB single", pbS ? fmt(eff(pbS)) : "—", pbS ? tip(pbS) : ""]];
   const keys = ["mo3", "ao5", "ao12"]; avgsOf(c.id).forEach(a => { if (!keys.includes(a.key)) keys.push(a.key); });
   keys.sort((a, b) => (+a.slice(2)) - (+b.slice(2)) || a.localeCompare(b));
@@ -9835,7 +9865,7 @@ function renderCat() {
   });
   $("tmStats").innerHTML = cells.map(x => `<div class="tmst"${x[2] ? ` title="${esc(x[2])}"` : ""}><small>${x[0]}</small><b>${x[1]}</b></div>`).join("");
   $("tmFocus").checked = !(D.set && D.set.focus === false); $("tmInspLen").value = String(inspLen()); drawBeeps(); $("tmDelCat").classList.toggle("hidden", !!c.builtin); $("tmMDate").max = dayKey(Date.now()); if (!$("tmMDate").value) $("tmMDate").value = dayKey(Date.now());
-  renderList(); renderChart(); renderStats30(); renderDist(); renderToday(); renderPer(); poolInfo(c); renderPend(c);
+  renderList(); renderChart(); renderStats30(); renderDist(); renderToday(); renderPer(); poolInfo(c); renderPend(c); renderClr();
 }
 function renderToday() {
   const S = solvesOf(cur.id), k = dayKey(Date.now()), t = S.filter(s => dayKey(s.date) === k); let best = null; t.forEach(s => { if (!s.dnf) { const e = eff(s); if (best == null || e < best) best = e; } });
@@ -10667,9 +10697,14 @@ $("tmDelCat").onclick = () => {
   if (!delArm) { delArm = true; $("tmDelCat").textContent = "¿Seguro? Se borran sus tiempos"; setTimeout(() => { delArm = false; $("tmDelCat").textContent = "Borrar categoría"; }, 4000); return; }
   delArm = false; $("tmDelCat").textContent = "Borrar categoría"; delCat(cur.id);
 };
+/* Al cargar a mano también se puede escribir sin coma: las últimas 2 cifras son centésimas, las 2 anteriores segundos, el resto minutos (1234 = 12.34, 13200 = 1:32.00) */
+function parseTimeIn(t) {
+  t = String(t).trim(); if (/^\d{3,}$/.test(t)) { const cs = +t.slice(-2), ss = +t.slice(-4, -2), mm = +(t.slice(0, -4) || 0); if (ss > 59) return null; const ms = ((mm * 60 + ss) * 100 + cs) * 10; return ms > 0 ? ms : null; }
+  return parseTime(t);
+}
 function parseTime(t) { t = String(t).trim().replace(",", "."); const m = /^(?:(\d+):)?(\d+(?:\.\d{1,3})?)$/.exec(t); if (!m) return null; const ms = ((+m[1] || 0) * 60 + parseFloat(m[2])) * 1000; return ms > 0 ? Math.round(ms) : null; }
 $("tmMAdd").onclick = () => {
-  const ms = parseTime($("tmMTime").value); if (ms === null) { toast("Tiempo inválido. Usá 12.34 o 1:02.34."); return; }
+  const ms = parseTimeIn($("tmMTime").value); if (ms === null) { toast("Tiempo inválido. Usá 12.34, 1:02.34 o 1234."); return; }
   const dt = new Date(($("tmMDate").value || dayKey(Date.now())) + "T12:00:00").getTime(); if (!isFinite(dt) || dt > Date.now() + 864e5) { toast("Fecha inválida."); return; }
   const scrTx = $("tmMScr").value.split("\n").map(x => x.trim()).filter(Boolean).join("\n"), S = solvesOf(cur.id); S.push({ id: uid(), ms, plus: 0, dnf: false, date: dt, scramble: scrTx, comment: $("tmMCmt").value.trim(), manual: true }); S.sort((a, b) => a.date - b.date);
   delSeq++; save(); $("tmMTime").value = ""; $("tmMCmt").value = ""; $("tmMScr").value = ""; $("tmMPrev").innerHTML = ""; toast("Tiempo agregado."); renderCat();
@@ -10869,14 +10904,14 @@ $("rmDel").onclick = () => {
 };
 function parseEntry(t) {
   t = String(t).trim(); if (/^dnf$/i.test(t)) return { ms: 0, plus: 0, dnf: true };
-  const m = /^(.*?)\s*(\+2?)?$/.exec(t), ms = parseTime(m[1]); return ms === null ? null : { ms, plus: m[2] ? 1 : 0, dnf: false };
+  const m = /^(.*?)\s*(\+2?)?$/.exec(t), ms = parseTimeIn(m[1]); return ms === null ? null : { ms, plus: m[2] ? 1 : 0, dnf: false };
 }
 /* Solo se escribe un tiempo después de tocar el botón: así nunca hay un campo abierto que se "coma" las teclas del timer. */
 function openAddTime() {
   if (!R.open || R.phase === "running" || (R.mode === "avg" && R.sess.length >= R.n)) return;
   inspStop(); const w = $("tmDlg"); w.classList.remove("hidden");
-  w.querySelector(".tmbox").innerHTML = `<h3>Agregar tiempo</h3><div class="meta">Resolución ${R.sess.length + 1}${R.mode === "avg" ? ` de ${R.n}` : ""} · formatos: 12.34 · 1:02.34 · 12.34+ (con +2) · DNF</div><input id="aT" autocomplete="off" placeholder="12.34"><div class="meta" id="aErr" style="color:var(--warn)"></div><div class="row"><button id="aX">Cancelar</button><span style="flex:1"></span><button class="main" id="aOk">Agregar</button></div>`;
-  const close = () => w.classList.add("hidden"), go = () => { const e = parseEntry($("aT").value); if (!e) { $("aErr").textContent = "Tiempo inválido. Usá 12.34 o 1:02.34."; return; } close(); R.pen = e.plus; R.dnf = e.dnf; finish(e.ms, true); };
+  w.querySelector(".tmbox").innerHTML = `<h3>Agregar tiempo</h3><div class="meta">Resolución ${R.sess.length + 1}${R.mode === "avg" ? ` de ${R.n}` : ""} · formatos: 12.34 · 1:02.34 · 1234 (sin coma: 13200 = 1:32.00) · 12.34+ (con +2) · DNF</div><input id="aT" autocomplete="off" placeholder="12.34"><div class="meta" id="aErr" style="color:var(--warn)"></div><div class="row"><button id="aX">Cancelar</button><span style="flex:1"></span><button class="main" id="aOk">Agregar</button></div>`;
+  const close = () => w.classList.add("hidden"), go = () => { const e = parseEntry($("aT").value); if (!e) { $("aErr").textContent = "Tiempo inválido. Usá 12.34, 1:02.34 o 1234."; return; } close(); R.pen = e.plus; R.dnf = e.dnf; finish(e.ms, true); };
   $("aX").onclick = close; $("aOk").onclick = go; $("aT").onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); go(); } };
   $("aT").focus();
 }
@@ -11153,7 +11188,7 @@ function drawStkMenu() {
       stkMenu(false); if (BT.busy) return; const was = it.on(); stackOff(); btOff(); stkSay(""); if (was) return;
       if (it.id !== "cable" && !navigator.bluetooth) { stkSay(btTr("Bluetooth: este navegador no lo permite (usá Chrome o Edge)")); return; }
       BT.busy = true; if (it.id !== "cable") stkSay(btTr("Bluetooth: conectando…"));
-      try { await it.go(); } catch (e) { btOff(); stkSay(it.id === "cable" ? "Stackmat: Sin encontrar" : (e && e.name === "NotFoundError" ? btTr("Bluetooth: no elegiste ningún dispositivo") : btTr("Bluetooth: no se pudo conectar"))); }
+      try { await it.go(); } catch (e) { btOff(); stkSay(it.id === "cable" ? "Stackmat: Sin encontrar" : (e && e.name === "NotFoundError" ? btTr(it.id === "timer" ? "Bluetooth: no hay ningún timer GAN para elegir (por ahora solo funcionan los GAN)" : "Bluetooth: no elegiste ningún dispositivo") : btTr("Bluetooth: no se pudo conectar"))); }
       BT.busy = false; stkMark();
     }; m.appendChild(b); });
 }
@@ -11304,7 +11339,8 @@ async function onMsg(p) {
     const r = Math.max(1, Math.min(999, d.r | 0)), isNew = !peers.has(m.id), nm = String(d.n || "?").slice(0, 16), num = a => Array.isArray(a) ? a.slice(0, 200).map(x => typeof x === "number" ? x : null) : [];
     peers.set(m.id, { n: nm, r, ph: PH.includes(d.ph) ? d.ph : "scr", t: num(d.t), p: num(d.p), ab: !!d.ab, seen: Date.now() }); seenMax.add(m.id);
     if (isNew) sys("joined", nm);
-    if ((d.pv | 0) > cfg.pv && core().POOLS[d.pz]) { cfg = { pz: d.pz, pv: d.pv | 0, md: d.md === "elim" ? "elim" : "pts" }; applyCfgUi(); ensurePool(); }
+    const dpv = Number.isFinite(+d.pv) && +d.pv > 0 && +d.pv < 4e12 ? Math.floor(+d.pv) : 0;   /* Date.now() no entra en 32 bits: con «| 0» la mitad de las veces quedaba negativo y los invitados se quedaban en 3x3 */
+    if (dpv > cfg.pv && core().POOLS[d.pz]) { cfg = { pz: d.pz, pv: dpv, md: d.md === "elim" ? "elim" : "pts" }; applyCfgUi(); ensurePool(); }
     if (st.ph === "scr" && r > st.r) { st.r = r; bcast(); }
     if (st.ph === "rdy") maybeGo();
   } else if (m.y === "hi") setTimeout(bcast, Math.random() * 600);
@@ -11388,7 +11424,7 @@ function vsStkDraw() {
       if (it.id === "cable") { $("vsStk").textContent = t("stackWait"); const ok = await S.on(onPack); if (!ok) { $("vsStk").textContent = t("stackErr"); return; } vsStkMark(); sm.last = performance.now(); return; }
       if (!navigator.bluetooth) { $("vsStk").textContent = "Bluetooth: este navegador no lo permite (usá Chrome o Edge)"; return; }
       $("vsStk").textContent = "Bluetooth: conectando…";
-      try { await S.btOn(it.id, vsBtEnv()); } catch (e) { S.btOff(); $("vsStk").textContent = e && e.name === "NotFoundError" ? "Bluetooth: no elegiste ningún dispositivo" : "Bluetooth: no se pudo conectar"; }
+      try { await S.btOn(it.id, vsBtEnv()); } catch (e) { S.btOff(); $("vsStk").textContent = e && e.name === "NotFoundError" ? (it.id === "timer" ? "Bluetooth: no hay ningún timer GAN para elegir (por ahora solo funcionan los GAN)" : "Bluetooth: no elegiste ningún dispositivo") : "Bluetooth: no se pudo conectar"; }
       vsStkMark();
     }; m.appendChild(b); });
 }
@@ -12286,7 +12322,7 @@ if (window.sqToday) window.sqToday.render();
     var D = null, LD = null, DJ = null; try { D = JSON.parse(localStorage.getItem("squareq_timer_v1") || "null"); } catch (e) {} try { LD = JSON.parse(localStorage.getItem("squareq_learn_v2") || "null"); } catch (e) {} try { DJ = JSON.parse(localStorage.getItem("practicador_algs_v1") || "null"); } catch (e) {}
     var names = {}; (window.sqTimerCats ? window.sqTimerCats() : []).forEach(function (c) { names[c.id] = window.sqTr ? window.sqTr(c.name) : c.name; });
     var total = 0, days = {}, cats = [], bests = {}; if (D && D.solves) Object.keys(D.solves).forEach(function (id) { var S = D.solves[id] || [], b = null; S.forEach(function (x) { total++; days[ymd(new Date(x.date))] = 1; if (!x.dnf) { var e = x.ms + 2000 * (x.plus || 0); if (b == null || e < b) b = e; } }); if (S.length) cats.push({ n: names[id] || id, k: S.length, b: b, id: id }); bests[id] = b; });
-    cats.sort(function (a, b) { return b.k - a.k; }); var ks = Object.keys(days).sort(), best = 0, run = 0, prev = null; ks.forEach(function (k) { run = prev && addDays(prev, 1) === k ? run + 1 : 1; if (run > best) best = run; prev = k; });
+    cats.sort(function (a, b) { return b.k - a.k; }); if (window.sqPracDays) window.sqPracDays().forEach(function (k) { days[k] = 1; }); var ks = Object.keys(days).sort(), best = 0, run = 0, prev = null; ks.forEach(function (k) { run = prev && addDays(prev, 1) === k ? run + 1 : 1; if (run > best) best = run; prev = k; });
     var cur = 0, d = ymd(); if (!days[d]) d = addDays(d, -1); while (days[d]) { cur++; d = addDays(d, -1); }
     var fmc = D && D.fmc && D.fmc.list ? D.fmc.list.filter(function (a) { return a.ok; }).length : 0;
     var folders = ((DJ && DJ.folders) || []).concat((LD && LD.own) || []), practiced = ((DJ && DJ.folders) || []).filter(function (f) { return (f.cases || []).some(function (c) { return (c.times || []).length; }); }).length, learned = 0;
@@ -12613,7 +12649,21 @@ async function baseSet(dev, v) { const d = await sdb(); if (!d) return false; re
 const devId = () => { let v = null; try { v = localStorage.getItem("sq_devid"); if (!v) { v = hex(rnd(8)); localStorage.setItem("sq_devid", v); } } catch (e) {} return v || "x" + hex(rnd(6)); };
 const wts = () => { try { return JSON.parse(localStorage.getItem("sq_wts") || "{}") || {}; } catch (e) { return {}; } };
 async function localPack() { await window.sqStore.flush(); const all = window.sqStore.allOwn(), t = wts(), k = {}; KEYS.forEach(n => { if (typeof all[n] === "string") k[n] = [all[n], +t[n] || 0]; }); return k; }
-const hashOf = o => { let h = 2166136261; Object.keys(o).sort().forEach(k => { const s = k + "\n" + (o[k] == null ? "" : o[k]); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } }); return (h >>> 0).toString(36); };
+/* forma canónica: sin importar el orden de claves ni de listas (cada dispositivo puede ordenar distinto) */
+const canon = v => Array.isArray(v) ? "[" + v.map(canon).sort().join(",") + "]" : v !== null && typeof v === "object" ? "{" + Object.keys(v).sort().map(k => JSON.stringify(k) + ":" + canon(v[k])).join(",") + "}" : JSON.stringify(v);
+const hashOf = o => { let h = 2166136261; Object.keys(o).sort().forEach(k => { let c = o[k]; try { c = canon(JSON.parse(o[k])); } catch (e) {} const s = k + "\n" + (c == null ? "" : c); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } }); return (h >>> 0).toString(36); };
+/* Sin un estado común previo no se sabe qué se borró. Pero si una solve (o categoría) está a la vez en el timer y en la papelera, es que se borró en algún lado: se manda a la papelera acá también. */
+function applyTrash(out) {
+  try {
+    if (!out.squareq_timer_v1 || !out.squareq_trash_v1) return;
+    const D = JSON.parse(out.squareq_timer_v1), T = JSON.parse(out.squareq_trash_v1), ids = new Set(), cats = new Set(); let ch = false;
+    (T.items || []).forEach(it => { const d = it && it.data; if (!d) return; if (it.type === "solve" && d.s && d.s.id) ids.add(d.s.id); if (it.type === "solveBatch") (d.solves || []).forEach(x => x && x.id && ids.add(x.id)); if (it.type === "cat" && d.cat && d.cat.id) cats.add(d.cat.id); });
+    if (D.solves) Object.keys(D.solves).forEach(cid => { if (cats.has(cid)) { delete D.solves[cid]; ch = true; return; } const a = D.solves[cid]; if (Array.isArray(a)) { const b = a.filter(x => !(x && ids.has(x.id))); if (b.length !== a.length) { D.solves[cid] = b; ch = true; } } });
+    if (Array.isArray(D.cats)) { const b = D.cats.filter(c => !(c && cats.has(c.id))); if (b.length !== D.cats.length) { D.cats = b; ch = true; } }
+    if (D.avgs) Object.keys(D.avgs).forEach(cid => { if (cats.has(cid)) { delete D.avgs[cid]; ch = true; } else if (Array.isArray(D.avgs[cid])) { const b = D.avgs[cid].filter(a => !(a && Array.isArray(a.ids) && a.ids.some(i => ids.has(i)))); if (b.length !== D.avgs[cid].length) { D.avgs[cid] = b; ch = true; } } });
+    if (ch) out.squareq_timer_v1 = JSON.stringify(D);
+  } catch (e) {}
+}
 /* fusiona dos paquetes {clave:[texto, fecha]} → {clave: texto} (solo claves que quedan) */
 function mergePacks(base, mine, theirs, myDev, theirDev) {
   const out = {}; let changed = 0;
@@ -12625,6 +12675,7 @@ function mergePacks(base, mine, theirs, myDev, theirDev) {
     const rw = r[1] > l[1] || (r[1] === l[1] && theirDev > myDev), m = JSON.stringify(m3(pb, pl, pr, rw));
     out[k] = m; if (m !== JSON.stringify(pl)) changed++;
   });
+  if (!base) applyTrash(out);
   return { out, changed };
 }
 async function gz(str) { if (!window.CompressionStream) return { c: 0, b: enc.encode(str) }; const cs = new CompressionStream("gzip"), w = cs.writable.getWriter(); w.write(enc.encode(str)); w.close(); return { c: 1, b: new Uint8Array(await new Response(cs.readable).arrayBuffer()) }; }
@@ -12756,6 +12807,22 @@ function init() {
   $("syIn").onkeydown = e => { if (e.key === "Enter") $("syGo").click(); };
   $("syCancel").onclick = () => end(PL("Cancelado. No se cambió nada.", "Cancelled. Nothing was changed.", "Cancelado. Nada foi alterado."));
   const pl = $("sqPrivLnk"); if (pl) { const pp = () => { pl.textContent = PL("Política de privacidad", "Privacy policy", "Política de privacidade"); }; pp(); pl.onclick = e => { e.preventDefault(); if (window.sqPrivShow) window.sqPrivShow(); }; const lm0 = $("langMenu"); if (lm0) lm0.addEventListener("click", () => setTimeout(pp, 0)); }
+  const ll = $("sqLicLnk"); if (ll) {
+    const MIT = "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.";
+    const LIBS = [["smartcube-web-bluetooth", "MIT License\n\nCopyright (c) Pau Oliva, https://github.com/poliva\nCopyright (c) Andy Fedotov, https://github.com/afedotov", "https://github.com/poliva/smartcube-web-bluetooth"], ["gan-web-bluetooth", "MIT License\n\nCopyright (c) Andy Fedotov, https://github.com/afedotov", "https://github.com/afedotov/gan-web-bluetooth"], ["MQTT.js", "MIT License\n\nCopyright (c) MQTT.js contributors", "https://github.com/mqttjs/MQTT.js"]];
+    const pl2 = () => { ll.textContent = PL("Licencias de terceros", "Third-party licenses", "Licenças de terceiros"); }; pl2();
+    ll.onclick = e => {
+      e.preventDefault(); if ($("sqLic")) return; const o = document.createElement("div"); o.id = "sqLic"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+      o.style.cssText = "position:fixed;inset:0;z-index:99997;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px";
+      const b = document.createElement("div"); b.className = "panel"; b.style.cssText = "max-width:720px;max-height:88vh;overflow:auto;width:100%";
+      const h = document.createElement("h3"); h.textContent = PL("Licencias de terceros", "Third-party licenses", "Licenças de terceiros"); b.append(h);
+      const n = document.createElement("p"); n.className = "meta"; n.textContent = PL("Square-Q usa estas librerías de código abierto. Sus avisos de copyright y su licencia se reproducen acá.", "Square-Q uses these open-source libraries. Their copyright notices and licenses are reproduced here.", "O Square-Q usa estas bibliotecas de código aberto. Seus avisos de copyright e licença são reproduzidos aqui."); b.append(n);
+      LIBS.forEach(l => { const t = document.createElement("h4"); t.style.margin = "12px 0 2px"; t.textContent = l[0]; const u = document.createElement("div"); u.className = "meta"; u.textContent = l[2]; const pre = document.createElement("pre"); pre.className = "meta"; pre.style.cssText = "white-space:pre-wrap;margin:4px 0"; pre.textContent = l[1] + "\n\n" + MIT; b.append(t, u, pre); });
+      const t2 = document.createElement("p"); t2.className = "meta"; t2.textContent = PL("Las mezclas pre-generadas provienen de TNoodle (generador oficial de la WCA). GoatCounter se usa como servicio de estadísticas.", "Pre-generated scrambles come from TNoodle (the official WCA scramble generator). GoatCounter is used as an analytics service.", "Os embaralhamentos pré-gerados vêm do TNoodle (gerador oficial da WCA). O GoatCounter é usado como serviço de estatísticas."); b.append(t2);
+      const c = document.createElement("button"); c.className = "main"; c.textContent = PL("Cerrar", "Close", "Fechar"); c.onclick = () => o.remove(); b.append(c); o.append(b); o.onclick = ev => { if (ev.target === o) o.remove(); }; document.body.append(o);
+    };
+    const lm1 = $("langMenu"); if (lm1) lm1.addEventListener("click", () => setTimeout(pl2, 0));
+  }
   const lm = $("langMenu"); if (lm) lm.addEventListener("click", () => setTimeout(paint, 0));
 }
 window.sqSync = { mergePacks, m3 };
