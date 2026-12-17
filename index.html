@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<!-- Estadísticas (GoatCounter): reemplazá TUCODIGO por el que elegiste al crear tu cuenta en goatcounter.com -->
+<!-- Estadísticas (GoatCounter) y política de privacidad: ver el script de más abajo. GoatCounter solo carga después de que el usuario acepta la política. -->
 <script>window.sqFileUi=function(inp){if(!inp||inp._sqUi)return;inp._sqUi=1;var T={es:["Seleccionar archivo","Sin archivos seleccionados"],en:["Choose file","No file chosen"],pt:["Escolher arquivo","Nenhum arquivo selecionado"]};
 var tx=function(){return T[(document.documentElement.lang||"es").slice(0,2)]||T.es};var b=document.createElement("button"),sp=document.createElement("span");b.type="button";b.className="small";sp.className="meta";sp.style.marginLeft="6px";
 var sync=function(){b.textContent=tx()[0];var f=inp.files&&inp.files[0];sp.textContent=f?f.name:tx()[1]};
@@ -13,7 +13,76 @@ inp.after(b,sp);sync();new MutationObserver(sync).observe(document.documentEleme
 window.sqImgShrink=function(src,max,q){return new Promise(function(ok){try{var im=new Image();im.onload=function(){try{var s=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(im.width*s));cv.height=Math.max(1,Math.round(im.height*s));var g=cv.getContext("2d");if(!g)return ok(null);g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);var d=cv.toDataURL("image/webp",q);if(d.indexOf("data:image/webp")!==0)d=cv.toDataURL("image/jpeg",q);ok(d.length<src.length*.9?d:null)}catch(e){ok(null)}};im.onerror=function(){ok(null)};im.src=src}catch(e){ok(null)}})};
 window.sqImgPass=function(items,save,max,q,minLen){max=max||480;q=q||.62;minLen=minLen||40000;var todo=(items||[]).filter(function(c){return c&&typeof c.img==="string"&&c.img.indexOf("data:image/")===0&&c.img.length>minLen});if(!todo.length)return Promise.resolve(0);var i=0,ch=0;return new Promise(function(done){(function next(){if(i>=todo.length){if(ch){try{save()}catch(e){}}return done(ch)}var c=todo[i++];window.sqImgShrink(c.img,max,q).then(function(d){if(d&&c.img&&d.length<c.img.length){c.img=d;ch++}setTimeout(next,60)})})()})};
 </script>
-<script>(function(){var GC="TUCODIGO";if(!GC||GC==="TUCODIGO")return;var g=document.createElement("script");g.async=true;g.setAttribute("data-goatcounter","https://"+GC+".goatcounter.com/count");g.src="https://gc.zgo.at/count.js";document.head.appendChild(g);})();</script>
+<script>(function(){
+var V="2026-12-17",GC="squareqqqqq",K="sq_privacy";
+function rec(){try{var j=JSON.parse(localStorage.getItem(K)||"null");return j&&j.v===V?j:null}catch(e){return null}}
+function ok(){var j=rec();return !!(j&&j.ok!==0)}
+function put(a,l){try{localStorage.setItem(K,JSON.stringify({v:V,ok:a?1:0,t:Date.now(),l:l}))}catch(e){}try{window.dispatchEvent(new Event("sqpriv"))}catch(e){}}
+function loadGC(fresh){if(window.__sqgc)return;window.__sqgc=1;var g=document.createElement("script");g.async=true;g.setAttribute("data-goatcounter","https://"+GC+".goatcounter.com/count");g.src="https://gc.zgo.at/count.js";if(fresh)g.onload=function(){try{window.sqCount&&window.sqCount("acepto-politica")}catch(e){}};document.head.appendChild(g)}
+var P={
+es:{t:"Política de privacidad",upd:"Última actualización: 17/12/2026",sum:"Square-Q no tiene cuentas ni guarda tus datos en servidores propios. Todo lo que cargás queda en tu navegador. Si no la aceptás, las salas VS, la sincronización y el envío de reportes por mail quedan bloqueados; el resto de la página sigue funcionando.",
+s:[["Qué se guarda y dónde","Tus tiempos, categorías, algoritmos, ajustes y perfiles se guardan solo en tu navegador (almacenamiento local e IndexedDB). No los recibimos ni los vemos. Si borrás los datos del navegador se pierden: hacé copias de seguridad desde la página de inicio."],
+["Estadísticas anónimas","Usamos GoatCounter, un servicio de estadísticas pensado para respetar la privacidad: sin cookies y sin identificarte. Mide visitas y eventos de uso (páginas vistas, país, tipo de navegador o dispositivo, tamaño de pantalla, sitio de origen). Según el propio servicio no guarda tu dirección IP. Nunca incluye tus tiempos ni tus datos de Square-Q. Solo se activa después de que aceptás."],
+["Salas VS y sincronización entre dispositivos","Usan servidores MQTT públicos de terceros (broker.emqx.io, broker.hivemq.com, test.mosquitto.org y mqtt.eclipseprojects.io) solo como intermediarios. Lo que pasa por ellos va cifrado de punta a punta con una clave que sale del código de la sala o de la sincronización y que solo conocen los participantes: esos servidores no pueden leerlo, pero, como cualquier servidor, ven tu dirección IP y que te conectaste. La conexión no es directa entre dispositivos, así que los usuarios no ven la IP de los demás. El nombre que elegís en una sala lo ven los demás participantes. Compartí los códigos solo con tus dispositivos o personas de confianza. Al sincronizar, tus datos se copian al dispositivo que elegís y se unen con los de él; nosotros no guardamos nada."],
+["Otros servicios que intervienen","La librería de conexión (MQTT.js) se descarga de jsDelivr cuando usás salas VS o sincronización. El proveedor donde está alojada la página puede registrar datos técnicos de acceso (como tu IP), igual que cualquier sitio web. Bluetooth y micrófono (Stackmat) los procesa tu navegador en tu dispositivo: no se graba ni se envía nada."],
+["Reportes de errores por mail","Si nos escribís por mail para reportar un problema, el servicio de correo nos da acceso a tu dirección de email y a los datos públicos de tu cuenta de correo (por ejemplo el nombre y la foto que tengas visibles), además de lo que escribas o adjuntes en el mensaje. Nada más que eso: no tenemos acceso a tus datos de Square-Q ni a tu cuenta. Sin aceptar esta política no se muestra el mail de contacto."],
+["Tu control","Podés exportar, cargar o borrar todos tus datos desde la propia página. Como no tenemos tus datos, no podemos recuperarlos ni borrarlos por vos."],
+["Menores y uso","La página no pide datos personales ni cuentas. Si sos menor de edad, usala con permiso de un adulto responsable. Se ofrece «tal cual», sin garantías; cuidar tus datos (copias de seguridad) es responsabilidad tuya."],
+["Cambios y tu aceptación","Si esta política cambia, te la vamos a pedir de nuevo. Tu aceptación (versión y fecha) se guarda solo en tu navegador, para no volver a preguntarte."]],
+ok:"Acepto y continuar",no:"No acepto",close:"Cerrar",wd:"Retirar mi aceptación",acc:"Ya aceptaste esta política."},
+en:{t:"Privacy policy",upd:"Last updated: 2026-12-17",sum:"Square-Q has no accounts and doesn't keep your data on its own servers. Everything you enter stays in your browser. If you don't accept it, VS rooms, sync and bug reports by email stay blocked; the rest of the site keeps working.",
+s:[["What is stored and where","Your times, categories, algorithms, settings and profiles are stored only in your browser (local storage and IndexedDB). We don't receive or see them. If you clear your browser data they are lost: make backups from the home page."],
+["Anonymous statistics","We use GoatCounter, a privacy-friendly analytics service: no cookies and no identification. It measures visits and usage events (pages viewed, country, browser or device type, screen size, referring site). According to the service itself it doesn't store your IP address. It never includes your times or your Square-Q data. It only turns on after you accept."],
+["VS rooms and device sync","They use third-party public MQTT servers (broker.emqx.io, broker.hivemq.com, test.mosquitto.org and mqtt.eclipseprojects.io) only as relays. Whatever goes through them is end-to-end encrypted with a key derived from the room or sync code, known only to the participants: those servers can't read it, but, like any server, they see your IP address and that you connected. The connection is not direct between devices, so users don't see each other's IP. The name you choose in a room is seen by the other participants. Share codes only with your own devices or people you trust. When syncing, your data is copied to the device you choose and merged with theirs; we store nothing."],
+["Other services involved","The connection library (MQTT.js) is downloaded from jsDelivr when you use VS rooms or sync. The provider hosting the page may log technical access data (such as your IP), like any website. Bluetooth and the microphone (Stackmat) are handled by your browser on your device: nothing is recorded or sent."],
+["Bug reports by email","If you email us to report a problem, your email service gives us access to your email address and the public information of your email account (for example the name and photo you have visible), plus whatever you write or attach in the message. Nothing more than that: we have no access to your Square-Q data or your account. Without accepting this policy the contact email is not shown."],
+["Your control","You can export, load or delete all your data from the page itself. Since we don't have your data, we can't recover or delete it for you."],
+["Minors and use","The site asks for no personal data or accounts. If you are a minor, use it with a responsible adult's permission. It is provided \"as is\", without warranties; looking after your data (backups) is your responsibility."],
+["Changes and your acceptance","If this policy changes, we will ask you again. Your acceptance (version and date) is stored only in your browser, so we don't ask again."]],
+ok:"I accept and continue",no:"I don't accept",close:"Close",wd:"Withdraw my acceptance",acc:"You have accepted this policy."},
+pt:{t:"Política de privacidade",upd:"Última atualização: 17/12/2026",sum:"O Square-Q não tem contas nem guarda seus dados em servidores próprios. Tudo o que você insere fica no seu navegador. Se você não aceitar, as salas VS, a sincronização e o envio de relatórios por e-mail ficam bloqueados; o resto do site continua funcionando.",
+s:[["O que é guardado e onde","Seus tempos, categorias, algoritmos, ajustes e perfis ficam só no seu navegador (armazenamento local e IndexedDB). Nós não os recebemos nem vemos. Se você apagar os dados do navegador eles se perdem: faça cópias de segurança na página inicial."],
+["Estatísticas anônimas","Usamos o GoatCounter, um serviço de estatísticas que respeita a privacidade: sem cookies e sem identificar você. Mede visitas e eventos de uso (páginas vistas, país, tipo de navegador ou dispositivo, tamanho da tela, site de origem). Segundo o próprio serviço, não guarda seu endereço IP. Nunca inclui seus tempos nem seus dados do Square-Q. Só é ativado depois que você aceita."],
+["Salas VS e sincronização entre dispositivos","Usam servidores MQTT públicos de terceiros (broker.emqx.io, broker.hivemq.com, test.mosquitto.org e mqtt.eclipseprojects.io) apenas como intermediários. O que passa por eles vai criptografado de ponta a ponta com uma chave derivada do código da sala ou da sincronização, que só os participantes conhecem: esses servidores não conseguem ler, mas, como qualquer servidor, veem seu endereço IP e que você se conectou. A conexão não é direta entre dispositivos, então os usuários não veem o IP uns dos outros. O nome que você escolhe em uma sala é visto pelos outros participantes. Compartilhe códigos só com seus dispositivos ou pessoas de confiança. Ao sincronizar, seus dados são copiados para o dispositivo que você escolher e unidos aos dele; nós não guardamos nada."],
+["Outros serviços envolvidos","A biblioteca de conexão (MQTT.js) é baixada do jsDelivr quando você usa salas VS ou sincronização. O provedor onde o site está hospedado pode registrar dados técnicos de acesso (como seu IP), como qualquer site. Bluetooth e microfone (Stackmat) são processados pelo seu navegador no seu dispositivo: nada é gravado nem enviado."],
+["Relatórios de erros por e-mail","Se você nos escrever por e-mail para relatar um problema, o serviço de e-mail nos dá acesso ao seu endereço de e-mail e às informações públicas da sua conta de e-mail (por exemplo o nome e a foto que estiverem visíveis), além do que você escrever ou anexar na mensagem. Nada além disso: não temos acesso aos seus dados do Square-Q nem à sua conta. Sem aceitar esta política o e-mail de contato não é mostrado."],
+["Seu controle","Você pode exportar, carregar ou apagar todos os seus dados no próprio site. Como não temos seus dados, não podemos recuperá-los nem apagá-los por você."],
+["Menores e uso","O site não pede dados pessoais nem contas. Se você é menor de idade, use com permissão de um adulto responsável. É oferecido «como está», sem garantias; cuidar dos seus dados (cópias de segurança) é responsabilidade sua."],
+["Mudanças e sua aceitação","Se esta política mudar, vamos pedir de novo. Sua aceitação (versão e data) fica só no seu navegador, para não perguntar de novo."]],
+ok:"Aceito e continuo",no:"Não aceito",close:"Fechar",wd:"Retirar minha aceitação",acc:"Você já aceitou esta política."}};
+function lang(){var l=null;try{l=localStorage.getItem("squareq_lang")}catch(e){}if(!l)l=(navigator.language||"es").slice(0,2);return P[l]?l:"es"}
+var FL={es:'<svg width="24" height="16" viewBox="0 0 24 16" style="vertical-align:-3px;margin-right:6px;border-radius:2px"><rect width="24" height="16" fill="#c60b1e"/><rect y="4" width="24" height="8" fill="#ffc400"/></svg>',
+en:'<svg width="24" height="16" viewBox="0 0 24 16" style="vertical-align:-3px;margin-right:6px;border-radius:2px"><rect width="24" height="16" fill="#012169"/><path d="M0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="3"/><path d="M0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg>',
+pt:'<svg width="24" height="16" viewBox="0 0 24 16" style="vertical-align:-3px;margin-right:6px;border-radius:2px"><rect width="24" height="16" fill="#009b3a"/><path d="M12 2 22 8 12 14 2 8Z" fill="#fedf00"/><circle cx="12" cy="8" r="3.2" fill="#002776"/></svg>'};
+var NM={es:"Español",en:"English",pt:"Português"};
+/* o = {first: se está abriendo la página, onAccept: función que sigue si acepta, onDone: función que sigue pase lo que pase} */
+function show(o){
+ o=o||{};var d=document.createElement("div");d.id="sqPriv";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+ var st=document.createElement("style");st.textContent="#sqPriv{position:fixed;inset:0;z-index:2147483000;background:#f6f7f4;color:#1d2321;overflow:auto;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}@media(prefers-color-scheme:dark){#sqPriv{background:#14181a;color:#e8ece9}}#sqPriv .pb{max-width:720px;margin:0 auto;padding:18px 16px 24px}#sqPriv h2{margin:.2em 0}#sqPriv h3{margin:1em 0 .2em;font-size:1rem}#sqPriv p{margin:.3em 0}#sqPriv button{font:inherit;padding:10px 16px;border-radius:10px;border:1px solid #888;background:transparent;color:inherit;cursor:pointer;margin:6px 8px 0 0}#sqPriv button.m{background:#1f6f5c;color:#fff;border-color:#1f6f5c}#sqPriv .l button{padding:6px 12px;margin:0 8px 0 0;display:inline-flex;align-items:center}#sqPriv .l button[aria-pressed=true]{outline:2px solid #1f6f5c}";
+ d.appendChild(st);var box=document.createElement("div");box.className="pb";d.appendChild(box);
+ var cur=lang(),prev=document.body.style.overflow;
+ function close(){d.remove();document.body.style.overflow=prev}
+ function draw(){var x=P[cur],acc=ok(),h='<div class="l">';["es","en","pt"].forEach(function(k){h+='<button type="button" data-l="'+k+'" aria-pressed="'+(k===cur)+'">'+FL[k]+NM[k]+'</button>'});
+  h+='</div><h2>'+x.t+'</h2><p style="opacity:.7;font-size:.9rem">'+x.upd+'</p><p><b>'+x.sum+'</b></p>';
+  x.s.forEach(function(s,i){h+='<h3>'+(i+1)+'. '+s[0]+'</h3><p>'+s[1]+'</p>'});
+  h+='<div style="margin-top:14px">';
+  if(acc)h+='<p style="opacity:.8">'+x.acc+'</p><button type="button" class="m" id="sqPrivX">'+x.close+'</button><button type="button" id="sqPrivWd">'+x.wd+'</button>';
+  else h+='<button type="button" class="m" id="sqPrivOk">'+x.ok+'</button><button type="button" id="sqPrivNo">'+x.no+'</button>';
+  h+='</div>';box.innerHTML=h;
+  box.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){cur=b.dataset.l;draw()}});
+  var q=function(i){return box.querySelector(i)};
+  if(q("#sqPrivOk"))q("#sqPrivOk").onclick=function(){put(1,cur);close();loadGC(1);if(o.onAccept)o.onAccept();if(o.onDone)o.onDone()};
+  if(q("#sqPrivNo"))q("#sqPrivNo").onclick=function(){put(0,cur);close();if(o.onDone)o.onDone()};
+  if(q("#sqPrivX"))q("#sqPrivX").onclick=function(){close();if(o.onDone)o.onDone()};
+  if(q("#sqPrivWd"))q("#sqPrivWd").onclick=function(){put(0,cur);location.reload()}}
+ document.body.style.overflow="hidden";draw();document.body.appendChild(d);
+}
+window.sqPrivOk=ok;
+window.sqPrivGate=function(cb){if(rec()){if(ok())loadGC(0);cb();return}show({first:1,onDone:cb})};
+window.sqPrivShow=function(){if(!document.getElementById("sqPriv"))show({})};
+window.sqPrivNeed=function(after){if(ok()){if(after)after();return true}if(!document.getElementById("sqPriv"))show({onAccept:after});return false};
+if(ok())loadGC(0);
+})();</script>
 <script>
 /* Square-Q · instalación como app
    Se registra ACÁ, antes de cargar los datos del usuario: el navegador dispara "beforeinstallprompt" apenas puede
@@ -69,7 +138,8 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
   var noop = { allOwn: function () { var o = {}; try { for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (OWN.test(k)) o[k] = LS.getItem(k); } } catch (e) {} return o; }, clearOwn: function () { try { Object.keys(this.allOwn()).forEach(function (k) { LS.removeItem(k); }); } catch (e) {} }, lock: function () {}, flush: function () { return Promise.resolve(); }, idb: false };
   window.sqStore = noop;
   window.sqSnap = { latest: function (cb) { cb(null); } };
-  if (!LS || !P || !window.indexedDB) { whenDom(function () { collect(); runApps(); }); return; }
+  var gate = function (cb) { (window.sqPrivGate || function (c) { c(); })(cb); };
+  if (!LS || !P || !window.indexedDB) { whenDom(function () { collect(); gate(runApps); }); return; }
 
   var oGet = P.getItem, oSet = P.setItem, oRem = P.removeItem, mem = {}, db = null, on = false, locked = false, dirty = {}, timer = 0, busy = 0, waiters = [];
   function ls(k) { try { return oGet.call(LS, k); } catch (e) { return null; } }
@@ -85,18 +155,23 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
       tx.onerror = tx.onabort = function () { busy--; on = false; if (v !== null) { lsSet(k, v); lsSet("sq_ts_" + k, String(t)); } idle(); };   /* si IndexedDB falla, vuelve a localStorage */
     } catch (e) { busy--; on = false; if (v !== null) lsSet(k, v); idle(); }
   }
-  function flushNow() { clearTimeout(timer); timer = 0; Object.keys(dirty).forEach(function (k) { var d = dirty[k]; delete dirty[k]; put(k, d.v, d.t); }); }
+  function flushNow() { if (wtT) saveWt(); clearTimeout(timer); timer = 0; Object.keys(dirty).forEach(function (k) { var d = dirty[k]; delete dirty[k]; put(k, d.v, d.t); }); }
   function schedule(k, v) { var t = Date.now(); dirty[k] = { v: v, t: t }; if (v !== null && v.length <= MIRROR_MAX) { lsSet(k, v); lsSet("sq_ts_" + k, String(t)); } else if (v === null) { lsDel(k); lsDel("sq_ts_" + k); }
     clearTimeout(timer); timer = setTimeout(flushNow, 150); }
 
+  var wt = {}, wtT = 0; try { wt = JSON.parse(oGet.call(LS, "sq_wts") || "{}") || {}; } catch (e) { wt = {}; }
+  function touch(k) { wt[k] = Date.now(); clearTimeout(wtT); wtT = setTimeout(saveWt, 400); }
+  function saveWt() { clearTimeout(wtT); wtT = 0; lsSet("sq_wts", JSON.stringify(wt)); }
   P.getItem = function (k) { if (this === LS && on && BIG.test(k)) return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; return oGet.apply(this, arguments); };
   P.setItem = function (k, v) {
     if (this === LS && locked && OWN.test(k)) return;
+    if (this === LS && OWN.test(k)) touch(k);
     if (this === LS && on && BIG.test(k)) { v = String(v); mem[k] = v; schedule(k, v); return; }
     return oSet.apply(this, arguments);
   };
   P.removeItem = function (k) {
     if (this === LS && locked && OWN.test(k)) return;
+    if (this === LS && OWN.test(k)) touch(k);
     if (this === LS && on && BIG.test(k)) { delete mem[k]; schedule(k, null); return; }
     return oRem.apply(this, arguments);
   };
@@ -107,6 +182,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
     allOwn: function () { var o = {}; try { for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (OWN.test(k)) o[k] = oGet.call(LS, k); } } catch (e) {} Object.keys(mem).forEach(function (k) { if (OWN.test(k)) o[k] = mem[k]; }); return o; },
     clearOwn: function () { var self = this; Object.keys(self.allOwn()).forEach(function (k) { LS.removeItem(k); }); },
     lock: function () { locked = true; },
+    snapNow: function (cb) { try { snapSave("presync-" + Date.now(), window.sqStore.allOwn(), cb); } catch (e) { cb(); } },
     flush: function () { flushNow(); return new Promise(function (res) { if (!busy && !timer) res(); else waiters.push(res); }); }
   };
 
@@ -157,7 +233,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
   }
   window.sqSnap = { latest: function (cb) { snapOpen(function (d) { if (!d) return cb(null); try { var r = d.transaction("s").objectStore("s").getAll(); r.onsuccess = function () { var a = (r.result || []).sort(function (x, y) { return y.t - x.t; }); d.close(); cb(a[0] || null); }; r.onerror = function () { d.close(); cb(null); }; } catch (e) { cb(null); } }); } };
   var guard = new Promise(function (res) { setTimeout(res, 4000); });
-  Promise.race([init(), guard]).then(function () { whenDom(function () { collect(); snapIfNew(); runApps(); }); });
+  Promise.race([init(), guard]).then(function () { whenDom(function () { collect(); gate(function () { snapIfNew(); runApps(); }); }); });
 })();
 </script>
 
@@ -455,7 +531,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
   .tmst small{display:block;color:var(--muted);font-size:.72rem}.tmst b{font-size:1.15rem;font-variant-numeric:tabular-nums}
   .tmlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;margin-top:10px;max-height:420px;overflow:auto}
   .tmcell{padding:8px 4px;font-variant-numeric:tabular-nums}.cases li.dragging{opacity:.45}.cases li.dropT{outline:2px dashed var(--accent,#3cc24a);outline-offset:-2px}button.drag{cursor:grab;touch-action:none;letter-spacing:-2px}
-  .tmcell.sel{outline:2px solid var(--accent);outline-offset:-2px;background:color-mix(in srgb,var(--accent) 20%,var(--panel))}.tmrun.wk :is(#rmCm,#rmAdd,#rmDel,#rmPeek,#rmNew,#rmShare,#rmCmtBox){display:none!important}.wkrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.wkrow b{flex:1;min-width:110px}.tmcell.bad{color:var(--warn)}.tmrun.hscr #rmPrev{visibility:hidden}.stkwrap{position:relative}.stkmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:240px;display:flex;flex-direction:column;gap:4px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.35)}.stkmenu.hidden{display:none}.stkmenu button{text-align:left;width:100%}.stkmenu .stkh{padding:4px 8px;font-size:.8rem;opacity:.7}
+  .tmcell.sel{outline:2px solid var(--accent);outline-offset:-2px;background:color-mix(in srgb,var(--accent) 20%,var(--panel))}.tmrun.wk :is(#rmCm,#rmAdd,#rmDel,#rmPeek,#rmNew,#rmShare,#rmCmtBox,#rmPrevS,#rmNextS){display:none!important}.wkrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.wkrow b{flex:1;min-width:110px}.tmcell.bad{color:var(--warn)}.tmrun.hscr #rmPrev{visibility:hidden}.stkwrap{position:relative}.stkmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:240px;display:flex;flex-direction:column;gap:4px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.35)}.stkmenu.hidden{display:none}.stkmenu button{text-align:left;width:100%}.stkmenu .stkh{padding:4px 8px;font-size:.8rem;opacity:.7}
   .tmbig{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tmbig button{flex:1 1 120px;padding:14px 10px;font-weight:700}
   @media (pointer:coarse){.kbdhint{display:none}}
   .tmrun .tmmid{overflow-y:auto;overflow-x:hidden}
@@ -918,10 +994,17 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
     <input type="file" id="sqFile" accept=".json,application/json" multiple class="hidden"></div>
     <div class="row hidden" id="sqAsk" style="width:100%"><span data-i="ask"></span><button id="sqYes" class="main" data-i="yes"></button><button id="sqNo" data-i="no"></button></div>
   </section>
+  <section class="sqsp" id="sqSync" style="border-style:solid;margin-top:12px">
+    <div><b id="syT"></b><div class="meta" id="syN"></div><div class="meta" id="syLast"></div></div>
+    <div class="row"><button id="syShow"></button><input id="syIn" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" style="width:200px"><button id="syGo"></button><button id="syCancel" class="hidden"></button></div>
+    <div id="syCode" class="hidden" style="width:100%"><div class="meta" id="syCodeH"></div><div class="mono" id="syCodeTx" style="font-size:1.8rem;letter-spacing:.12em;font-weight:700"></div><div class="meta"><span id="syCdL"></span><span id="syCdTx"></span></div></div>
+    <div class="meta" id="syMsg" style="width:100%"></div>
+  </section>
   <!-- SPONSOR: completá nombre y link en SPONSOR (al final del script) -->
   <section class="sqsp" id="spSec"><div class="spBrand"><a id="spLogoA" class="hidden" target="_blank" rel="noopener sponsored" aria-label="REYCUBE"><img id="spLogo" alt="REYCUBE" width="64" height="64"></a><div><small data-i="spons"></small><div id="spName"></div></div></div><a class="sqbtn" id="spLink" target="_blank" rel="noopener sponsored"></a></section>
   <details class="panel" id="sqBug" style="margin-top:18px"><summary id="sqBugS" style="cursor:pointer"></summary><div id="sqBugB"></div></details>
   <p class="meta" style="text-align:center;margin-top:24px" data-i="foot"></p>
+  <p class="meta" style="text-align:center"><a href="#" id="sqPrivLnk" style="color:var(--muted)"></a></p>
 </main>
 <main id="viewTimer" class="hidden">
   <div id="tmGrid">
@@ -982,6 +1065,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
     <section class="panel"><h3 style="margin:0">Estadísticas · últimos 30 días</h3><div class="tmcal" id="tmCal"></div><div class="meta" id="tmCalHint">Más brillante = mejor tiempo del día, comparado con tus otros días</div><div class="meta" id="tmCalSum"></div><div class="meta" id="tmCalDay" role="status" aria-live="polite"></div><div id="tmTop"></div></section>
     <section class="panel"><h3 style="margin:0 0 6px">Cargar un tiempo a mano</h3>
       <div class="row"><input id="tmMTime" placeholder="12.34 o 1:02.34" style="width:140px"><input id="tmMDate" type="date"><input id="tmMCmt" placeholder="Comentario (opcional)" style="flex:1 1 140px"></div>
+      <div class="row" style="margin-top:6px"><textarea id="tmMScr" rows="2" placeholder="Mezcla (opcional): si la pegás, se arma la imagen" style="flex:1 1 100%;font-family:ui-monospace,Menlo,Consolas,monospace" spellcheck="false" autocomplete="off"></textarea></div><div id="tmMPrev"></div>
       <div class="row" style="margin-top:6px"><button class="main" id="tmMAdd">Agregar tiempo</button><button id="tmCsvUp" title="Acepta el CSV de Square-Q, el JSON de csTimer y el CSV de Twisty Timer">Subir CSV de tiempos</button><input type="file" id="tmCsvFile" accept=".csv,.json,.txt,text/csv,application/json,text/plain" class="hidden"></div>
       <div class="meta">Los tiempos cargados a mano cuentan solo como single.</div></section>
     <section class="panel"><h3 style="margin:0 0 6px">Importar desde otras apps</h3>
@@ -1038,7 +1122,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
     <aside class="tmside"><div id="rmPrev"></div><div class="meta" id="rmSideT"></div><div id="rmSide" class="tmsidelist"></div></aside>
   </div>
   <div id="rmCmtBox" class="hidden"><textarea id="rmCmt" rows="2" placeholder="Comentario…"></textarea></div>
-  <div class="tmbot"><button id="rm2">+2</button><button id="rmDnf">DNF</button><button id="rmCm">💬 Comentario</button><button id="rmAdd" class="hidden">✍ Agregar tiempo</button><button id="rmDel">Borrar último</button><button class="hidden" id="rmShare" type="button" title="Compartir" aria-label="Compartir">📤</button></div>
+  <div class="tmbot"><button id="rmPrevS">◀ Mezcla anterior</button><button id="rmNextS">Mezcla siguiente ▶</button><button id="rm2">+2</button><button id="rmDnf">DNF</button><button id="rmCm">💬 Comentario</button><button id="rmAdd" class="hidden">✍ Agregar tiempo</button><button id="rmDel">Borrar último</button><button class="hidden" id="rmShare" type="button" title="Compartir" aria-label="Compartir">📤</button></div>
 </div>
 <div id="splitScope" class="hidden">
 <main id="viewSplit">
@@ -2750,7 +2834,7 @@ try { if (localStorage.getItem("squareq_pc_open") === "1") pcOpen(true); } catch
 ["DNF por inspección (más de 17 s)","DNF from inspection (over 17 s)","DNF por inspeção (mais de 17 s)"],["+2 por inspección (más de 15 s)","+2 from inspection (over 15 s)","+2 por inspeção (mais de 15 s)"],
 ["Elegí una categoría. Las mezclas son pre-generadas con TNoodle (el generador oficial de la WCA).","Pick a category. Scrambles are pre-generated with TNoodle (the official WCA scramble program).","Escolha uma categoria. Os embaralhamentos são pré-gerados com o TNoodle (o gerador oficial da WCA)."],
 ["+ Nueva categoría","+ New category","+ Nova categoria"],["Nombre","Name","Nome"],["Ej: 3x3 con una mano izquierda","E.g. 3x3 left-handed","Ex.: 3x3 com a mão esquerda"],["Imagen (opcional)","Image (optional)","Imagem (opcional)"],
-["Mezclas de","Scrambles from","Embaralhamentos de"],["Sin mezcla","No scramble","Sem embaralhamento"],["Pausa desde (s)","Pause from (s)","Pausa a partir de (s)"],["Tiempo entre movimientos","Time between moves","Tempo entre movimentos"],["Ver solve en 3D","Watch solve in 3D","Ver solve em 3D"],["Ocultar 3D","Hide 3D","Ocultar 3D"],["Velocidad","Speed","Velocidade"],["Reiniciar","Restart","Reiniciar"],["Reproducir","Play","Reproduzir"],["Pausa","Pause","Pausa"],["Cubo Bluetooth: esta sala no es de 3x3","Bluetooth cube: this room is not 3x3","Cubo Bluetooth: esta sala não é 3x3"],["Solución","Solution","Solução"],["movimientos","moves","movimentos"],["mov/s","moves/s","mov/s"],["Pausas","Pauses","Pausas"],["antes del movimiento","before move","antes do movimento"],["Sin pausas largas.","No long pauses.","Sem pausas longas."],["Información que se muestra","Information shown","Informação exibida"],["Tag para agregar o quitar","Tag to add or remove","Tag para adicionar ou remover"],["Cerrar edición","Close editing","Fechar edição"],["Nombre (opcional)","Name (optional)","Nome (opcional)"],["AUF (oculto hasta que lo pidas)","AUF (hidden until you ask for it)","AUF (oculto até você pedir)"],["Algoritmo (oculto hasta que lo pidas)","Algorithm (hidden until you ask for it)","Algoritmo (oculto até você pedir)"],["Tocá un tag para elegirle color","Tap a tag to pick its color","Toque numa tag para escolher a cor"],["Ocultar mezcla","Hide scramble","Ocultar embaralhamento"],["Mostrar mezcla","Show scramble","Mostrar embaralhamento"],["Importante:","Important:","Importante:"],["En Cubic Timer tenés que descargar el archivo como copia de seguridad, no con la opción para exportar a otros timers.","In Cubic Timer you must download the file as a backup, not with the option to export to other timers.","No Cubic Timer você precisa baixar o arquivo como cópia de segurança, não com a opção de exportar para outros timers."],["Megaminx y 3x3 a ciegas (3BLD) se ponen en carpetas aparte, no en las que ya vienen hechas.","Megaminx and 3x3 blindfolded (3BLD) go in separate folders, not in the ones that come already made.","Megaminx e 3x3 às cegas (3BLD) ficam em pastas separadas, não nas que já vêm prontas."],["Importar desde otras apps","Import from other apps","Importar de outros apps"],["Elegí la app y el archivo, y después qué sesiones querés cargar en esta categoría. Todo lo que elijas va directo acá, sin importar cómo se llamen.","Pick the app and the file, then which sessions you want to load into this category. Everything you choose goes straight here, whatever it’s called.","Escolha o app e o arquivo e depois quais sessões quer carregar nesta categoria. Tudo o que escolher vai direto para cá, não importa o nome."],["Los tiempos van a esta categoría:","The times go to this category:","Os tempos vão para esta categoria:"],["Elegí qué sesiones cargar en esta categoría:","Choose which sessions to load into this category:","Escolha quais sessões carregar nesta categoria:"],["En csTimer: Exportar → «Exportar a archivo».","In csTimer: Export → “Export to file”.","No csTimer: Exportar → «Exportar para arquivo»."],["Elegí el archivo exportado desde Cubic Timer.","Choose the file exported from Cubic Timer.","Escolha o arquivo exportado do Cubic Timer."],["En Twisty Timer: exportá el CSV.","In Twisty Timer: export the CSV.","No Twisty Timer: exporte o CSV."],["Seleccionar todas","Select all","Selecionar todas"],["Importar seleccionadas","Import selected","Importar selecionadas"],["tiempos","times","tempos"],["Tipos de stackmat ▾","Types of stackmat ▾","Tipos de stackmat ▾"],["Stackmat (cable)","Stackmat (wired)","Stackmat (cabo)"],["Stackmat con Bluetooth","Stackmat with Bluetooth","Stackmat com Bluetooth"],["Cubo con Bluetooth","Bluetooth cube","Cubo com Bluetooth"],["Bluetooth: conectando…","Bluetooth: connecting…","Bluetooth: conectando…"],["Bluetooth: desconectado","Bluetooth: disconnected","Bluetooth: desconectado"],["Bluetooth: este navegador no lo permite (usá Chrome o Edge)","Bluetooth: this browser doesn’t support it (use Chrome or Edge)","Bluetooth: este navegador não suporta (use Chrome ou Edge)"],["Bluetooth: no elegiste ningún dispositivo","Bluetooth: no device was chosen","Bluetooth: nenhum dispositivo escolhido"],["Bluetooth: no se pudo conectar","Bluetooth: couldn’t connect","Bluetooth: não foi possível conectar"],["Cubo Bluetooth: por ahora solo se soportan cubos 3x3","Bluetooth cube: only 3x3 cubes are supported for now","Cubo Bluetooth: por enquanto só cubos 3x3 são suportados"],["Cubo Bluetooth: leyendo estado…","Bluetooth cube: reading state…","Cubo Bluetooth: lendo estado…"],["Cubo Bluetooth: listo · mové para empezar","Bluetooth cube: ready · move to start","Cubo Bluetooth: pronto · mova para começar"],["Cubo Bluetooth: resuelto · armá la mezcla","Bluetooth cube: solved · set up the scramble","Cubo Bluetooth: resolvido · faça o embaralhamento"],["Cubo Bluetooth: conectado · armá la mezcla","Bluetooth cube: connected · set up the scramble","Cubo Bluetooth: conectado · faça o embaralhamento"],["No pude leer la dirección MAC del cubo automáticamente. Ingresala (formato AA:BB:CC:DD:EE:FF):","I couldn’t read the cube’s MAC address automatically. Enter it (format AA:BB:CC:DD:EE:FF):","Não consegui ler o endereço MAC do cubo automaticamente. Digite (formato AA:BB:CC:DD:EE:FF):"],["Solo podés agregar una penalización, no quitarla.","You can only add a penalty, not remove it.","Você só pode adicionar uma penalidade, não removê-la."],["Tocá un tiempo para marcarlo como +2 o DNF. Solo se puede agregar una penalización, no quitarla.","Tap a time to mark it as +2 or DNF. A penalty can only be added, not removed.","Toque em um tempo para marcá-lo como +2 ou DNF. Só é possível adicionar uma penalidade, não removê-la."],["¿Marcar este tiempo como +2? No se puede deshacer.","Mark this time as +2? This can’t be undone.","Marcar este tempo como +2? Isso não pode ser desfeito."],["¿Marcar este tiempo como DNF? No se puede deshacer.","Mark this time as DNF? This can’t be undone.","Marcar este tempo como DNF? Isso não pode ser desfeito."],["Revisar","Review","Revisar"],["Volver","Back","Voltar"],["«Sin mezcla» no se puede combinar con otros puzzles: borrá los otros primero.","“No scramble” can’t be combined with other puzzles: remove the others first.","«Sem embaralhamento» não pode ser combinado com outros puzzles: apague os outros primeiro."],["Borrá «Sin mezcla» antes de agregar un puzzle.","Remove “No scramble” before adding a puzzle.","Apague «Sem embaralhamento» antes de adicionar um puzzle."],["← Categorías","← Categories","← Categorias"],["Otros promedios…","Other averages…","Outras médias…"],
+["Mezclas de","Scrambles from","Embaralhamentos de"],["Sin mezcla","No scramble","Sem embaralhamento"],["◀ Mezcla anterior","◀ Previous scramble","◀ Embaralhamento anterior"],["Mezcla siguiente ▶","Next scramble ▶","Próximo embaralhamento ▶"],["No hay una mezcla anterior.","There is no previous scramble.","Não há embaralhamento anterior."],["Mezcla (opcional): si la pegás, se arma la imagen","Scramble (optional): paste it to get the image","Embaralhamento (opcional): cole para gerar a imagem"],["Pausa desde (s)","Pause from (s)","Pausa a partir de (s)"],["Tiempo entre movimientos","Time between moves","Tempo entre movimentos"],["Ver solve en 3D","Watch solve in 3D","Ver solve em 3D"],["Ocultar 3D","Hide 3D","Ocultar 3D"],["Velocidad","Speed","Velocidade"],["Reiniciar","Restart","Reiniciar"],["Reproducir","Play","Reproduzir"],["Pausa","Pause","Pausa"],["Cubo Bluetooth: esta sala no es de 3x3","Bluetooth cube: this room is not 3x3","Cubo Bluetooth: esta sala não é 3x3"],["Solución","Solution","Solução"],["movimientos","moves","movimentos"],["mov/s","moves/s","mov/s"],["Pausas","Pauses","Pausas"],["antes del movimiento","before move","antes do movimento"],["Sin pausas largas.","No long pauses.","Sem pausas longas."],["Información que se muestra","Information shown","Informação exibida"],["Tag para agregar o quitar","Tag to add or remove","Tag para adicionar ou remover"],["Cerrar edición","Close editing","Fechar edição"],["Nombre (opcional)","Name (optional)","Nome (opcional)"],["AUF (oculto hasta que lo pidas)","AUF (hidden until you ask for it)","AUF (oculto até você pedir)"],["Algoritmo (oculto hasta que lo pidas)","Algorithm (hidden until you ask for it)","Algoritmo (oculto até você pedir)"],["Tocá un tag para elegirle color","Tap a tag to pick its color","Toque numa tag para escolher a cor"],["Ocultar mezcla","Hide scramble","Ocultar embaralhamento"],["Mostrar mezcla","Show scramble","Mostrar embaralhamento"],["Importante:","Important:","Importante:"],["En Cubic Timer tenés que descargar el archivo como copia de seguridad, no con la opción para exportar a otros timers.","In Cubic Timer you must download the file as a backup, not with the option to export to other timers.","No Cubic Timer você precisa baixar o arquivo como cópia de segurança, não com a opção de exportar para outros timers."],["Megaminx y 3x3 a ciegas (3BLD) se ponen en carpetas aparte, no en las que ya vienen hechas.","Megaminx and 3x3 blindfolded (3BLD) go in separate folders, not in the ones that come already made.","Megaminx e 3x3 às cegas (3BLD) ficam em pastas separadas, não nas que já vêm prontas."],["Importar desde otras apps","Import from other apps","Importar de outros apps"],["Elegí la app y el archivo, y después qué sesiones querés cargar en esta categoría. Todo lo que elijas va directo acá, sin importar cómo se llamen.","Pick the app and the file, then which sessions you want to load into this category. Everything you choose goes straight here, whatever it’s called.","Escolha o app e o arquivo e depois quais sessões quer carregar nesta categoria. Tudo o que escolher vai direto para cá, não importa o nome."],["Los tiempos van a esta categoría:","The times go to this category:","Os tempos vão para esta categoria:"],["Elegí qué sesiones cargar en esta categoría:","Choose which sessions to load into this category:","Escolha quais sessões carregar nesta categoria:"],["En csTimer: Exportar → «Exportar a archivo».","In csTimer: Export → “Export to file”.","No csTimer: Exportar → «Exportar para arquivo»."],["Elegí el archivo exportado desde Cubic Timer.","Choose the file exported from Cubic Timer.","Escolha o arquivo exportado do Cubic Timer."],["En Twisty Timer: exportá el CSV.","In Twisty Timer: export the CSV.","No Twisty Timer: exporte o CSV."],["Seleccionar todas","Select all","Selecionar todas"],["Importar seleccionadas","Import selected","Importar selecionadas"],["tiempos","times","tempos"],["Tipos de stackmat ▾","Types of stackmat ▾","Tipos de stackmat ▾"],["Stackmat (cable)","Stackmat (wired)","Stackmat (cabo)"],["Stackmat con Bluetooth","Stackmat with Bluetooth","Stackmat com Bluetooth"],["Cubo con Bluetooth","Bluetooth cube","Cubo com Bluetooth"],["Bluetooth: conectando…","Bluetooth: connecting…","Bluetooth: conectando…"],["Bluetooth: desconectado","Bluetooth: disconnected","Bluetooth: desconectado"],["Bluetooth: este navegador no lo permite (usá Chrome o Edge)","Bluetooth: this browser doesn’t support it (use Chrome or Edge)","Bluetooth: este navegador não suporta (use Chrome ou Edge)"],["Bluetooth: no elegiste ningún dispositivo","Bluetooth: no device was chosen","Bluetooth: nenhum dispositivo escolhido"],["Bluetooth: no se pudo conectar","Bluetooth: couldn’t connect","Bluetooth: não foi possível conectar"],["Cubo Bluetooth: por ahora solo se soportan cubos 3x3","Bluetooth cube: only 3x3 cubes are supported for now","Cubo Bluetooth: por enquanto só cubos 3x3 são suportados"],["Cubo Bluetooth: leyendo estado…","Bluetooth cube: reading state…","Cubo Bluetooth: lendo estado…"],["Cubo Bluetooth: listo · mové para empezar","Bluetooth cube: ready · move to start","Cubo Bluetooth: pronto · mova para começar"],["Cubo Bluetooth: resuelto · armá la mezcla","Bluetooth cube: solved · set up the scramble","Cubo Bluetooth: resolvido · faça o embaralhamento"],["Cubo Bluetooth: conectado · armá la mezcla","Bluetooth cube: connected · set up the scramble","Cubo Bluetooth: conectado · faça o embaralhamento"],["No pude leer la dirección MAC del cubo automáticamente. Ingresala (formato AA:BB:CC:DD:EE:FF):","I couldn’t read the cube’s MAC address automatically. Enter it (format AA:BB:CC:DD:EE:FF):","Não consegui ler o endereço MAC do cubo automaticamente. Digite (formato AA:BB:CC:DD:EE:FF):"],["Solo podés agregar una penalización, no quitarla.","You can only add a penalty, not remove it.","Você só pode adicionar uma penalidade, não removê-la."],["Tocá un tiempo para marcarlo como +2 o DNF. Solo se puede agregar una penalización, no quitarla.","Tap a time to mark it as +2 or DNF. A penalty can only be added, not removed.","Toque em um tempo para marcá-lo como +2 ou DNF. Só é possível adicionar uma penalidade, não removê-la."],["¿Marcar este tiempo como +2? No se puede deshacer.","Mark this time as +2? This can’t be undone.","Marcar este tempo como +2? Isso não pode ser desfeito."],["¿Marcar este tiempo como DNF? No se puede deshacer.","Mark this time as DNF? This can’t be undone.","Marcar este tempo como DNF? Isso não pode ser desfeito."],["Revisar","Review","Revisar"],["Volver","Back","Voltar"],["«Sin mezcla» no se puede combinar con otros puzzles: borrá los otros primero.","“No scramble” can’t be combined with other puzzles: remove the others first.","«Sem embaralhamento» não pode ser combinado com outros puzzles: apague os outros primeiro."],["Borrá «Sin mezcla» antes de agregar un puzzle.","Remove “No scramble” before adding a puzzle.","Apague «Sem embaralhamento» antes de adicionar um puzzle."],["← Categorías","← Categories","← Categorias"],["Otros promedios…","Other averages…","Outras médias…"],
 ["ao (sin mejor ni peor)","ao (dropping best and worst)","ao (sem melhor e pior)"],["mo (media de todos)","mo (mean of all)","mo (média de todos)"],["Empezar","Start","Começar"],["Últimos","Last","Últimos"],["días","days","dias"],["Orden","Sort","Ordem"],
 ["Más recientes","Newest first","Mais recentes"],["Más rápidos primero","Fastest first","Mais rápidos primeiro"],["Más lentos primero","Slowest first","Mais lentos primeiro"],["Más antiguos","Oldest first","Mais antigos"],
 ["Borrar categoría","Delete category","Apagar categoria"],["¿Seguro? Se borran sus tiempos","Sure? Its times will be deleted","Tem certeza? Os tempos serão apagados"],["✕ Salir","✕ Exit","✕ Sair"],["Inspección: sí","Inspection: on","Inspeção: sim"],["Inspección: no","Inspection: off","Inspeção: não"],
@@ -2891,7 +2975,7 @@ try { if (localStorage.getItem("squareq_pc_open") === "1") pcOpen(true); } catch
 [/Color de «(.+)»/,"Color of “$1”","Cor de «$1»"],
 [/Caso (\d+) de (\d+) en esta ronda/g,"Case $1 of $2 in this round","Caso $1 de $2 nesta rodada"],
 [/ · errores en este caso: (\d+)/g," · mistakes in this case: $1"," · erros neste caso: $1"],
-[/^Stackmat: Ok · (.+)$/,"Stackmat: OK · $1","Stackmat: OK · $1"],[/^Timer Bluetooth: conectado · (.+)$/,"Bluetooth timer: connected · $1","Timer Bluetooth: conectado · $1"],[/^Cubo Bluetooth: conectado · (?!armá)(.+)$/,"Bluetooth cube: connected · $1","Cubo Bluetooth: conectado · $1"],[/^Cubo Bluetooth: ¡te equivocaste! Deshacé: (.+)$/,"Bluetooth cube: you made a mistake! Undo: $1","Cubo Bluetooth: você errou! Desfaça: $1"],[/^Cubo Bluetooth: mezcla (\d+)\/(\d+)$/,"Bluetooth cube: scramble $1/$2","Cubo Bluetooth: embaralhamento $1/$2"],[/^Stackmat: Sin encontrar$/,"Stackmat: Not found","Stackmat: Não encontrado"],
+[/^Stackmat: Ok · (.+)$/,"Stackmat: OK · $1","Stackmat: OK · $1"],[/^Timer Bluetooth: conectado · (.+)$/,"Bluetooth timer: connected · $1","Timer Bluetooth: conectado · $1"],[/^Cubo Bluetooth: conectado · (?!armá)(.+)$/,"Bluetooth cube: connected · $1","Cubo Bluetooth: conectado · $1"],[/^Cubo Bluetooth: ¡te equivocaste! Deshacé: (.+)$/,"Bluetooth cube: you made a mistake! Undo: $1","Cubo Bluetooth: você errou! Desfaça: $1"],[/^Cubo Bluetooth: mezcla (\d+)\/(\d+)(?: · siguiente: (.+))?$/,(m,a,b,c)=>"Bluetooth cube: scramble "+a+"/"+b+(c?" · next: "+c:""),(m,a,b,c)=>"Cubo Bluetooth: embaralhamento "+a+"/"+b+(c?" · próximo: "+c:"")],[/^Stackmat: Sin encontrar$/,"Stackmat: Not found","Stackmat: Não encontrado"],
 [/^(\d+) de (\d+)$/,"$1 of $2","$1 de $2"],
 [/Racha sin errores · récord (\d+)/,"Streak without mistakes · best $1","Sequência sem erros · recorde $1"],
 [/¡Racha de (\d+)! Seguí así\./,"Streak of $1! Keep it up.","Sequência de $1! Continue assim."],
@@ -2997,6 +3081,7 @@ try { if (localStorage.getItem("squareq_pc_open") === "1") pcOpen(true); } catch
   /* Navegación: no depende del hash, así funciona en cualquier entorno */
   const hv = () => { const h = location.hash.slice(1); return /^(dojo|split|learn(\/[\w-]+)?|trash|profile|timer(\/[\w-]+)?|vs(\/[\w-]+)?|tools(\/[\w-]+)?)$/.test(h) ? h : "home"; };
   function show(v) {
+    { const n0 = v.split("/")[0]; if (n0 === "vs" && window.sqPrivOk && !window.sqPrivOk()) { const want = v; try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} v = "home"; window.sqPrivNeed(() => go(want)); } }
     const [name, sub] = v.split("/"); window.sqView = name; window.sqSub = sub || "";
     $("viewDojo").classList.toggle("hidden", name !== "dojo"); $("viewTimer").classList.toggle("hidden", name !== "timer"); $("splitScope").classList.toggle("hidden", name !== "split"); $("viewVs").classList.toggle("hidden", name !== "vs"); $("viewLearn").classList.toggle("hidden", name !== "learn"); $("viewTrash").classList.toggle("hidden", name !== "trash"); $("viewHome").classList.toggle("hidden", name !== "home");
     scrollTo(0, 0); draw(); if (window.sqTimer) window.sqTimer.route(name, sub || ""); if (window.sqVs) window.sqVs.route(name, sub || ""); if (window.sqLearn) window.sqLearn.route(name, sub || ""); if (window.sqTrashUI) window.sqTrashUI.route(name); if (window.sqToolsRoute) window.sqToolsRoute(name, sub || "");
@@ -3165,10 +3250,12 @@ try { if (localStorage.getItem("squareq_pc_open") === "1") pcOpen(true); } catch
     const S = $("sqBugS"), B = $("sqBugB"); if (!S || !B) return; S.textContent = " " + PL("¿Encontraste un error?", "Found a bug?", "Encontrou um erro?"); B.textContent = "";
     const p = document.createElement("p"); p.className = "meta"; p.textContent = PL("Para poder arreglarlo, contanos:", "To help us fix it, tell us:", "Para podermos corrigir, conte:");
     const ul = document.createElement("ul"); ul.className = "meta"; [PL("En qué app estabas (timer, entrenador, VS…) y qué estabas haciendo.", "Which app you were in (timer, trainer, VS…) and what you were doing.", "Em qual app você estava (timer, treinador, VS…) e o que fazia."), PL("Qué esperabas que pasara y qué pasó en realidad.", "What you expected to happen and what actually happened.", "O que você esperava e o que aconteceu de fato."), PL("Si se puede repetir, los pasos para repetirlo.", "If it can be repeated, the steps to repeat it.", "Se puder ser repetido, os passos para repetir."), PL("Una captura de pantalla, si podés.", "A screenshot, if you can.", "Uma captura de tela, se puder.")].forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.append(li); });
-    const m = document.createElement("p"); m.className = "meta"; m.append(PL("Escribinos a: ", "Write to us at: ", "Escreva para: ")); const em = document.createElement("b"); em.textContent = BUG_TO; em.style.userSelect = "all"; m.append(em);
+    const m = document.createElement("p"); m.className = "meta";
+    if (window.sqPrivOk && !window.sqPrivOk()) { m.append(PL("Sin aceptar la política de privacidad no podés enviarnos reportes por mail. ", "Without accepting the privacy policy you can't send us reports by email. ", "Sem aceitar a política de privacidade você não pode nos enviar relatórios por e-mail. ")); const bt = document.createElement("button"); bt.className = "small"; bt.textContent = PL("Ver política de privacidad", "See privacy policy", "Ver política de privacidade"); bt.onclick = () => window.sqPrivNeed(); m.append(bt); B.append(m); return; }
+    m.append(PL("Escribinos a: ", "Write to us at: ", "Escreva para: ")); const em = document.createElement("b"); em.textContent = BUG_TO; em.style.userSelect = "all"; m.append(em);
     B.append(p, ul, m);
   }
-  paintBug();
+  paintBug(); window.addEventListener("sqpriv", paintBug);
   /* Instalar como app */
   /* (el listener de instalación y el service worker se registran en el <script> del <head>) */
   markDay(); dirty = false;       // cuenta el día en que abriste la página
@@ -10584,9 +10671,13 @@ function parseTime(t) { t = String(t).trim().replace(",", "."); const m = /^(?:(
 $("tmMAdd").onclick = () => {
   const ms = parseTime($("tmMTime").value); if (ms === null) { toast("Tiempo inválido. Usá 12.34 o 1:02.34."); return; }
   const dt = new Date(($("tmMDate").value || dayKey(Date.now())) + "T12:00:00").getTime(); if (!isFinite(dt) || dt > Date.now() + 864e5) { toast("Fecha inválida."); return; }
-  const S = solvesOf(cur.id); S.push({ id: uid(), ms, plus: 0, dnf: false, date: dt, scramble: "", comment: $("tmMCmt").value.trim(), manual: true }); S.sort((a, b) => a.date - b.date);
-  delSeq++; save(); $("tmMTime").value = ""; $("tmMCmt").value = ""; toast("Tiempo agregado."); renderCat();
+  const scrTx = $("tmMScr").value.split("\n").map(x => x.trim()).filter(Boolean).join("\n"), S = solvesOf(cur.id); S.push({ id: uid(), ms, plus: 0, dnf: false, date: dt, scramble: scrTx, comment: $("tmMCmt").value.trim(), manual: true }); S.sort((a, b) => a.date - b.date);
+  delSeq++; save(); $("tmMTime").value = ""; $("tmMCmt").value = ""; $("tmMScr").value = ""; $("tmMPrev").innerHTML = ""; toast("Tiempo agregado."); renderCat();
 };
+{ let mpT = 0; const mpDraw = () => {
+  const box = $("tmMPrev"), parts = $("tmMScr").value.split("\n").map(x => x.trim()).filter(Boolean); if (!parts.length || !cur) { box.innerHTML = ""; return; }
+  try { const comps = compsOf(cur), mv = i => renderScrBox(box, comps, parts, i, mv); mv(0); } catch (e) { box.innerHTML = ""; } };
+  $("tmMScr").oninput = () => { clearTimeout(mpT); mpT = setTimeout(mpDraw, 250); }; window.sqMPrev = mpDraw; }
 $("tmDays").oninput = () => { listPage = 0; renderList(); }; $("tmSort").onchange = () => { listPage = 0; renderList(); };
 $("tmSingle").onclick = () => openRun("single");
 $("tmAo5").onclick = () => openRun("avg", 5, "ao");
@@ -10611,7 +10702,7 @@ async function openRun(mode, n, kind, resume, weekly) {
   $("tmRun").classList.remove("hidden"); document.body.style.overflow = "hidden"; wlOn(); $("rmRes").classList.add("hidden"); $("rmCmtBox").classList.add("hidden");
   $("rmTitle").textContent = c.name + " · " + (mode === "single" ? "Single" : (kind + n)); $("rmNew").textContent = mode === "avg" ? "Empezar un " + kind + n + " nuevo" : "Reiniciar";
   $("rmInsp").textContent = "Inspección: " + (R.inspOn ? "sí" : "no"); cancelAnimationFrame(R.iRaf); boxIdle(); applyHideScr();
-  newScr(); R.last ? showLast() : setTime("0.00", ""); updProg(); $("rmMsg").textContent = ""; renderSide(); renderRec(); cmtSync();
+  R.hist = []; R.hi = -1; newScr(); R.last ? showLast() : setTime("0.00", ""); updProg(); $("rmMsg").textContent = ""; renderSide(); renderRec(); cmtSync();
   if (actx && actx.state === "suspended") actx.resume(); else beep(1, .001);
 }
 function closeRun() {
@@ -10638,7 +10729,19 @@ function newScr() {
   if (xs.some(x => x.src === "exhausted" || x.src === "repeat") && !R.warned) { R.warned = true; toast("Se agotaron las mezclas oficiales de TNoodle de esta categoría: se usan mezclas generadas por la página (no oficiales) hasta que se renueven."); }
   if (!R.comps.length) { $("rmScr").textContent = ""; $("rmPrev").innerHTML = ""; return; }
   showPart(0);
+  R.hist = R.hist || []; R.hist.push({ scrs: R.scrs.slice(), src: $("rmSrc").textContent }); if (R.hist.length > 60) R.hist.shift(); R.hi = R.hist.length - 1; scrBtns();
 }
+function setScr(e) {   /* volver a una mezcla que ya salió */
+  R.comps = compsOf(R.cat); R.scrs = e.scrs.slice(); R.scr = R.scrs.join("\n"); R.si = 0; $("rmSrc").textContent = e.src; showPart(0); scrBtns();
+  if (typeof scrCheck === "function" && BT.kind === "cube" && BT.fl) { scrCheck(BT, R.scr, ""); cubeStatus(); }
+}
+function scrBtns() { const p = $("rmPrevS"); if (p) p.disabled = !(R.hist && R.hi > 0); }
+function scrMove(d) {
+  if (R.phase !== "idle" || R.iOn || !R.hist) return;
+  if (d < 0) { if (R.hi > 0) { R.hi--; setScr(R.hist[R.hi]); } else toast("No hay una mezcla anterior."); return; }
+  if (R.hi < R.hist.length - 1) { R.hi++; setScr(R.hist[R.hi]); } else newScr();
+}
+$("rmPrevS").onclick = () => scrMove(-1); $("rmNextS").onclick = () => scrMove(1);
 function setTime(t, cls) { $("rmTime").textContent = t; $("rmTime").className = "tmtime " + (cls || ""); }
 /* Mejor / peor promedio posible, solo en la ÚLTIMA resolución de un promedio y solo si lo pedís (por defecto oculto, para no ponerte nervioso) */
 function peekInfo() {
@@ -10923,21 +11026,26 @@ let SCM = { s: null, v: null };
 function scrMap(scr) {
   if (SCM.s === scr) return SCM.v; SCM = { s: scr, v: null };
   const tk = String(scr || "").split("\n")[0].trim().split(/\s+/).filter(Boolean); if (!tk.length || tk.some(t => !CUBE_MOVES[t])) return null;
-  const m = new Map(); let f = CUBE_SOLVED; m.set(f, 0);
-  tk.forEach((t, i) => { if (t.endsWith("2")) { const h = cubeApply(f, t[0]), h2 = cubeApply(f, t[0] + "'"); if (!m.has(h)) m.set(h, i); if (!m.has(h2)) m.set(h2, i); } f = cubeApply(f, t); m.set(f, i + 1); });
-  return SCM.v = { m, n: tk.length };
+  const m = new Map(), fs = [CUBE_SOLVED]; let f = CUBE_SOLVED; m.set(f, 0);
+  tk.forEach((t, i) => { if (t.endsWith("2")) { const h = cubeApply(f, t[0]), h2 = cubeApply(f, t[0] + "'"); if (!m.has(h)) m.set(h, i); if (!m.has(h2)) m.set(h2, i); } f = cubeApply(f, t); m.set(f, i + 1); fs.push(f); });
+  return SCM.v = { m, n: tk.length, tk, fs };
 }
 const invMv = mv => mv.endsWith("2") ? mv : mv.endsWith("'") ? mv[0] : mv + "'";
 function scrCheck(S, scr, mv) {
   const g = scrMap(scr); if (!g || !S.fl) { S.err = ""; S.prog = -1; return; }
   if (g.m.has(S.fl)) { S.done = []; S.err = ""; S.prog = g.m.get(S.fl); return; }
-  if (mv) (S.done = S.done || []).push(mv);
+  if (mv) { S.done = S.done || []; if (S.done.length && S.done[S.done.length - 1] === invMv(mv)) S.done.pop(); else S.done.push(mv); }
   S.err = (S.done || []).slice().reverse().map(invMv).join(" ") || "?";
+}
+function nextHint(g, S) {
+  const i = S.prog; if (i < 0 || i >= g.n) return ""; const t = g.tk[i];
+  if (S.fl !== g.fs[i] && t.endsWith("2")) { const q = [t[0], t[0] + "'"].find(m => cubeApply(S.fl, m) === g.fs[i + 1]); return " · siguiente: " + (q || t); }   /* a mitad de un giro doble */
+  return " · siguiente: " + t;
 }
 function cubeMsg(S, scr) {
   if (S.unsup) return ["Cubo Bluetooth: por ahora solo se soportan cubos 3x3", 0];
   if (S.err) return ["Cubo Bluetooth: ¡te equivocaste! Deshacé: " + S.err, 1];
-  if (S.prog > 0 && S.fl && S.fl !== (cubeTarget(S, scr) || "")) { const g = scrMap(scr); if (g) return ["Cubo Bluetooth: mezcla " + S.prog + "/" + g.n, 0]; }
+  if (S.prog >= 0 && S.fl && S.fl !== (cubeTarget(S, scr) || "")) { const g = scrMap(scr); if (g) return ["Cubo Bluetooth: mezcla " + S.prog + "/" + g.n + nextHint(g, S), 0]; }
   const t = cubeTarget(S, scr); return [!S.fl ? "Cubo Bluetooth: leyendo estado…" : t && S.fl === t ? "Cubo Bluetooth: listo · mové para empezar" : S.fl === CUBE_SOLVED ? "Cubo Bluetooth: resuelto · armá la mezcla" : "Cubo Bluetooth: conectado · armá la mezcla", 0];
 }
 function cubeStatus() {
@@ -12437,6 +12545,223 @@ if (window.sqToday) window.sqToday.render();
   window.addEventListener("resize", place);
   window.addEventListener("keydown", function (e) { if (e.key === "Escape" && tour.ov) tourEnd(true); });
 })();
+</script>
+<script type="text/sq-app">
+(function () {
+"use strict";
+const $ = id => document.getElementById(id);
+const lg = () => { try { const l = localStorage.getItem("squareq_lang"); return l === "en" || l === "pt" ? l : "es"; } catch (e) { return "es"; } };
+const PL = (es, en, pt) => { const l = lg(); return l === "en" ? en : l === "pt" ? pt : es; };
+const KEYS = ["squareq_timer_v1", "practicador_algs_v1", "squareq_split_v1", "squareq_trash_v1", "squareq_tools_v1", "squareq_learn_v2", "squareq_today_v1", "squareq_medals_v1", "squareq_vshist_v1", "squareq_reinf_pct", "squareq_nodup"];
+const BROKERS = ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt", "wss://test.mosquitto.org:8081", "wss://mqtt.eclipseprojects.io:443/mqtt"];
+const AL = "0123456789ABCDEFGHJKMNPQRSTVWXYZ", enc = new TextEncoder(), dec = new TextDecoder(), CODE_TTL = 5 * 60 * 1000, CH = 24000;
+const hex = b => [...b].map(x => x.toString(16).padStart(2, "0")).join("");
+const b64 = b => { let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(s); }, unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+/*MERGE-START*/
+const isObj = v => v !== null && typeof v === "object" && !Array.isArray(v);
+const S = v => { if (Array.isArray(v)) return "[" + v.map(S).join(",") + "]"; if (v !== null && typeof v === "object") return "{" + Object.keys(v).sort().map(k => JSON.stringify(k) + ":" + S(v[k])).join(",") + "}"; return JSON.stringify(v); };
+const eq = (a, b) => S(a) === S(b);
+const idOf = x => isObj(x) && (typeof x.id === "string" || typeof x.id === "number") ? "i:" + x.id : null;
+const prim = a => a.every(x => x === null || typeof x !== "object");
+/* Fusión de 3 vías: b = lo último que estaba igual en los dos dispositivos, l = este, r = el otro. rw = en un choque gana el otro. */
+function m3(b, l, r, rw) {
+  if (eq(l, r)) return l;
+  if (b !== undefined) { if (eq(l, b)) return r; if (eq(r, b)) return l; }
+  if (l === undefined) return r; if (r === undefined) return l;
+  if (isObj(l) && isObj(r)) {
+    const bb = isObj(b) ? b : {}, o = {}; new Set([...Object.keys(l), ...Object.keys(r)]).forEach(k => { const v = m3(bb[k], l[k], r[k], rw); if (v !== undefined) o[k] = v; }); return o;
+  }
+  if (Array.isArray(l) && Array.isArray(r)) return mArr(Array.isArray(b) ? b : undefined, l, r, rw);
+  return rw ? r : l;
+}
+function mArr(b, l, r, rw) {
+  const all = l.concat(r, b || []);
+  if (all.length && all.every(isObj)) {
+    const uniq = a => new Set(a.map(idOf)).size === a.length, keyed = all.every(x => idOf(x) !== null) && uniq(l) && uniq(r) && (!b || uniq(b));
+    const kf = keyed ? idOf : x => "j:" + S(x), mp = a => { const m = new Map(); (a || []).forEach(x => { const k = kf(x); if (!m.has(k)) m.set(k, x); }); return m; };
+    const B = mp(b), L = mp(l), R = mp(r), res = new Map();
+    L.forEach((_, k) => { const v = m3(B.get(k), L.get(k), R.get(k), rw); if (v !== undefined) res.set(k, v); });
+    const rOrder = [...R.keys()], out = [...res.keys()];
+    rOrder.forEach((k, i) => {            // lo que solo está en el otro: se inserta después del elemento anterior que ya estaba
+      if (L.has(k)) return; const v = m3(B.get(k), undefined, R.get(k), rw); if (v === undefined) return; res.set(k, v);
+      let p = i - 1; while (p >= 0 && !res.has(rOrder[p])) p--; if (p < 0) out.unshift(k); else out.splice(out.indexOf(rOrder[p]) + 1, 0, k);
+    });
+    let items = out.map(k => res.get(k));
+    for (const f of ["date", "ts", "t"]) {     // si las dos listas ya venían ordenadas por fecha, el resultado también (igual en los dos dispositivos)
+      const ok = a => a.every(x => typeof x[f] === "number" && isFinite(x[f])) && a.every((x, i) => !i || a[i - 1][f] <= x[f]);
+      if (ok(l) && ok(r) && items.every(x => typeof x[f] === "number")) { const kk = new Map(items.map(x => [x, S(x)])); items = items.map((x, i) => [x, i]).sort((p, q) => p[0][f] - q[0][f] || (kk.get(p[0]) < kk.get(q[0]) ? -1 : kk.get(p[0]) > kk.get(q[0]) ? 1 : p[1] - q[1])).map(p => p[0]); break; }
+    }
+    return items;
+  }
+  if (prim(l) && prim(r) && (!b || prim(b))) {
+    const d = a => new Set(a.map(S)).size !== a.length;
+    if (!d(l) && !d(r) && (!b || !d(b))) {
+      const sl = new Set(l.map(S)), sr = new Set(r.map(S)), sb = new Set((b || []).map(S));
+      if (!b) return l.concat(r.filter(x => !sl.has(S(x))));
+      return l.filter(x => sr.has(S(x)) || !sb.has(S(x))).concat(r.filter(x => !sl.has(S(x)) && !sb.has(S(x))));
+    }
+  }
+  return rw ? r : l;
+}
+
+/* ---- almacenamiento auxiliar: último estado en común con cada dispositivo ---- */
+function sdb() { return new Promise(res => { let rq; try { rq = indexedDB.open("squareq_sync", 1); } catch (e) { return res(null); } rq.onupgradeneeded = () => rq.result.createObjectStore("b", { keyPath: "k" }); rq.onsuccess = () => res(rq.result); rq.onerror = rq.onblocked = () => res(null); }); }
+async function baseGet(dev) { const d = await sdb(); if (!d) return null; return new Promise(res => { try { const r = d.transaction("b").objectStore("b").get("base:" + dev); r.onsuccess = () => { d.close(); res(r.result ? r.result.v : null); }; r.onerror = () => { d.close(); res(null); }; } catch (e) { res(null); } }); }
+async function baseSet(dev, v) { const d = await sdb(); if (!d) return false; return new Promise(res => { try { const tx = d.transaction("b", "readwrite"); tx.objectStore("b").put({ k: "base:" + dev, v }); tx.oncomplete = () => { d.close(); res(true); }; tx.onerror = tx.onabort = () => { d.close(); res(false); }; } catch (e) { res(false); } }); }
+const devId = () => { let v = null; try { v = localStorage.getItem("sq_devid"); if (!v) { v = hex(rnd(8)); localStorage.setItem("sq_devid", v); } } catch (e) {} return v || "x" + hex(rnd(6)); };
+const wts = () => { try { return JSON.parse(localStorage.getItem("sq_wts") || "{}") || {}; } catch (e) { return {}; } };
+async function localPack() { await window.sqStore.flush(); const all = window.sqStore.allOwn(), t = wts(), k = {}; KEYS.forEach(n => { if (typeof all[n] === "string") k[n] = [all[n], +t[n] || 0]; }); return k; }
+const hashOf = o => { let h = 2166136261; Object.keys(o).sort().forEach(k => { const s = k + "\n" + (o[k] == null ? "" : o[k]); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } }); return (h >>> 0).toString(36); };
+/* fusiona dos paquetes {clave:[texto, fecha]} → {clave: texto} (solo claves que quedan) */
+function mergePacks(base, mine, theirs, myDev, theirDev) {
+  const out = {}; let changed = 0;
+  KEYS.forEach(k => {
+    const l = mine[k], r = theirs[k]; if (!l && !r) return;
+    if (!l) { out[k] = r[0]; changed++; return; } if (!r) { out[k] = l[0]; return; }
+    let pl, pr, pb; try { pl = JSON.parse(l[0]); pr = JSON.parse(r[0]); } catch (e) { out[k] = l[0]; return; }
+    if (base && typeof base[k] === "string") { try { pb = JSON.parse(base[k]); } catch (e) { pb = undefined; } }
+    const rw = r[1] > l[1] || (r[1] === l[1] && theirDev > myDev), m = JSON.stringify(m3(pb, pl, pr, rw));
+    out[k] = m; if (m !== JSON.stringify(pl)) changed++;
+  });
+  return { out, changed };
+}
+async function gz(str) { if (!window.CompressionStream) return { c: 0, b: enc.encode(str) }; const cs = new CompressionStream("gzip"), w = cs.writable.getWriter(); w.write(enc.encode(str)); w.close(); return { c: 1, b: new Uint8Array(await new Response(cs.readable).arrayBuffer()) }; }
+async function gunz(b, c) { if (!c) return dec.decode(b); if (!window.DecompressionStream) throw new Error("nogz"); const ds = new DecompressionStream("gzip"), w = ds.writable.getWriter(); w.write(b); w.close(); return dec.decode(await new Response(ds.readable).arrayBuffer()); }
+/* ---- transporte: mismo canal cifrado de las salas VS (brokers MQTT públicos; solo pasa texto cifrado) ---- */
+let mqttP = null;
+function loadMqtt() { if (window.mqtt) return Promise.resolve(); return mqttP || (mqttP = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"; s.onload = res; s.onerror = () => { mqttP = null; rej(); }; document.head.appendChild(s); })); }
+async function derive(c) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(c), "PBKDF2", false, ["deriveBits"]);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: enc.encode("squareq-sync-v1"), iterations: 200000, hash: "SHA-256" }, k, 384));
+  return { topic: "sqsync1/" + hex(bits.slice(0, 16)), key: await crypto.subtle.importKey("raw", bits.slice(16, 48), "AES-GCM", false, ["encrypt", "decrypt"]) };
+}
+const normCode = s => String(s || "").toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+const fmtCode = c => c.slice(0, 5) + "-" + c.slice(5);
+let X = null;   /* sesión actual */
+const say = (m, bad) => { const e = $("syMsg"); if (e) { e.textContent = m; e.style.color = bad ? "var(--warn)" : ""; } const o = $("syOv"); if (o) o.querySelector("[data-m]").textContent = m; };
+function overlay(on) {
+  let o = $("syOv");
+  if (!on) { if (o) o.remove(); return; }
+  if (o) return; o = document.createElement("div"); o.id = "syOv"; o.setAttribute("role", "alertdialog"); o.setAttribute("aria-live", "polite");
+  o.style.cssText = "position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px";
+  o.innerHTML = '<div class="panel" style="max-width:420px;text-align:center"><b>' + PL("Sincronizando…", "Syncing…", "Sincronizando…") + '</b><div class="meta" data-m style="margin-top:8px"></div><div class="meta" style="margin-top:8px">' + PL("No cierres ni uses la página hasta que termine.", "Don't close or use the page until it finishes.", "Não feche nem use a página até terminar.") + '</div></div>';
+  document.body.appendChild(o);
+}
+function paintBtns() {
+  const busy = !!X; $("syShow").disabled = busy; $("syGo").disabled = busy; $("syIn").disabled = busy; $("syCancel").classList.toggle("hidden", !busy);
+}
+function end(msg, bad) {
+  if (X) { clearTimeout(X.tm); clearInterval(X.hi); clearInterval(X.cd); try { X.cli && X.cli.end(true); } catch (e) {} X.dead = true; X = null; }
+  overlay(false); $("syCode").classList.add("hidden"); paintBtns(); if (msg) say(msg, bad);
+}
+async function seal(o) { const iv = rnd(12), ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, X.key, enc.encode(JSON.stringify(o)))), out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return b64(out); }
+async function unseal(key, s) { const b = unb64(s); return JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, key, b.slice(12)))); }
+const send = async (y, d) => { const x = X; if (!x || !x.cli || !x.cli.connected) return; const p = await seal({ y, id: x.sid, d: d || {} }); return new Promise(res => x.cli.publish(x.topic, p, { qos: 1 }, () => res())); };
+async function start(role, code) {
+  if (X) return; if (!window.crypto || !crypto.subtle) { say(PL("Este navegador no permite cifrar (hace falta https).", "This browser can't encrypt (https needed).", "Este navegador não permite criptografar (precisa de https)."), true); return; }
+  if (!window.sqStore) { say("?", true); return; }
+  X = { role, code, sid: hex(rnd(6)), peer: null, rx: null, theirs: null, mine: null, merged: null, doneIn: null, gotIn: false, t0: Date.now(), dev: devId() }; paintBtns();
+  say(PL("Preparando…", "Preparing…", "Preparando…"));
+  const me = X; let k; try { k = await derive(code); } catch (e) { end(PL("No se pudo preparar la conexión.", "Couldn't set up the connection.", "Não foi possível preparar a conexão."), true); return; }
+  if (X !== me) return; X.topic = k.topic; X.key = k.key;
+  try { await loadMqtt(); } catch (e) { end(PL("No se pudo cargar la librería de conexión (hace falta internet).", "Couldn't load the connection library (internet needed).", "Não foi possível carregar a biblioteca de conexão (precisa de internet)."), true); return; }
+  if (X !== me) return;
+  if (role === "host") { $("syCode").classList.remove("hidden"); $("syCodeTx").textContent = fmtCode(code); const cd = () => { const left = Math.max(0, CODE_TTL - (Date.now() - me.t0)); $("syCdTx").textContent = Math.floor(left / 60000) + ":" + String(Math.floor(left % 60000 / 1000)).padStart(2, "0"); if (!left && !me.peer) end(PL("El código venció. Generá uno nuevo.", "The code expired. Generate a new one.", "O código expirou. Gere um novo."), true); }; cd(); X.cd = setInterval(cd, 1000); }
+  say(PL("Conectando…", "Connecting…", "Conectando…")); connect(0, me);
+  X.tm = setTimeout(() => { if (X === me && !me.peer) end(PL("No apareció el otro dispositivo. Revisá el código y probá de nuevo.", "The other device didn't show up. Check the code and try again.", "O outro dispositivo não apareceu. Confira o código e tente de novo."), true); }, role === "host" ? CODE_TTL : 90000);
+}
+function connect(i, me) {
+  if (X !== me) return; if (i >= BROKERS.length) { end(PL("No se pudo conectar a ningún servidor intermedio. Probá de nuevo.", "Couldn't reach any relay server. Try again.", "Não foi possível conectar a nenhum servidor intermediário. Tente de novo."), true); return; }
+  let ok = false, failed = false; const c = mqtt.connect(BROKERS[i], { clientId: "sqs_" + me.sid, clean: true, connectTimeout: 7000, reconnectPeriod: 0 });
+  const fail = () => { if (ok || failed) return; failed = true; try { c.end(true); } catch (e) {} connect(i + 1, me); };
+  c.on("connect", () => { ok = true; if (X !== me) { c.end(true); return; } me.cli = c; c.subscribe(me.topic, { qos: 1 }, () => {
+    say(me.role === "host" ? PL("Esperando al otro dispositivo… ingresá el código allá.", "Waiting for the other device… enter the code there.", "Esperando o outro dispositivo… digite o código lá.") : PL("Buscando el otro dispositivo…", "Looking for the other device…", "Procurando o outro dispositivo…"));
+    if (me.role === "guest") { hi(0); me.hi = setInterval(() => hi(0), 1500); } }); });
+  c.on("message", (_, p) => onMsg(me, p.toString())); c.on("error", fail); c.on("close", () => { if (!ok) fail(); else if (X === me && !me.finishing) end(PL("Se cortó la conexión. No se cambió nada.", "The connection dropped. Nothing was changed.", "A conexão caiu. Nada foi alterado."), true); });
+}
+const hi = r => send("hi", { r: r ? 1 : 0, dev: X.dev, name: (window.sqProfiles && window.sqProfiles.active().name) || "" });
+async function onMsg(me, p) {
+  if (X !== me) return; let m; try { m = await unseal(me.key, p); } catch (e) { return; }
+  if (!m || m.id === me.sid || typeof m.id !== "string" || X !== me) return; const d = m.d || {};
+  if (m.y === "hi") {
+    if (!me.peer) { me.peer = m.id; me.peerDev = String(d.dev || "").slice(0, 32); me.peerName = String(d.name || "").slice(0, 40); clearInterval(me.hi); clearTimeout(me.tm); clearInterval(me.cd); $("syCode").classList.add("hidden"); if (!d.r) await hi(1); exchange(me); }
+    else if (m.id === me.peer && !d.r) hi(1);
+    return;
+  }
+  if (m.id !== me.peer) return;
+  if (m.y === "d") {
+    const n = d.n | 0, i = d.i | 0; if (n < 1 || n > 4000 || i < 0 || i >= n || typeof d.x !== "string") return;
+    if (!me.rx || me.rx.n !== n) me.rx = { n, parts: new Array(n), got: 0, c: d.c ? 1 : 0 };
+    if (me.rx.parts[i] === undefined) { me.rx.parts[i] = d.x; me.rx.got++; }
+    if (me.rx.got === n && !me.theirs) {
+      try { const bytes = unb64(me.rx.parts.join("")), txt = await gunz(bytes, me.rx.c), o = JSON.parse(txt); if (!o || o.a !== "sqs" || typeof o.k !== "object") throw 0; me.theirs = o; }
+      catch (e) { end(PL("No se pudieron leer los datos del otro dispositivo (¿navegador viejo?). No se cambió nada.", "Couldn't read the other device's data (old browser?). Nothing was changed.", "Não foi possível ler os dados do outro dispositivo (navegador antigo?). Nada foi alterado."), true); return; }
+      send("got"); tryMerge(me);
+    }
+  } else if (m.y === "got") me.gotIn = true;
+  else if (m.y === "done") { me.doneIn = String(d.h || ""); if (me.waitDone) me.waitDone(); }
+}
+async function exchange(me) {
+  overlay(true); me.finishing = false;
+  say(PL("Conectado con «", "Connected to \"", "Conectado a «") + (me.peerName || "?") + PL("». Enviando datos…", "\". Sending data…", "». Enviando dados…"));
+  try {
+    const k = await localPack(); me.mine = k; const g = await gz(JSON.stringify({ a: "sqs", v: 1, dev: me.dev, k })), txt = b64(g.b), n = Math.max(1, Math.ceil(txt.length / CH));
+    if (n > 4000) throw new Error("big");
+    const sendAll = async () => { for (let i = 0; i < n; i += 6) { if (X !== me) return; await Promise.all(Array.from({ length: Math.min(6, n - i) }, (_, j) => send("d", { i: i + j, n, c: g.c, x: txt.slice((i + j) * CH, (i + j + 1) * CH) }))); } };
+    await sendAll();
+    for (let tries = 0; tries < 3 && !me.gotIn && X === me; tries++) { for (let w = 0; w < 80 && !me.gotIn && X === me; w++) await sleep(100); if (!me.gotIn && X === me && tries < 2) await sendAll(); }
+    if (X !== me) return;
+    if (!me.gotIn) { end(PL("El otro dispositivo no recibió los datos. No se cambió nada.", "The other device didn't receive the data. Nothing was changed.", "O outro dispositivo não recebeu os dados. Nada foi alterado."), true); return; }
+    say(PL("Esperando los datos del otro dispositivo…", "Waiting for the other device's data…", "Esperando os dados do outro dispositivo…")); tryMerge(me);
+    me.tm = setTimeout(() => { if (X === me && !me.finishing) end(PL("Se tardó demasiado. No se cambió nada.", "Took too long. Nothing was changed.", "Demorou demais. Nada foi alterado."), true); }, 120000);
+  } catch (e) { end(PL("No se pudieron enviar los datos. No se cambió nada.", "Couldn't send the data. Nothing was changed.", "Não foi possível enviar os dados. Nada foi alterado."), true); }
+}
+async function tryMerge(me) {
+  if (X !== me || me.finishing || !me.mine || !me.theirs || !me.gotIn) return; me.finishing = true; clearTimeout(me.tm);
+  try {
+    const base = await baseGet(me.peerDev), r = mergePacks(base, me.mine, me.theirs.k, me.dev, me.peerDev), now = await localPack();
+    for (const k of KEYS) { if ((now[k] ? now[k][0] : null) !== (me.mine[k] ? me.mine[k][0] : null)) throw new Error("moved"); }   /* alguien tocó los datos mientras tanto: se aborta */
+    const same = KEYS.every(k => (r.out[k] === undefined) === (!now[k]) && (r.out[k] === undefined || r.out[k] === now[k][0]));
+    if (!same) {
+      say(PL("Guardando una copia de seguridad automática…", "Saving an automatic backup…", "Salvando uma cópia de segurança automática…"));
+      await new Promise(res => { let d = 0; const f = () => { if (!d) { d = 1; res(); } }; try { window.sqStore.snapNow(f); } catch (e) { f(); } setTimeout(f, 3000); });
+      const old = {}; KEYS.forEach(k => { if (now[k]) old[k] = now[k][0]; });
+      try { KEYS.forEach(k => { if (r.out[k] !== undefined && (!now[k] || r.out[k] !== now[k][0])) localStorage.setItem(k, r.out[k]); }); await window.sqStore.flush(); }
+      catch (e) { try { KEYS.forEach(k => { if (old[k] !== undefined) localStorage.setItem(k, old[k]); }); await window.sqStore.flush(); } catch (x) {} throw new Error("write"); }
+    }
+    const h = hashOf(r.out); await send("done", { h });
+    await Promise.race([new Promise(res => { me.waitDone = res; if (me.doneIn !== null) res(); }), sleep(15000)]);
+    if (me.doneIn === h) await baseSet(me.peerDev, r.out);
+    try { localStorage.setItem("sq_lastsync", String(Date.now())); } catch (e) {}
+    const ch = !same; end();
+    if (!ch) { say(PL("✔ Los dos dispositivos ya tenían lo mismo.", "✔ Both devices already had the same data.", "✔ Os dois dispositivos já tinham o mesmo."));  paintLast(); return; }
+    say(PL("✔ Listo, datos unidos. Recargando…", "✔ Done, data merged. Reloading…", "✔ Pronto, dados unidos. Recarregando…")); (window.sqStore.lock || function () {})(); setTimeout(() => location.reload(), 1200);
+  } catch (e) {
+    end(e && e.message === "moved" ? PL("Cambiaste datos mientras se sincronizaba. No se unió nada: probá de nuevo sin tocar la página.", "You changed data during the sync. Nothing was merged: try again without touching the page.", "Você alterou dados durante a sincronização. Nada foi unido: tente de novo sem mexer na página.") : PL("No se pudo unir los datos. Se dejó todo como estaba.", "Couldn't merge the data. Everything was left as it was.", "Não foi possível unir os dados. Tudo ficou como estava."), true);
+  }
+}
+function paintLast() { const e = $("syLast"), t = +(function () { try { return localStorage.getItem("sq_lastsync"); } catch (x) { return 0; } })(); e.textContent = t ? PL("Última sincronización: ", "Last sync: ", "Última sincronização: ") + new Date(t).toLocaleString(lg()) : ""; }
+function paint() {
+  $("syT").textContent = PL("Sincronizar entre dispositivos", "Sync between devices", "Sincronizar entre dispositivos");
+  $("syN").textContent = PL("Sin cuentas ni nube: abrí Square-Q en los dos dispositivos, mostrá un código en uno e ingresalo en el otro. Los datos viajan cifrados de uno al otro y se unen (lo nuevo de cada lado se suma; lo borrado se borra). Se sincroniza el perfil abierto en cada dispositivo. Antes se guarda una copia automática.", "No accounts or cloud: open Square-Q on both devices, show a code on one and enter it on the other. Data travels encrypted from one to the other and gets merged (new things from each side are added; deleted things are deleted). The profile that is open on each device is synced. An automatic backup is saved first.", "Sem contas nem nuvem: abra o Square-Q nos dois dispositivos, mostre um código em um e digite no outro. Os dados viajam criptografados de um para o outro e são unidos (o novo de cada lado é somado; o apagado é apagado). Sincroniza-se o perfil aberto em cada dispositivo. Antes é salva uma cópia automática.");
+  $("syShow").textContent = PL("Mostrar código", "Show code", "Mostrar código"); $("syGo").textContent = PL("Conectar", "Connect", "Conectar"); $("syIn").placeholder = PL("Código del otro dispositivo", "Code from the other device", "Código do outro dispositivo");
+  $("syCancel").textContent = PL("Cancelar", "Cancel", "Cancelar"); $("syCdL").textContent = PL("Vence en ", "Expires in ", "Expira em "); $("syCodeH").textContent = PL("Ingresá este código en el otro dispositivo:", "Enter this code on the other device:", "Digite este código no outro dispositivo:"); paintLast();
+}
+function init() {
+  if (!$("sqSync")) return; paint();
+  $("syShow").onclick = () => { if (!window.sqPrivNeed()) return; const r = rnd(10); let c = ""; for (let i = 0; i < 10; i++) c += AL[r[i] % 32]; start("host", c); };
+  $("syGo").onclick = () => { if (!window.sqPrivNeed()) return; const c = normCode($("syIn").value); if (c.length !== 10) { say(PL("El código tiene 10 letras y números.", "The code has 10 letters and numbers.", "O código tem 10 letras e números."), true); return; } start("guest", c); };
+  $("syIn").onkeydown = e => { if (e.key === "Enter") $("syGo").click(); };
+  $("syCancel").onclick = () => end(PL("Cancelado. No se cambió nada.", "Cancelled. Nothing was changed.", "Cancelado. Nada foi alterado."));
+  const pl = $("sqPrivLnk"); if (pl) { const pp = () => { pl.textContent = PL("Política de privacidad", "Privacy policy", "Política de privacidade"); }; pp(); pl.onclick = e => { e.preventDefault(); if (window.sqPrivShow) window.sqPrivShow(); }; const lm0 = $("langMenu"); if (lm0) lm0.addEventListener("click", () => setTimeout(pp, 0)); }
+  const lm = $("langMenu"); if (lm) lm.addEventListener("click", () => setTimeout(paint, 0));
+}
+window.sqSync = { mergePacks, m3 };
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
 </script>
 </body>
 </html>
