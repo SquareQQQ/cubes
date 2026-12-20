@@ -1880,8 +1880,8 @@ function imgScrFor(cat, scr) {
     return out.join(" ");
   }
   if (cat === "pyra") return tk.every(t => /^[ULRBulrb]'?$/.test(t)) ? tk.join(" ") : null;
-  if (cat === "skewb") return tk.every(t => /^[ULRB]'?$/.test(t)) ? tk.join(" ") : null;
-  if (cat === "mega") return tk.every(t => /^(?:R\+\+|R--|D\+\+|D--|(?:U|F|R|L|BL|BR|DR|DL|DBL|DBR|B|D)(?:2'|'2|2|')?)$/.test(t)) ? tk.map(t => /^[A-Z]+('2|2')$/.test(t) ? t.replace(/'2|2'/, "2") : t).join(" ") : null;
+  if (cat === "skewb") return tk.every(t => /^[ULRBFulrbf]'?$/.test(t) || /^[xyz](?:2'|2|')?$/.test(t)) ? tk.map(t => t.replace(/^([xyz])'2$/, "$12")).join(" ") : null;
+  if (cat === "mega") return tk.every(t => /^(?:R\+\+|R--|D\+\+|D--|(?:U|F|R|L|BL|BR|DR|DL|DBL|DBR|B|D)(?:2'|'2|2|')?)$/.test(t)) ? tk.map(t => t.replace(/'2$/, "2'")).join(" ") : null;
   if (cat === "sq1") { const q = sq1Split(scr), out = []; for (const t of q) { if (t === "/") out.push("/"); else { const m = sq1Pair.exec(t); if (!m) return null; out.push("(" + (m[1] ?? m[3]) + "," + (m[2] ?? m[4]) + ")"); } } return out.join(" "); }
   if (cat === "clock") return tk.every(t => /^(?:(?:UR|DR|DL|UL|U|R|D|L|ALL)\d{1,2}[+-]|y2|x2|UR|DR|DL|UL)$/.test(t)) ? tk.join(" ") : null;
   return null;
@@ -10637,7 +10637,7 @@ function openDlg(s) {
    MINX_R    -> en Megaminx el eje "R" es la cara de abajo a la derecha del frente (DR en Twizzle: R++ = "dr2"). 0 = entre F y la cara de su derecha; 1..4 = las siguientes en sentido antihorario
    SQ1_BOT   -> sentido de giro de la capa de abajo. -1 es el correcto: verificado con mezclas reales de TNoodle (con 1 la mayoría de las "/" resultaban imposibles) */
 /* FCN (notación oficial WCA): la esquina U-R-F queda fija. R = esquina abajo-derecha-atrás, L = abajo-izquierda-adelante, U = arriba-izquierda-atrás, B = abajo-izquierda-atrás. Coordenadas: x derecha, y arriba, z adelante */
-const SKEWB_AX = { R: [1, -1, -1], L: [-1, -1, 1], U: [-1, 1, -1], B: [-1, -1, -1] };
+const SKEWB_AX = { R: [1, -1, -1], L: [-1, -1, 1], U: [-1, 1, -1], B: [-1, -1, -1], F: [1, -1, 1] };
 const MINX_R = 0, SQ1_BOT = -1;
 const sqPrev = (() => {
   const V = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k],
@@ -10709,8 +10709,12 @@ const sqPrev = (() => {
       st.push({ p: n, poly: [P(1, 0), P(0, 1), P(-1, 0), P(0, -1)], c: col });
       [[1, 1], [-1, 1], [-1, -1], [1, -1]].forEach(([su, sv]) => st.push({ p: V.add(V.add(n, V.mul(r, su * 2 / 3)), V.mul(u, sv * 2 / 3)), poly: [P(su, sv), P(su, 0), P(0, sv)], c: col }));
     });
-    (scr.match(/[RLUB]'?/g) || []).forEach(t => {
-      const ax = V.unit(SKEWB_AX[t[0]]), ang = (t[1] === "'" ? 1 : -1) * 2 * Math.PI / 3;
+    (scr.match(/[RLUBFulrbf]'?|[xyz](?:2'|2|')?/g) || []).forEach(t => {
+      if (/^[xyz]/.test(t)) {
+        const ax = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }[t[0]], q = t.slice(1), ang = (q === "'" ? 1 : q === "2'" ? 2 : q === "2" ? -2 : -1) * Math.PI / 2;
+        applyTurn(st, ax, ang, () => true); return;
+      }
+      const ax = V.unit(SKEWB_AX[t[0].toUpperCase()] || SKEWB_AX.U), ang = (t[1] === "'" ? 1 : -1) * 2 * Math.PI / 3;
       applyTurn(st, ax, ang, p => V.dot(p, ax) > 0);
     });
     return wrap(st.map(s => poly(s.poly, s.c)).join(""), 0, 0, 4 * (2 * S + G) - G, 3 * (2 * S + G) - G);
