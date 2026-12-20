@@ -298,6 +298,8 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
   .reveal .pic { margin-top:6px; }
   .reveal { margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
   .rb { margin-top:8px; }
+  .autoimg { margin-top:10px; max-width:280px; } .autoimg svg { display:block; max-width:100%; height:auto; border-radius:8px; }
+  .btrow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
   .rb:first-child { margin-top:0; }
   .rb b { display:block; font-size:.85rem; color:var(--muted); font-weight:500; }
 
@@ -532,6 +534,10 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
   .tmlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;margin-top:10px;max-height:420px;overflow:auto}
   .tmcell{padding:8px 4px;font-variant-numeric:tabular-nums}.cases li.dragging{opacity:.45}.cases li.dropT{outline:2px dashed var(--accent,#3cc24a);outline-offset:-2px}button.drag{cursor:grab;touch-action:none;letter-spacing:-2px}
   .tmcell.sel{outline:2px solid var(--accent);outline-offset:-2px;background:color-mix(in srgb,var(--accent) 20%,var(--panel))}.tmrun.wk :is(#rmCm,#rmAdd,#rmDel,#rmPeek,#rmNew,#rmShare,#rmCmtBox,#rmPrevS,#rmNextS){display:none!important}.wkrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.wkrow b{flex:1;min-width:110px}.tmcell.bad{color:var(--warn)}.tmrun.hscr #rmPrev{visibility:hidden}.stkwrap{position:relative}.stkmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:240px;display:flex;flex-direction:column;gap:4px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.35)}.stkmenu.hidden{display:none}.stkmenu button{text-align:left;width:100%}.stkmenu .stkh{padding:4px 8px;font-size:.8rem;opacity:.7}
+  .tgdot{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.5em;flex:none;vertical-align:baseline}.tgnew{display:flex;gap:6px;padding:4px}.tgnew input{flex:1;min-width:0;font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit}.stkmenu .stkh{white-space:normal}
+  #tmRun .tmtop button.on{border-color:var(--accent)}.tmtime.tmw{font-size:clamp(1.6rem,6vw,3rem);color:var(--muted)}.tmscr[data-nc]::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.6em;background:var(--nc);border:1px solid rgba(128,128,128,.7);border-radius:3px;vertical-align:-.05em}
+  .tmmore{display:contents}.tmmoreb{display:none}.tmrun.wk :is(#rmTag,#rmCube),.tmrun.pr :is(#rmTag,#rmCube){display:none!important}.tmdisp{border:0;padding:0;margin:8px 0 0}.tmdisp label{display:block;margin:4px 0}.tmcell[data-tg]{box-shadow:inset 0 -3px 0 var(--tg)}.tgcmp{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px}
+  .kcats{margin:8px 0}.kcl{display:flex;flex-direction:column;gap:2px;max-height:220px;overflow:auto;margin:6px 0}.kcb{display:block;padding:2px 0}
   .tmbig{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tmbig button{flex:1 1 120px;padding:14px 10px;font-weight:700}
   @media (pointer:coarse){.kbdhint{display:none}}
   .tmrun .tmmid{overflow-y:auto;overflow-x:hidden}
@@ -614,7 +620,11 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
   .tmsidelist{display:flex;flex-direction:column;gap:4px}.tmsidelist button{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;font-variant-numeric:tabular-nums}
   #rmPrev{max-height:none;margin:0;padding:0;align-self:stretch;display:flex;justify-content:center}
   #rmCmtBox{padding:0 12px 6px}#rmCmtBox textarea{width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:64px}
+  .mobcol>summary{cursor:pointer;list-style:none}.mobcol>summary::-webkit-details-marker{display:none}.mobcol>summary h3{display:inline}
+  @media(min-width:761px){.mobcol>summary{pointer-events:none;cursor:default}}
   @media(max-width:760px){
+    .tmmoreb{display:inline-flex}.tmmore{display:none;flex:1 1 100%;flex-wrap:wrap;gap:6px}.tmmore.open{display:flex}.tmmore .stkmenu{left:0;right:auto}
+    .mobcol>summary::after{content:" ▾";float:right;color:var(--muted)}.mobcol[open]>summary::after{content:" ▴"}.mobcol[open]>summary{margin-bottom:8px}
     a[data-go="home"]:not(.sqbrand){display:inline-block;padding:10px 6px 10px 0;margin:-6px 0}
     #pcTog{padding-top:10px;padding-bottom:10px}details>summary{padding-top:8px;padding-bottom:8px}
     button.small,#splitScope button.small{min-height:36px}
@@ -835,6 +845,8 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
         <label><input type="checkbox" id="optSR"> Priorizar los más flojos</label>
         <label>Casos por ronda: <input type="number" id="optN" min="1" placeholder="todos" style="display:inline-block;width:6em;margin:0"></label>
         <label>AUF al azar: <select id="optAuf"><option value="none">No</option><option value="pre">Antes de la mezcla</option><option value="post">Después de la mezcla</option><option value="both">Antes y después</option></select></label>
+        <label><input type="checkbox" id="optImgAuto"> Mostrar la imagen del caso</label>
+        <div class="btrow" id="btRow"><button class="small" id="btCube" type="button">🧊 Conectar cubo Bluetooth</button><span class="meta" id="btSt"></span></div>
         <div class="meta" id="tState"></div>
       </div>
       <button id="pause" class="small" disabled>Pausar</button>
@@ -862,6 +874,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
           <button id="copyScr" class="small" disabled title="Copiar mezcla">Copiar</button>
         </div>
         <img id="imgVis" class="pic hidden" alt="Imagen del caso">
+        <div id="autoImg" class="autoimg hidden" role="img" aria-label="Imagen del caso"></div>
       </div>
       <aside id="note" class="note hidden">
         <div id="noteVisBox" class="hidden"><b>Comentario</b><span id="noteTxt" class="pre"></span></div>
@@ -884,6 +897,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
       <button id="btnAlg" disabled>Ver algoritmo</button>
       <button id="btnAuf" disabled>Ver AUF</button>
       <button id="btnImg" disabled>Ver imagen</button>
+      <button id="btnAnim" disabled>Ver animación 3D</button>
     </div>
     <div class="tools"><button class="small" id="fix" disabled>Corregir esta mezcla</button></div>
     <div id="fixBox" class="editor hidden">
@@ -897,6 +911,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
       <div id="bAlg"  class="rb hidden"><b>Algoritmo</b><span id="vAlg" class="mono pre"></span></div>
       <div id="bAuf"  class="rb hidden"><b>AUF</b><span id="vAuf" class="pre"></span></div>
       <div id="bImg"  class="rb hidden"><b>Imagen</b><img id="vImg" class="pic" alt="Imagen del caso"></div>
+      <div id="bAnim" class="rb hidden"><b>Animación</b><div id="vAnim"></div></div>
     </div>
     <div class="meta keys">Atajos: <kbd>Espacio</kbd> siguiente · <kbd>E</kbd> me equivoqué · <kbd>C</kbd> caso · <kbd>A</kbd> algoritmo · <kbd>H</kbd> comentario oculto · <kbd>U</kbd> AUF · <kbd>I</kbd> imagen · <kbd>P</kbd> pausa</div>
   </section>
@@ -1047,7 +1062,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
       </div>
     </div><div class="meta" id="tmPoolInfo"></div><div class="meta" id="tmPoolNote"></div><div class="meta" id="tmToday"></div>
     <div class="tmstats" id="tmStats"></div>
-    <div class="tmbig"><button class="main" id="tmSingle">Single</button><button id="tmAo5">Ao5</button><button id="tmOther">Otros promedios…</button></div>
+    <div class="tmbig"><button class="main" id="tmSingle">Single</button><button id="tmAo5">Ao5</button><button id="tmPrac" title="Mismas mezclas oficiales, pero el tiempo no se guarda">Práctica (no guarda)</button><button id="tmOther">Otros promedios…</button></div>
     <details class="panel hidden fmckeep" id="tmClrBox"><summary><b>Colores del puzzle</b></summary>
       <div class="row" id="tmClrKinds" style="margin:6px 0;gap:6px"></div>
       <div class="meta" id="tmClrHint" style="margin:6px 0">Tocá un color para cambiarlo.</div>
@@ -1056,28 +1071,29 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
       <div class="row" style="margin-top:8px"><button class="small hidden" id="tmClrRst">Restaurar colores</button></div>
     </details>
     <div id="tmPend"></div>
-    <details class="panel" id="tmCfg"><summary>Ajustes del timer</summary><div class="row" style="margin-top:8px"><label><input type="checkbox" id="tmFocus"> Ocultar todo mientras resolvés</label></div><div class="row" style="margin-top:8px"><label>Inspección <select id="tmInspLen"><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option><option value="30">30 s</option></select></label></div><div style="margin-top:8px"><div class="meta">Pitidos durante la inspección (segundo en que suenan)</div><div class="row" id="tmBeeps" style="margin-top:4px;gap:6px"></div><div class="row" style="margin-top:6px"><input id="tmBeepN" type="number" min="1" max="59" placeholder="8" style="width:80px"><button class="small" id="tmBeepAdd">Agregar pitido</button></div></div></details>
+    <details class="panel" id="tmCfg"><summary>Ajustes del timer</summary><fieldset class="tmdisp"><legend class="meta">Mientras resolvés (elegí una opción)</legend><label><input type="radio" name="tmDisp" value="full"> Ocultar todo menos el tiempo</label><label><input type="radio" name="tmDisp" value="sec"> Ocultar todo y mostrar solo los segundos</label><label><input type="radio" name="tmDisp" value="hide"> Ocultar todo y mostrar solo «Resolviendo…»</label><label><input type="radio" name="tmDisp" value="show"> No ocultar nada</label></fieldset><div class="row" style="margin-top:8px"><label><input type="checkbox" id="tmNc"> Mostrar un cuadradito con el color de cross (neutral) junto a la mezcla</label></div><div style="margin-top:10px"><div class="meta"><b>Etiquetas</b> · las creás vos; elegí la activa dentro del timer</div><div id="tmTagMgr"></div></div><div class="row" style="margin-top:8px"><label>Inspección <select id="tmInspLen"><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option><option value="30">30 s</option></select></label></div><div style="margin-top:8px"><div class="meta">Pitidos durante la inspección (segundo en que suenan)</div><div class="row" id="tmBeeps" style="margin-top:4px;gap:6px"></div><div class="row" style="margin-top:6px"><input id="tmBeepN" type="number" min="1" max="59" placeholder="8" style="width:80px"><button class="small" id="tmBeepAdd">Agregar pitido</button></div></div></details>
     <section class="panel hidden" id="tmOtherBox">
       <div class="row"><button class="small" data-preset="mo,3">mo3</button><button class="small" data-preset="ao,12">ao12</button><button class="small" data-preset="ao,50">ao50</button><button class="small" data-preset="ao,100">ao100</button></div>
       <div class="row" style="margin-top:8px"><select id="tmKind"><option value="ao">ao (sin mejor ni peor)</option><option value="mo">mo (media de todos)</option></select> <input id="tmN" type="number" min="2" max="1000" value="42" style="width:90px"><button class="main" id="tmGo">Empezar</button></div>
     </section>
     <section class="panel">
       <div class="row"><label>Últimos <input id="tmDays" type="number" min="1" placeholder="todos" style="width:80px"> días</label>
+      <label>Etiqueta <select id="tmFt"></select></label>
       <label>Orden <select id="tmSort"><option value="new">Más recientes</option><option value="fast">Más rápidos primero</option><option value="slow">Más lentos primero</option><option value="old">Más antiguos</option></select></label></div>
-      <div class="meta" id="tmSum"></div><div class="row"><button class="small" id="tmSelB">Seleccionar</button><button class="small" id="tmDelDate">Borrar por fecha…</button></div><div class="row hidden" id="tmSelAct"><button class="small" id="tmSelAll">Seleccionar todos</button><button class="small err" id="tmSelDel">Borrar (0)</button><button class="small" id="tmSelX">Cancelar</button></div><div class="tmlist" id="tmList"></div><div class="tmpager" id="tmPager"><button class="small" id="tmPgP">◀</button><span class="meta" id="tmPgT"></span><button class="small" id="tmPgN">▶</button></div>
+      <div class="meta" id="tmSum"></div><div class="row"><button class="small" id="tmSelB">Seleccionar</button><button class="small" id="tmDelDate">Borrar por fecha…</button></div><div class="row hidden" id="tmSelAct"><button class="small" id="tmSelAll">Seleccionar todos</button><button class="small" id="tmSelTag">Etiqueta…</button><button class="small" id="tmSelCube">Cubo…</button><button class="small err" id="tmSelDel">Borrar (0)</button><button class="small" id="tmSelX">Cancelar</button></div><div class="tmlist" id="tmList"></div><div class="tmpager" id="tmPager"><button class="small" id="tmPgP">◀</button><span class="meta" id="tmPgT"></span><button class="small" id="tmPgN">▶</button></div>
     </section>
-    <section class="panel"><h3 style="margin:0 0 6px">Gráficos</h3><div class="row" style="margin-top:0"><label>Mostrar <select id="tmChR"><option value="d1">Sesión de hoy</option><option value="d7">Sesión de esta semana</option><option value="d30">Este mes</option><option value="25">Últimos 25</option><option value="50">Últimos 50</option><option value="100" selected>Últimos 100</option><option value="500">Últimos 500</option><option value="0">Todos</option></select></label><span id="tmChS"></span></div><div id="tmChart"></div><div class="meta" id="tmChSum" style="margin-top:6px"></div></section>
+    <section class="panel"><h3 style="margin:0 0 6px">Gráficos</h3><div class="row" style="margin-top:0"><label>Mostrar <select id="tmChR"><option value="d1">Sesión de hoy</option><option value="d7">Sesión de esta semana</option><option value="d30">Este mes</option><option value="25">Últimos 25</option><option value="50">Últimos 50</option><option value="100" selected>Últimos 100</option><option value="500">Últimos 500</option><option value="0">Todos</option></select></label><span id="tmChS"></span><label>Comparar <select id="tmChG"><option value="">Nada</option><option value="tag">Por etiqueta</option><option value="cube">Por cubo</option></select></label><label id="tmChL" class="hidden">Línea <select id="tmChLs"><option value="mo3">mo3</option><option value="ao5" selected>ao5</option><option value="ao12">ao12</option><option value="ao50">ao50</option><option value="ao100">ao100</option></select></label></div><div class="tgcmp hidden" id="tmChTags"></div><div id="tmChart"></div><div class="meta" id="tmChSum" style="margin-top:6px"></div></section>
     <details class="panel" id="tmDist"><summary>Distribución de tiempos</summary><div id="tmDistBody" style="margin-top:8px"></div></details>
     <details class="panel" id="tmPer"><summary>Comparar períodos</summary><div id="tmPerBody" style="margin-top:8px"></div><div class="row" style="margin-top:10px"><label>Gráfico por <select id="tmPerU"><option value="w">Semanas</option><option value="m">Meses</option><option value="y">Años</option></select></label></div><div id="tmPerChart" style="margin-top:6px"></div></details>
-    <section class="panel"><h3 style="margin:0">Estadísticas · últimos 30 días</h3><div class="tmcal" id="tmCal"></div><div class="meta" id="tmCalHint">Más brillante = mejor tiempo del día, comparado con tus otros días</div><div class="meta" id="tmCalSum"></div><div class="meta" id="tmCalDay" role="status" aria-live="polite"></div><div id="tmTop"></div></section>
-    <section class="panel"><h3 style="margin:0 0 6px">Cargar un tiempo a mano</h3>
+    <details class="panel mobcol"><summary><h3 style="margin:0">Estadísticas · últimos 30 días</h3></summary><div class="tmcal" id="tmCal"></div><div class="meta" id="tmCalHint">Más brillante = mejor tiempo del día, comparado con tus otros días</div><div class="meta" id="tmCalSum"></div><div class="meta" id="tmCalDay" role="status" aria-live="polite"></div><div id="tmTop"></div></details>
+    <details class="panel mobcol"><summary><h3 style="margin:0 0 6px">Cargar un tiempo a mano</h3></summary>
       <div class="row"><input id="tmMTime" placeholder="12.34, 1:02.34 o 1234" style="width:140px"><input id="tmMDate" type="date"><input id="tmMCmt" placeholder="Comentario (opcional)" style="flex:1 1 140px"></div>
       <div class="row" style="margin-top:6px"><textarea id="tmMScr" rows="2" placeholder="Mezcla (opcional): si la pegás, se arma la imagen" style="flex:1 1 100%;font-family:ui-monospace,Menlo,Consolas,monospace" spellcheck="false" autocomplete="off"></textarea></div><div id="tmMPrev"></div>
       <div class="row" style="margin-top:6px"><button class="main" id="tmMAdd">Agregar tiempo</button><button id="tmCsvUp" title="Acepta el CSV de Square-Q, el JSON de csTimer y el CSV de Twisty Timer">Subir CSV de tiempos</button><input type="file" id="tmCsvFile" accept=".csv,.json,.txt,text/csv,application/json,text/plain" class="hidden"></div>
-      <div class="meta">Los tiempos cargados a mano cuentan solo como single.</div></section>
-    <section class="panel"><h3 style="margin:0 0 6px">Importar desde otras apps</h3>
+      <div class="meta">Los tiempos cargados a mano cuentan solo como single.</div></details>
+    <details class="panel mobcol"><summary><h3 style="margin:0 0 6px">Importar desde otras apps</h3></summary>
       <div class="meta">Elegí la app y el archivo, y después qué sesiones querés cargar en esta categoría. Todo lo que elijas va directo acá, sin importar cómo se llamen.</div>
-      <div class="row" style="margin-top:6px"><button id="tmIhCs">csTimer</button><button id="tmIhTw">Twisty Timer</button><button id="tmIhCu">Cubic Timer</button><input type="file" id="tmImHere" class="hidden"></div></section>
+      <div class="row" style="margin-top:6px"><button id="tmIhCs">csTimer</button><button id="tmIhTw">Twisty Timer</button><button id="tmIhCu">Cubic Timer</button><input type="file" id="tmImHere" class="hidden"></div></details>
     <div class="row" style="margin-top:12px"><button id="tmCsv">Descargar tiempos (CSV)</button><button id="tmDelCat" class="hidden">Borrar categoría</button></div>
   </div>
 </main>
@@ -1123,7 +1139,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
 
 <div id="tmDlg" class="tmov hidden"><div class="tmbox"></div></div>
 <div id="tmRun" class="tmrun hidden">
-  <div class="tmtop"><button id="rmExit">✕ Salir</button><b id="rmTitle"></b><span class="meta" id="rmProg"></span><span style="flex:1"></span><button id="rmPeek" class="hidden"></button><button id="rmHideScr" aria-pressed="false">Ocultar mezcla</button><button id="rmInsp"></button><span class="stkwrap"><button id="rmStack" aria-haspopup="menu" aria-expanded="false" aria-pressed="false">Tipos de stackmat ▾</button><div id="rmStkMenu" class="stkmenu hidden" role="menu"></div></span></div>
+  <div class="tmtop"><button id="rmExit">✕ Salir</button><b id="rmTitle"></b><span class="meta" id="rmProg"></span><span style="flex:1"></span><button id="rmPeek" class="hidden"></button><button id="rmMoreB" class="tmmoreb" aria-expanded="false" aria-controls="rmMore">⋯ Opciones</button><div class="tmmore" id="rmMore"><span class="stkwrap tmpw"><button id="rmTag" aria-haspopup="menu" aria-expanded="false">🏷 Sin etiqueta ▾</button><div id="rmTagMenu" class="stkmenu hidden" role="menu"></div></span><span class="stkwrap tmpw"><button id="rmCube" aria-haspopup="menu" aria-expanded="false">🧊 Sin cubo ▾</button><div id="rmCubeMenu" class="stkmenu hidden" role="menu"></div></span><button id="rmHideScr" aria-pressed="false">Ocultar mezcla</button><button id="rmInsp"></button><span class="stkwrap"><button id="rmStack" aria-haspopup="menu" aria-expanded="false" aria-pressed="false">Tipos de stackmat ▾</button><div id="rmStkMenu" class="stkmenu hidden" role="menu"></div></span></div></div>
   <div class="tmbody">
     <div class="tmmid"><div class="tmrbar"><div id="rmRec" class="tmrec"></div><div class="meta tmstk" id="rmStk" role="status" aria-live="polite"></div></div><div id="rmScr" class="tmscr"></div><div class="meta" id="rmSrc"></div><button id="rmIbox" class="tmibox"></button><div id="rmRes" class="panel hidden"><div id="rmResT"></div><div class="row" style="justify-content:center"><button class="main" id="rmNew"></button><button id="rmExit2">Salir</button></div></div><div id="rmTime" class="tmtime">0.00</div><div class="meta" id="rmMsg" role="status" aria-live="polite"></div><div id="rmPeekBox" class="tmpeek hidden"></div></div>
     <aside class="tmside"><div id="rmPrev"></div><div class="meta" id="rmSideT"></div><div id="rmSide" class="tmsidelist"></div></aside>
@@ -1573,7 +1589,7 @@ function normState(s) {
   const active = folders.some(f => f.id === s.active) ? s.active : (folders[0] ? folders[0].id : null);
   return { streak: Math.max(0, Math.floor(num(s.streak))), best: Math.max(0, Math.floor(num(s.best))), timer: !!s.timer, perCase: !!s.perCase, sort: SORTS[s.sort] ? s.sort : "created-asc", folders, active,
     view: s.view === "min" ? "min" : "full", theme: THEMES.some(t => t[0] === s.theme) ? s.theme : "auto",
-    solve: !!s.solve, auf: ["pre", "post", "both"].includes(s.auf) ? s.auf : "none", n: Math.max(0, Math.floor(num(s.n))),
+    solve: !!s.solve, imgAuto: !!s.imgAuto, auf: ["pre", "post", "both"].includes(s.auf) ? s.auf : "none", n: Math.max(0, Math.floor(num(s.n))),
     streaks: (Array.isArray(s.streaks) ? s.streaks : []).filter(x => x && num(x.n) > 0).map(x => ({ n: Math.floor(num(x.n)), date: num(x.date) })).slice(-300),
     days: (Array.isArray(s.days) ? s.days : []).filter(d => /^\d{4}-\d\d-\d\d$/.test(d)).slice(-800),
     lastBackup: num(s.lastBackup), firstSeen: num(s.firstSeen) || Date.now(), snooze: num(s.snooze) };
@@ -1833,6 +1849,7 @@ const REV = {
   alg:  { btn:"btnAlg",  blk:"bAlg",  on:"Ocultar algoritmo", off:"Ver algoritmo", ok: c => !!c.alg },
   auf:  { btn:"btnAuf",  blk:"bAuf",  on:"Ocultar AUF",       off:"Ver AUF",       ok: c => !!c.auf },
   img:  { btn:"btnImg",  blk:"bImg",  on:"Ocultar imagen",    off:"Ver imagen",    ok: c => !!(c.img && c.imgMode === "hide") },
+  anim: { btn:"btnAnim", blk:"bAnim", on:"Ocultar animación", off:"Ver animación 3D", ok: c => curCat() === "333" && !!c.alg && !!window.sqReplayOk && window.sqReplayOk(solText(c)) },
   hid:  { btn:"btnHid",  blk:"vHid",  on:"Comentario oculto", off:"Comentario oculto", ok: c => !!c.hid, inPanel:false },
 };
 function setReveal(key, show) {
@@ -1841,6 +1858,19 @@ function setReveal(key, show) {
   $(r.btn).textContent = show ? r.on : r.off;
   $(r.btn).setAttribute("aria-expanded", String(show));
   $("reveal").classList.toggle("hidden", !Object.values(REV).some(x => x.inPanel !== false && !$(x.blk).classList.contains("hidden")));
+  if (key === "anim") { const h = $("vAnim"); h.innerHTML = ""; if (show) { const c = cur ? cases()[cur.i] : null; if (!(c && window.sqReplay3D && window.sqReplay3D(h, solText(c)))) h.innerHTML = ""; } }
+}
+const AUTOPOOL = { "333": "333", "222": "222", "444": "444", "555": "555", "666": "666", "777": "777", pyra: "pyra", mega: "minx", skewb: "skewb", sq1: "sq1", clock: "clock" };
+function autoImgHtml(c) {
+  try {
+    const core = window.sqCore, pool = AUTOPOOL[curCat()]; if (!core || !pool || !c) return "";
+    const scr = shownScr(c).trim(); if (!scr) return "";
+    const tk = scr.split(/\s+/);
+    if (pool === "minx" && !tk.every(t => /^(?:R\+\+|R--|D\+\+|D--|U'?)$/.test(t))) return "";
+    if (pool === "clock" && !tk.every(t => /^(?:(?:UR|DR|DL|UL|U|R|D|L|ALL)\d[+-]?|y2|x2)$/.test(t))) return "";
+    const N = core.NX[pool], h = N ? core.cubeSvg(N, scr, N > 5 ? 8 : N > 3 ? 12 : 16) : core.sqPrev(pool, scr);
+    return typeof h === "string" && h.includes("<svg") ? h : "";
+  } catch (e) { return ""; }
 }
 function hideReveals() { Object.keys(REV).forEach(k => setReveal(k, false)); }
 function toggleReveal(key) {
@@ -1871,6 +1901,8 @@ function renderCur() {
   $("btnAlg").disabled  = !(c && REV.alg.ok(c));
   $("btnAuf").disabled  = !(c && REV.auf.ok(c));
   $("btnImg").disabled  = !(c && REV.img.ok(c));
+  $("btnAnim").disabled = !(c && REV.anim.ok(c));
+  { const ai = state.imgAuto && c && !showImg ? autoImgHtml(c) : ""; $("autoImg").innerHTML = ai; $("autoImg").classList.toggle("hidden", !ai); }
   $("btnErr").disabled  = !c;
   $("copyScr").disabled = !c; $("fix").disabled = !c;
   if (c) { $("vCase").textContent = caseName(cur.i); $("vAlg").textContent = solText(c); $("vAuf").textContent = c.auf || ""; }
@@ -2339,7 +2371,7 @@ function renderThemes() {
   $("themeName").textContent = "Tema: " + THEMES.find(t => t[0] === state.theme)[1];
 }
 function syncPrefs() { $("optTimer").checked = state.timer; $("optCase").checked = state.perCase; $("sort").value = state.sort; $("viewSel").value = state.view;
-  $("optSolve").checked = state.solve; $("optSolve").disabled = !state.perCase; $("optAuf").value = state.auf; $("optN").value = state.n || ""; applyTheme(); renderThemes(); }
+  $("optSolve").checked = state.solve; $("optImgAuto").checked = state.imgAuto; $("optSolve").disabled = !state.perCase; $("optAuf").value = state.auf; $("optN").value = state.n || ""; applyTheme(); renderThemes(); }
 
 $("btnExport").onclick = () => {
   const data = { app: "practicador-algoritmos", version: 2, exported: new Date().toISOString(), state };
@@ -2600,6 +2632,35 @@ $("reinforce").onclick = () => {
 };
 $("optSolve").onchange = () => { state.solve = $("optSolve").checked; save(); };
 $("optAuf").onchange = () => { state.auf = $("optAuf").value; save(); };
+$("optImgAuto").onchange = () => { state.imgAuto = $("optImgAuto").checked; save(); renderCur(); };
+/* ---- Cubo Bluetooth en el entrenador: usa el mismo motor del timer ---- */
+{
+  const LP = (es, en, pt) => ({ en, pt }[window.sqLangNow] || es);
+  let btOn = false;
+  const label = () => { $("btCube").textContent = btOn ? LP("🧊 Desconectar cubo", "🧊 Disconnect cube", "🧊 Desconectar cubo") : LP("🧊 Conectar cubo Bluetooth", "🧊 Connect Bluetooth cube", "🧊 Conectar cubo Bluetooth"); };
+  const env = {
+    scr: () => { const c = cur ? cases()[cur.i] : null; return c ? shownScr(c) : ""; },
+    ph: () => {
+      if (!cur) return "idle"; if (cur.phase === "solving") return "run"; if (cur.phase !== "ready") return "idle";
+      const sm = window.sqStackmat, tg = sm.cubeState(env.scr()), fl = sm.btFl;
+      return fl && (!tg || fl === tg) ? "cd" : "wait";
+    },
+    is3: () => curCat() === "333",
+    pk: p => { if (!cur) return; if (p.st === " " && cur.phase === "ready") startSolve(); else if (p.st === "S" && cur.phase === "solving") stopSolve(); },
+    say: (m, warn) => { $("btSt").textContent = m; $("btSt").style.color = warn ? "var(--warn)" : ""; },
+    gone: () => { btOn = false; label(); $("btSt").textContent = LP("Cubo desconectado.", "Cube disconnected.", "Cubo desconectado."); $("btSt").style.color = ""; }
+  };
+  if (!navigator.bluetooth || !window.sqStackmat || !window.sqBT) $("btRow").classList.add("hidden");
+  $("btCube").onclick = async () => {
+    if (btOn) { window.sqStackmat.btOff(); env.gone(); return; }
+    if (curCat() !== "333") { env.say(LP("El cubo Bluetooth solo funciona con carpetas de 3x3.", "The Bluetooth cube only works with 3x3 folders.", "O cubo Bluetooth só funciona com pastas de 3x3."), 1); return; }
+    env.say(LP("Conectando…", "Connecting…", "Conectando…"), 0);
+    try {
+      await window.sqStackmat.btOn("cube", env); btOn = true; label();
+      state.perCase = true; state.solve = true; save(); syncPrefs();
+    } catch (e) { btOn = false; label(); env.say(LP("No se pudo conectar el cubo.", "Could not connect the cube.", "Não foi possível conectar o cubo."), 1); }
+  };
+}
 $("optN").onchange = () => { state.n = Math.max(0, parseInt($("optN").value, 10) || 0); save(); };
 document.addEventListener("pointerdown", () => { if (cur && cur.phase === "solving") stopSolve(); });
 
@@ -3051,6 +3112,11 @@ try { if (localStorage.getItem("squareq_pc_open") === "1") pcOpen(true); } catch
     ["Hasta dominar","Until mastered","Até dominar"],["Repetir los casos hasta dominarlos","Repeat the cases until mastered","Repetir os casos até dominá-los"],["Aciertos seguidos:","Correct in a row:","Acertos seguidos:"],["Tiempo máximo (s, opcional):","Max time (s, optional):","Tempo máximo (s, opcional):"],["sin límite","no limit","sem limite"],
     ["Solo favoritos","Favorites only","Só favoritos"],["☆ Solo favoritos","☆ Favorites only","☆ Só favoritos"],["★ Solo favoritos","★ Favorites only","★ Só favoritos"],["Priorizar los más flojos","Prioritize the weakest","Priorizar os mais fracos"],
     ["Favorito","Favorite","Favorito"],["Quitar de favoritos","Remove from favorites","Remover dos favoritos"],["Subir","Move up","Subir"],["Bajar","Move down","Descer"],["Metrónomo","Metronome","Metrônomo"],["Iniciar","Start","Iniciar"],["Detener","Stop","Parar"]);
+  ROWS.push(["Mientras resolvés (elegí una opción)","While solving (pick one)","Enquanto resolve (escolha uma)"],["Ocultar todo menos el tiempo","Hide everything except the time","Ocultar tudo menos o tempo"],["Ocultar todo y mostrar solo los segundos","Hide everything and show only the seconds","Ocultar tudo e mostrar só os segundos"],["Ocultar todo y mostrar solo «Resolviendo…»","Hide everything and show only “Solving…”","Ocultar tudo e mostrar só «Resolvendo…»"],["No ocultar nada","Don't hide anything","Não ocultar nada"],
+    ["Mostrar un cuadradito con el color de cross (neutral) junto a la mezcla","Show a small square with the cross color (neutral) next to the scramble","Mostrar um quadradinho com a cor da cruz (neutra) ao lado do embaralhamento"],["Etiquetas","Tags","Etiquetas"],["· las creás vos; elegí la activa dentro del timer","· you create them; pick the active one inside the timer","· você as cria; escolha a ativa dentro do timer"],
+    ["Práctica (no guarda)","Practice (not saved)","Prática (não salva)"],["Mismas mezclas oficiales, pero el tiempo no se guarda","Same official scrambles, but the time is not saved","Mesmos embaralhamentos oficiais, mas o tempo não é salvo"],["Etiqueta","Tag","Etiqueta"],["Cubo","Cube","Cubo"],["Etiqueta…","Tag…","Etiqueta…"],["Cubo…","Cube…","Cubo…"],
+    ["Comparar","Compare","Comparar"],["Nada","Nothing","Nada"],["Por etiqueta","By tag","Por etiqueta"],["Por cubo","By cube","Por cubo"],["Línea","Line","Linha"],["⋯ Opciones","⋯ Options","⋯ Opções"],["Todas","All","Todas"],["Sin etiqueta","No tag","Sem etiqueta"],["Sin cubo","No cube","Sem cubo"]);
+  ROWS.push(["Mostrar la imagen del caso","Show the case image","Mostrar a imagem do caso"],["Ver animación 3D","Watch 3D animation","Ver animação 3D"],["Ocultar animación","Hide animation","Ocultar animação"],["Animación","Animation","Animação"]);
   const DICT = new Map([...ROWS, ...ROWS2].map(r => [r[0], [r[1], r[2] || r[1]]]));
   const recs = new WeakMap(), li = () => lang === "en" ? 0 : lang === "pt" ? 1 : -1;
   function tr(o) {
@@ -9693,6 +9759,25 @@ const loadComps = c => Promise.all(compsOf(c).map(loadPool));
 const catById = id => allCats().find(c => c.id === id);
 const solvesOf = id => D.solves[id] || (D.solves[id] = []);
 const avgsOf = id => D.avgs[id] || (D.avgs[id] = []);
+/* ---- Etiquetas y cubo en uso ---- */
+const LG3 = (es, en, pt) => ({ en, pt }[window.sqLangNow] || es);
+const dset = () => D.set || (D.set = {});
+D.tags = Array.isArray(D.tags) ? D.tags.filter(t => t && t.id && t.name) : [];
+const tagById = id => id ? D.tags.find(t => t.id === id) : null;
+const TAGCOL = ["#5aa9f0", "#f5a524", "#a78bfa", "#ef6b9a", "#34d399", "#f87171", "#22d3ee", "#fb923c"];
+const tagColor = t => t ? TAGCOL[D.tags.indexOf(t) % TAGCOL.length] : "var(--muted)";
+const actTag = () => { const t = tagById(D.set && D.set.tag); return t ? t.id : ""; };
+let _cc = null, _ct = 0;
+const toolsCubes = () => { const n = Date.now(); if (_cc && n - _ct < 1500) return _cc; try { const j = JSON.parse(localStorage.getItem("squareq_tools_v1") || "null"); _cc = j && Array.isArray(j.cubes) ? j.cubes : []; } catch (e) { _cc = []; } _ct = n; return _cc; };
+const cubeById = id => id ? toolsCubes().find(c => c.id === id) || null : null;
+const cubeFits = (c, cid) => !(c.cats && c.cats.length) || c.cats.includes(cid);
+const actCube = cid => { const id = D.set && D.set.cubeBy && D.set.cubeBy[cid]; return id && cubeById(id) ? id : ""; };
+function addTag(name) {
+  name = String(name || "").trim().slice(0, 24); if (!name) return null;
+  const ex = D.tags.find(t => t.name.toLowerCase() === name.toLowerCase()); if (ex) return ex;
+  const t = { id: uid(), name }; D.tags.push(t); save(); return t;
+}
+function delTag(id) { D.tags = D.tags.filter(t => t.id !== id); Object.values(D.solves).forEach(L => L.forEach(s => { if (s.tag === id) delete s.tag; })); if (D.set && D.set.tag === id) D.set.tag = ""; save(); }
 /* Récord OFICIAL de un promedio (ao5, mo3…): solo cuentan los promedios hechos como tal en modo promedio, nunca ventanas armadas con solves sueltas. */
 const offBest = (id, key, skip) => { let b = null; avgsOf(id).forEach(a => { if (a !== skip && a.key === key && !a.dnf && (!b || a.ms < b.ms)) b = a; }); return b; };
 /* Si se borró alguna de las solves de un promedio, ese promedio deja de existir (y su récord pasa al siguiente mejor, o queda vacío). Devuelve true si cambió algo. */
@@ -9872,7 +9957,7 @@ function renderCat() {
     cells.push(["Mejor " + k, v ? fmt(v.ms) : "—", t]);
   });
   $("tmStats").innerHTML = cells.map(x => `<div class="tmst"${x[2] ? ` title="${esc(x[2])}"` : ""}><small>${x[0]}</small><b>${x[1]}</b></div>`).join("");
-  $("tmFocus").checked = !(D.set && D.set.focus === false); $("tmInspLen").value = String(inspLen()); drawBeeps(); $("tmDelCat").classList.toggle("hidden", !!c.builtin); $("tmMDate").max = dayKey(Date.now()); if (!$("tmMDate").value) $("tmMDate").value = dayKey(Date.now());
+  { const r = document.querySelector('input[name="tmDisp"][value="' + dispMode() + '"]'); if (r) r.checked = true; $("tmNc").checked = !!(D.set && D.set.nc); } drawTagMgr(); fillFt(); $("tmInspLen").value = String(inspLen()); drawBeeps(); $("tmDelCat").classList.toggle("hidden", !!c.builtin); $("tmMDate").max = dayKey(Date.now()); if (!$("tmMDate").value) $("tmMDate").value = dayKey(Date.now());
   renderList(); renderChart(); renderStats30(); renderDist(); renderToday(); renderPer(); poolInfo(c); renderPend(c); renderClr();
 }
 function renderToday() {
@@ -10010,9 +10095,10 @@ function buildChartToggles() {
   $("tmChS").querySelectorAll("input").forEach(i => { i.onchange = () => { i.checked ? chartOn.add(i.dataset.s) : chartOn.delete(i.dataset.s); renderChart(); }; });
 }
 function renderChart() {
-  const S = solvesOf(cur.id), box = $("tmChart"), rv = $("tmChR").value; let from; if (rv[0] === "d") { const since = rangeSince(rv); from = S.findIndex(x => x.date >= since); if (from < 0) from = S.length; } else { const N = +rv; from = N ? Math.max(0, S.length - N) : 0; }
+  const S = solvesOf(cur.id), box = $("tmChart"), rv = $("tmChR").value, cm = $("tmChG").value; $("tmChS").classList.toggle("hidden", !!cm); $("tmChL").classList.toggle("hidden", !cm); $("tmChTags").classList.toggle("hidden", !cm); let from; if (rv[0] === "d") { const since = rangeSince(rv); from = S.findIndex(x => x.date >= since); if (from < 0) from = S.length; } else { const N = +rv; from = N ? Math.max(0, S.length - N) : 0; }
   const n = S.length - from; chartSum(S.slice(from));
   if (n < 2) { box.innerHTML = `<div class="meta">Hacen falta al menos 2 solves para graficar.</div>`; return; }
+  if (cm) { renderChartCmp(S, from, box, cm); return; }
   const val = {}; SER.forEach(([k]) => { val[k] = []; });
   for (let g = from; g < S.length; g++) {
     const v = eff(S[g]); val.single.push(v === Infinity ? null : v);
@@ -10037,13 +10123,53 @@ function renderChart() {
   o += `<text x="${P.l}" y="${H - 6}" font-size="10" fill="var(--muted)">${new Date(S[from].date).toLocaleDateString()}</text><text x="${W - P.r}" y="${H - 6}" text-anchor="end" font-size="10" fill="var(--muted)">${new Date(S[S.length - 1].date).toLocaleDateString()}</text>`;
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block">${o}</svg>`;
 }
+const cmpOff = new Set();
+function renderChartCmp(S, from, box, m) {
+  const n = S.length - from, g = new Map(), isT = m === "tag", cl = toolsCubes();
+  for (let i = from; i < S.length; i++) { const k = isT ? (tagById(S[i].tag) ? S[i].tag : "") : (cubeById(S[i].cube) ? S[i].cube : ""); if (!g.has(k)) g.set(k, []); g.get(k).push(i); }
+  const G = [...g.entries()].map(([k, idx]) => ({ k, idx, name: k ? (isT ? tagById(k).name : cubeById(k).name) : isT ? LG3("Sin etiqueta", "No tag", "Sem etiqueta") : LG3("Sin cubo", "No cube", "Sem cubo"), col: k ? (isT ? tagColor(tagById(k)) : TAGCOL[Math.max(0, cl.findIndex(c => c.id === k)) % TAGCOL.length]) : "var(--muted)" }));
+  G.sort((a, b) => (a.k === "") - (b.k === "") || b.idx.length - a.idx.length);
+  const lg = $("tmChTags"); lg.innerHTML = "";
+  G.forEach(x => { const lb = document.createElement("label"), ck = document.createElement("input"); ck.type = "checkbox"; ck.checked = !cmpOff.has(m + x.k); ck.onchange = () => { ck.checked ? cmpOff.delete(m + x.k) : cmpOff.add(m + x.k); renderChart(); }; lb.style.color = x.col; lb.append(ck, " " + x.name + " (" + x.idx.length + ")"); lg.append(lb); });
+  const sh = G.filter(x => !cmpOff.has(m + x.k)), LN = { mo3: [3, "mo"], ao5: [5, "ao"], ao12: [12, "ao"], ao50: [50, "ao"], ao100: [100, "ao"] }, lk = $("tmChLs").value, [lm, lkind] = LN[lk] || LN.ao5;
+  const dat = sh.map(x => ({ x, pts: x.idx.map(i => [i - from, eff(S[i]) === Infinity ? null : eff(S[i]), S[i]]), ln: x.idx.map((i, j) => { if (j + 1 < lm) return null; const a = avgOf(x.idx.slice(j - lm + 1, j + 1).map(q => S[q]), lkind); return a === Infinity ? null : a; }) }));
+  const sum = $("tmChSum"); sum.innerHTML = "";
+  sh.forEach(x => { const L = x.idx.map(i => S[i]), v = L.map(eff).filter(q => q < Infinity), me = v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; let t = `${L.length} solves · ${LG3("promedio", "mean", "média")} ${me === null ? "—" : fmt(me)} · ${LG3("mejor", "best", "melhor")} ${v.length ? fmt(Math.min.apply(null, v)) : "—"}`; if (L.length >= 5) { const b = windowsBest(L, "ao", 5); if (b) t += ` · ${LG3("mejor", "best", "melhor")} ao5 ${fmt(b.ms)}`; } const d = document.createElement("div"), nm = document.createElement("b"); nm.style.color = x.col; nm.textContent = x.name; d.append(nm, ": " + t); sum.append(d); });
+  if (isT && !D.tags.length) { const d = document.createElement("div"); d.textContent = LG3("Todavía no creaste etiquetas: se crean dentro del timer o en «Ajustes del timer».", "You haven't created tags yet: create them inside the timer or in “Timer settings”.", "Você ainda não criou etiquetas: crie dentro do timer ou em «Ajustes do timer»."); sum.append(d); }
+  const all = []; dat.forEach(d => { d.pts.forEach(p => { if (p[1] !== null) all.push(p[1]); }); d.ln.forEach(v => { if (v !== null) all.push(v); }); });
+  if (!all.length) { box.innerHTML = `<div class="meta">—</div>`; return; }
+  all.sort((a, b) => a - b); const lo = all[0], hi = Math.max(all[Math.floor((all.length - 1) * .97)], lo + 1), W = 640, H = 240, P = { l: 46, r: 10, t: 10, b: 22 };
+  const X = i => P.l + (W - P.l - P.r) * i / (n - 1), Y = v => H - P.b - (H - P.t - P.b) * Math.min(1, Math.max(0, (v - lo) / (hi - lo)));
+  let o = "";
+  for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4, y = r1(Y(v)); o += `<path d="M${P.l} ${y}H${W - P.r}" stroke="var(--line)" stroke-width="1"/><text x="${P.l - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--muted)">${fmt(v)}</text>`; }
+  dat.forEach(d => {
+    o += d.pts.map(p => p[1] === null ? "" : `<circle cx="${r1(X(p[0]))}" cy="${r1(Y(p[1]))}" r="2.3" fill="${d.x.col}" opacity=".55"><title>${d.x.name} · ${fmt(p[1])} · ${new Date(p[2].date).toLocaleDateString()}</title></circle>`).join("");
+    let ps = "", on = false; d.ln.forEach((v, j) => { if (v === null) { on = false; return; } ps += (on ? "L" : "M") + r1(X(d.pts[j][0])) + " " + r1(Y(v)); on = true; });
+    if (ps) o += `<path d="${ps}" fill="none" stroke="${d.x.col}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  });
+  o += `<text x="${P.l}" y="${H - 6}" font-size="10" fill="var(--muted)">${new Date(S[from].date).toLocaleDateString()}</text><text x="${W - P.r}" y="${H - 6}" text-anchor="end" font-size="10" fill="var(--muted)">${new Date(S[S.length - 1].date).toLocaleDateString()}</text>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block">${o}</svg>`;
+}
 let selMode = false, curL = []; const selSet = new Set();
-function updSel() { $("tmSelAct").classList.toggle("hidden", !selMode); $("tmSelB").classList.toggle("hidden", selMode); const b = $("tmSelDel"); b.textContent = (b.dataset.arm ? "¿Seguro? " : "") + "Borrar (" + selSet.size + ")"; b.disabled = !selSet.size; }
+function updSel() { $("tmSelAct").classList.toggle("hidden", !selMode); $("tmSelB").classList.toggle("hidden", selMode); $("tmSelTag").disabled = $("tmSelCube").disabled = !selSet.size; const b = $("tmSelDel"); b.textContent = (b.dataset.arm ? "¿Seguro? " : "") + "Borrar (" + selSet.size + ")"; b.disabled = !selSet.size; }
 function toggleSel(s, b) { selSet.has(s.id) ? selSet.delete(s.id) : selSet.add(s.id); b.classList.toggle("sel", selSet.has(s.id)); updSel(); }
 $("tmSelB").onclick = () => { selMode = true; selSet.clear(); renderList(); };
 $("tmSelX").onclick = () => { selMode = false; selSet.clear(); renderList(); };
 $("tmSelAll").onclick = () => { if (selSet.size >= curL.length) selSet.clear(); else curL.forEach(x => selSet.add(x.id)); renderList(); };
 $("tmSelDel").onclick = () => { const b = $("tmSelDel"); if (!selSet.size) return; if (!b.dataset.arm) { b.dataset.arm = "1"; updSel(); setTimeout(() => { delete b.dataset.arm; updSel(); }, 3500); return; } delete b.dataset.arm; bulkDelete([...selSet]); };
+function bulkField(field) {
+  const ids = [...selSet]; if (!ids.length) return; const w = $("tmDlg"), box = w.querySelector(".tmbox"), isT = field === "tag";
+  const opts = isT ? D.tags.map(t => [t.id, t.name]) : toolsCubes().filter(c => cubeFits(c, cur.id)).map(c => [c.id, c.name]);
+  w.classList.remove("hidden");
+  box.innerHTML = `<h3>${isT ? LG3("Poner etiqueta", "Set tag", "Definir etiqueta") : LG3("Poner cubo", "Set cube", "Definir cubo")}</h3><div class="meta">${ids.length} solves ${LG3("seleccionados", "selected", "selecionados")}</div><select id="bfS"><option value="">${isT ? LG3("Sin etiqueta (quitar)", "No tag (remove)", "Sem etiqueta (remover)") : LG3("Sin cubo (quitar)", "No cube (remove)", "Sem cubo (remover)")}</option>${opts.map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join("")}</select>${isT ? `<input id="bfN" maxlength="24" placeholder="${esc(LG3("…o creá una etiqueta nueva", "…or create a new tag", "…ou crie uma etiqueta nova"))}">` : ""}<div class="row"><button id="bfX">${LG3("Cancelar", "Cancel", "Cancelar")}</button><span style="flex:1"></span><button class="main" id="bfOk">${LG3("Aplicar", "Apply", "Aplicar")}</button></div>`;
+  $("bfX").onclick = () => w.classList.add("hidden");
+  $("bfOk").onclick = () => {
+    let v = $("bfS").value; if (isT && $("bfN").value.trim()) { const t = addTag($("bfN").value); if (t) v = t.id; }
+    const set = new Set(ids); solvesOf(cur.id).forEach(x => { if (set.has(x.id)) { if (v) x[field] = v; else delete x[field]; } });
+    save(); w.classList.add("hidden"); selMode = false; selSet.clear(); renderCat();
+  };
+}
+$("tmSelTag").onclick = () => bulkField("tag"); $("tmSelCube").onclick = () => bulkField("cube");
 function bulkDelete(ids) {
   const cid = cur.id, set = new Set(ids), S = solvesOf(cid), gone = S.filter(x => set.has(x.id)); if (!gone.length) return;
   const aff = avgsOf(cid).filter(a => (a.ids || []).some(i => set.has(i)));
@@ -10064,18 +10190,18 @@ $("tmDelDate").onclick = () => {
 };
 function renderList() {
   const c = cur, days = +$("tmDays").value, since = days > 0 ? Date.now() - days * 864e5 : 0;
-  let L = solvesOf(c.id).filter(s => s.date >= since); const sort = $("tmSort").value;
+  const ft = $("tmFt").value; let L = solvesOf(c.id).filter(s => s.date >= since && (!ft || (ft === "-" ? !tagById(s.tag) : s.tag === ft))); const sort = $("tmSort").value;
   const v = L.map(eff).filter(x => x < Infinity);
   $("tmSum").textContent = L.length ? `${L.length} solves · promedio ${v.length ? fmt(v.reduce((a, b) => a + b, 0) / v.length) : "—"} · mejor ${v.length ? fmt(sqMin(v)) : "—"}` + (L.length > v.length ? ` · ${L.length - v.length} DNF` : "") : "No hay solves en este rango.";
   L = [...L]; if (sort === "new") L.reverse(); else if (sort === "fast") L.sort((a, b) => eff(a) - eff(b)); else if (sort === "slow") L.sort((a, b) => eff(b) - eff(a));
   const per = listCols() * 5, pages = Math.max(1, Math.ceil(L.length / per)); listPage = Math.max(0, Math.min(listPage, pages - 1));
   const box = $("tmList"); box.innerHTML = ""; box.style.setProperty("--cols", listCols());
-  L.slice(listPage * per, (listPage + 1) * per).forEach(s => { const b = el("button", "tmcell" + (s.dnf ? " bad" : ""), fmt(s.ms, s.plus, s.dnf) + (s.comment ? " 💬" : "")); if (s.comment) b.title = s.comment; if (selMode && selSet.has(s.id)) b.classList.add("sel"); b.onclick = () => selMode ? toggleSel(s, b) : openDlg(s); box.appendChild(b); });
+  L.slice(listPage * per, (listPage + 1) * per).forEach(s => { const b = el("button", "tmcell" + (s.dnf ? " bad" : ""), fmt(s.ms, s.plus, s.dnf) + (s.comment ? " 💬" : "")); const tg = tagById(s.tag), cb = cubeById(s.cube); if (tg) { b.dataset.tg = "1"; b.style.setProperty("--tg", tagColor(tg)); } const tip2 = [s.comment, tg ? "🏷 " + tg.name : "", cb ? "🧊 " + cb.name : ""].filter(Boolean).join("\n"); if (tip2) b.title = tip2; if (selMode && selSet.has(s.id)) b.classList.add("sel"); b.onclick = () => selMode ? toggleSel(s, b) : openDlg(s); box.appendChild(b); });
   curL = L; updSel();
   $("tmPgT").textContent = `${listPage + 1}/${pages}`; $("tmPgP").disabled = listPage === 0; $("tmPgN").disabled = listPage >= pages - 1; $("tmPager").classList.toggle("hidden", pages <= 1);
 }
 $("tmPgP").onclick = () => { listPage--; renderList(); }; $("tmPgN").onclick = () => { listPage++; renderList(); };
-$("tmChR").onchange = () => renderChart(); buildChartToggles();
+$("tmChR").onchange = () => renderChart(); $("tmChG").onchange = () => renderChart(); $("tmChLs").onchange = () => renderChart(); buildChartToggles();
 $("tmPerU").onchange = () => renderPer();
 setTimeout(() => { try { window.sqImgPass && window.sqImgPass(D.cats || [], save, 64, .6, 9000); } catch (e) {} }, 4000);
 $("tmInspLen").onchange = e => { D.set = D.set || {}; D.set.inspLen = +e.target.value; save(); };
@@ -10084,7 +10210,31 @@ function drawBeeps() { const box = $("tmBeeps"); if (!box) return; box.innerHTML
   L.forEach(n => { const b = document.createElement("button"); b.className = "small"; b.type = "button"; b.textContent = n + " s ✕"; b.setAttribute("aria-label", "Quitar el pitido de " + n + " segundos"); b.onclick = () => { D.set = D.set || {}; D.set.beeps = beepsOf().filter(x => x !== n); save(); drawBeeps(); }; box.appendChild(b); }); }
 $("tmBeepAdd").onclick = () => { const v = Math.round(+$("tmBeepN").value); if (!(v >= 1 && v <= 59)) return; D.set = D.set || {}; const L = beepsOf(); if (!L.includes(v)) L.push(v); D.set.beeps = L; save(); $("tmBeepN").value = ""; drawBeeps(); };
 $("tmBeepN").onkeydown = e => { if (e.key === "Enter") $("tmBeepAdd").click(); };
-$("tmFocus").onchange = e => { D.set = D.set || {}; D.set.focus = e.target.checked; save(); };
+document.querySelectorAll('input[name="tmDisp"]').forEach(r => { r.onchange = () => { if (!r.checked) return; const st = dset(); if (r.value === "show") st.focus = false; else { st.focus = true; st.disp = r.value; } save(); }; });
+$("tmNc").onchange = e => { dset().nc = e.target.checked; save(); };
+const dispMode = () => D.set && D.set.focus === false ? "show" : (D.set && D.set.disp) || "full";
+function drawTagMgr() {
+  const box = $("tmTagMgr"); if (!box) return; box.innerHTML = "";
+  if (!D.tags.length) box.append(el("div", "meta", LG3("Todavía no creaste etiquetas.", "You haven't created any tags yet.", "Você ainda não criou etiquetas.")));
+  D.tags.forEach(t => {
+    const row = el("div", "row"), i = document.createElement("input"), n = Object.values(D.solves).reduce((a, L) => a + L.filter(s => s.tag === t.id).length, 0), dot = el("i", "tgdot");
+    dot.style.background = tagColor(t); i.value = t.name; i.maxLength = 24; i.setAttribute("aria-label", LG3("Nombre de la etiqueta", "Tag name", "Nome da etiqueta")); i.style.cssText = "flex:1 1 120px;min-width:0";
+    i.onchange = () => { const v = i.value.trim().slice(0, 24); if (!v || D.tags.some(x => x !== t && x.name.toLowerCase() === v.toLowerCase())) { i.value = t.name; return; } t.name = v; save(); renderCat(); };
+    const d = el("button", "small", "✕"); d.type = "button"; d.title = LG3("Borrar etiqueta", "Delete tag", "Apagar etiqueta"); d.setAttribute("aria-label", d.title);
+    d.onclick = () => { if (!confirm(LG3(`¿Borrar la etiqueta «${t.name}»? Se quita de ${n} solves.`, `Delete the tag “${t.name}”? It is removed from ${n} solves.`, `Apagar a etiqueta «${t.name}»? Ela é removida de ${n} solves.`))) return; delTag(t.id); renderCat(); };
+    row.append(dot, i, el("span", "meta", n + " solves"), d); box.append(row);
+  });
+  const row = el("div", "row"), i = document.createElement("input"), b = el("button", "small", LG3("+ Crear etiqueta", "+ Create tag", "+ Criar etiqueta"));
+  i.placeholder = LG3("Nueva etiqueta", "New tag", "Nova etiqueta"); i.maxLength = 24; i.style.cssText = "flex:1 1 140px;min-width:0"; b.type = "button";
+  const mk = () => { if (addTag(i.value)) renderCat(); }; b.onclick = mk; i.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); mk(); } };
+  row.append(i, b); box.append(row);
+}
+function fillFt() {
+  const sel = $("tmFt"), v = sel.value; sel.innerHTML = ""; sel.add(new Option(LG3("Todas", "All", "Todas"), ""));
+  D.tags.forEach(t => sel.add(new Option(t.name, t.id))); sel.add(new Option(LG3("Sin etiqueta", "No tag", "Sem etiqueta"), "-"));
+  sel.value = [...sel.options].some(o => o.value === v) ? v : ""; sel.parentNode.classList.toggle("hidden", !D.tags.length);
+}
+$("tmFt").onchange = () => { listPage = 0; renderList(); };
 sqFileUi($("tmFile"));
 /* Deshacer al borrar una solve. delSeq sube cada vez que entra una solve nueva o cambia la sesión: si cambió, ya no se puede deshacer sin desordenar el promedio. */
 let delSeq = 0;
@@ -10398,12 +10548,12 @@ function cubeReplay(host, o) {
   const cam = v => { const a = rotV(v, [0, 1, 0], yaw); return rotV(a, [1, 0, 0], pit); };
   function draw() {
     let k = 0; while (k < N && end[k] <= T) k++;
-    let mvI = -1, th = 0, ax = null; if (k < N && T > end[k] - dur[k]) { mvI = k; const q = (T - (end[k] - dur[k])) / dur[k], m = o.m[k], n = m.endsWith("2") ? 2 : 1; ax = AX[m[0]]; th = (m.endsWith("'") ? 1 : -1) * n * Math.PI / 2 * q; }
+    let mvI = -1, th = 0, ax = null, sp = null; if (k < N && T > end[k] - dur[k]) { mvI = k; const q = (T - (end[k] - dur[k])) / dur[k], m = o.m[k], n = m.endsWith("2") ? 2 : 1; sp = MSPEC[m.replace(/['2]+$/, "")] || [m[0], 1, 1]; ax = AX[sp[0]]; th = (m.endsWith("'") ? 1 : -1) * n * Math.PI / 2 * q; }
     const S = cv.width, sc = S / 5.4, W = Math.min(1, 1); cx.clearRect(0, 0, S, S);
     const L = [], cur = st[k];
     const tr = (v) => { const c = cam(v); return [S / 2 + c[0] * sc, S / 2 - c[1] * sc, c[2]]; };
     for (let i = 0; i < 54; i++) {
-      let c = P[i].pos.slice(), n = P[i].n.slice(), mv = mvI >= 0 && ax && P[i].pos[0] * ax[0] + P[i].pos[1] * ax[1] + P[i].pos[2] * ax[2] === 1;
+      let c = P[i].pos.slice(), n = P[i].n.slice(), mv = mvI >= 0 && ax && (dd => dd >= sp[1] && dd <= sp[2])(P[i].pos[0] * ax[0] + P[i].pos[1] * ax[1] + P[i].pos[2] * ax[2]);
       c = [c[0] + n[0] * .5, c[1] + n[1] * .5, c[2] + n[2] * .5]; let tg = tang(n);
       if (mv) { c = rotV(c, ax, th); n = rotV(n, ax, th); tg = tg.map(u => rotV(u, ax, th)); }
       const cn = cam(n); if (cn[2] < .02) continue;
@@ -10435,6 +10585,7 @@ function openDlg(s) {
     w.querySelector(".tmbox").innerHTML = `<h3>${fmt(s.ms, s.plus, s.dnf)}${s.plus ? ` <small>(${fmt(s.ms)} + ${2 * s.plus}s)</small>` : ""}</h3>
     <div class="meta">${new Date(s.date).toLocaleString()}${s.manual ? " · cargado a mano" : ""}<button id="dSh" class="small" title="Compartir" aria-label="Compartir" style="padding:0 6px">📤</button>${parts.length ? ` <button id="dCp" class="small" title="Copiar mezcla" aria-label="Copiar mezcla" style="padding:0 6px">⧉</button>` : ""}</div><div class="tmscr2">${parts.length ? parts.map(esc).join("<br>") : "(sin mezcla)"}</div><div id="dPrev"></div>${solHtml(s)}
     <div class="row"><button id="d2">+2 (${s.plus || 0})</button><button id="dm" ${s.plus ? "" : "disabled"}>−2</button><button id="dn" aria-pressed="${!!s.dnf}">${s.dnf ? "Quitar DNF" : "DNF"}</button></div>
+    <div class="row"><label>Etiqueta <select id="dTg"><option value="">${LG3("Sin etiqueta", "No tag", "Sem etiqueta")}</option>${D.tags.map(t => `<option value="${esc(t.id)}"${s.tag === t.id ? " selected" : ""}>${esc(t.name)}</option>`).join("")}</select></label><label>Cubo <select id="dCb"><option value="">${LG3("Sin cubo", "No cube", "Sem cubo")}</option>${toolsCubes().filter(q => cubeFits(q, c.id) || q.id === s.cube).map(q => `<option value="${esc(q.id)}"${s.cube === q.id ? " selected" : ""}>${esc(q.name)}</option>`).join("")}</select></label></div>
     <textarea id="dc" rows="3" placeholder="Comentario…">${esc(s.comment || "")}</textarea>
     <div class="row"><button id="dx">Borrar solve</button><span style="flex:1"></span><button class="main" id="dk">Cerrar</button></div>`;
     if (parts.length) { const mv = i => renderScrBox($("dPrev"), comps, parts, i, mv); mv(0); }
@@ -10449,7 +10600,9 @@ function openDlg(s) {
     $("dSh").onclick = () => { if (window.sqShareTime) window.sqShareTime("Square-Q · " + c.name, fmt(s.ms, s.plus, s.dnf), new Date(s.date).toLocaleString(), "", parts.join(" "), { cat: c.name, kind: "Single", img: c.img || null, icon: c.img ? null : icon(String(c.id || "").replace(/^c_.*/, "x"), 256) }); };
     const upd = () => { save(); recomputeAvgs(c.id); draw(); afterEdit(); };
     $("d2").onclick = () => { s.plus = (s.plus || 0) + 1; upd(); }; $("dm").onclick = () => { s.plus = Math.max(0, (s.plus || 0) - 1); upd(); };
-    $("dn").onclick = () => { s.dnf = !s.dnf; upd(); }; $("dc").oninput = e => { s.comment = e.target.value; save(); };
+    $("dn").onclick = () => { s.dnf = !s.dnf; upd(); };
+    $("dTg").onchange = e => { if (e.target.value) s.tag = e.target.value; else delete s.tag; save(); }; $("dCb").onchange = e => { if (e.target.value) s.cube = e.target.value; else delete s.cube; save(); };
+    $("dc").oninput = e => { s.comment = e.target.value; save(); };
     $("dk").onclick = () => { w.classList.add("hidden"); afterEdit(); };
     $("dx").onclick = () => { const sn = snapDel(c.id, s); D.solves[c.id] = solvesOf(c.id).filter(x => x !== s); save(); recomputeAvgs(c.id); w.classList.add("hidden"); afterEdit(); offerUndo(sn); };
   };
@@ -10739,6 +10892,7 @@ $("tmMAdd").onclick = () => {
   $("tmMScr").oninput = () => { clearTimeout(mpT); mpT = setTimeout(mpDraw, 250); }; window.sqMPrev = mpDraw; }
 $("tmDays").oninput = () => { listPage = 0; renderList(); }; $("tmSort").onchange = () => { listPage = 0; renderList(); };
 $("tmSingle").onclick = () => openRun("single");
+$("tmPrac").onclick = () => openRun("single", 0, "ao", null, null, true);
 $("tmAo5").onclick = () => openRun("avg", 5, "ao");
 $("tmOther").onclick = () => $("tmOtherBox").classList.toggle("hidden");
 document.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => { const [k, n] = b.dataset.preset.split(","); openRun("avg", +n, k); });
@@ -10752,16 +10906,58 @@ let _wl = null;
 const wlOn = async () => { try { if (navigator.wakeLock && !_wl) { _wl = await navigator.wakeLock.request("screen"); _wl.addEventListener("release", () => { _wl = null; }); } } catch (e) {} };
 const wlOff = () => { try { if (_wl) { _wl.release(); _wl = null; } } catch (e) {} };
 document.addEventListener("visibilitychange", () => { if (!document.hidden && R.open) wlOn(); });
-async function openRun(mode, n, kind, resume, weekly) {
+/* ---- Etiqueta y cubo en uso (pantalla de resolución) ---- */
+const NC = [["Blanco", "#f4f4f4"], ["Amarillo", "#f2c200"], ["Verde", "#2fa84f"], ["Azul", "#2b63d9"], ["Rojo", "#d6342c"], ["Naranja", "#f08a1c"]];
+const NCEN = { Blanco: "White", Amarillo: "Yellow", Verde: "Green", Azul: "Blue", Rojo: "Red", Naranja: "Orange" }, NCPT = { Blanco: "Branco", Amarillo: "Amarelo", Verde: "Verde", Azul: "Azul", Rojo: "Vermelho", Naranja: "Laranja" };
+function ncApply() {
+  const e = $("rmScr"), on = !!(D.set && D.set.nc) && R.cat && compsOf(R.cat).includes("333") && R.nc != null;
+  if (on) { const nm = NC[R.nc][0]; e.dataset.nc = "1"; e.style.setProperty("--nc", NC[R.nc][1]); e.title = LG3("Color de cross", "Cross color", "Cor da cruz") + ": " + LG3(nm, NCEN[nm], NCPT[nm]); } else { delete e.dataset.nc; e.removeAttribute("title"); }
+}
+function drawTagCube() {
+  const t = tagById(actTag()), cb = R.cat ? cubeById(actCube(R.cat.id)) : null;
+  $("rmTag").textContent = "🏷 " + (t ? t.name : LG3("Sin etiqueta", "No tag", "Sem etiqueta")) + " ▾"; $("rmCube").textContent = "🧊 " + (cb ? cb.name : LG3("Sin cubo", "No cube", "Sem cubo")) + " ▾";
+  $("rmTag").classList.toggle("on", !!t); $("rmCube").classList.toggle("on", !!cb);
+}
+function closeRunMenus(except) { ["Tag", "Cube"].forEach(k => { if (k !== except) { $("rm" + k + "Menu").classList.add("hidden"); $("rm" + k).setAttribute("aria-expanded", "false"); } }); }
+function mItem(txt, on, fn, col) {
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitem");
+  if (col) { const d = document.createElement("i"); d.className = "tgdot"; d.style.background = col; b.append(d); }
+  b.append(document.createTextNode((on ? "✓ " : "") + txt)); if (on) b.setAttribute("aria-pressed", "true"); b.onclick = fn; return b;
+}
+function drawTagMenu() {
+  const m = $("rmTagMenu"); m.innerHTML = "";
+  m.append(el("div", "stkh", LG3("Etiqueta activa: se pone sola en cada solve hasta que la cambies.", "Active tag: it is put on every solve until you change it.", "Etiqueta ativa: é colocada em cada solve até você mudá-la.")));
+  const pick = id => () => { dset().tag = id; save(); drawTagCube(); drawTagMenu(); };
+  m.append(mItem(LG3("Sin etiqueta", "No tag", "Sem etiqueta"), !actTag(), pick("")));
+  D.tags.forEach(t => m.append(mItem(t.name, actTag() === t.id, pick(t.id), tagColor(t))));
+  const row = el("div", "tgnew"), inp = document.createElement("input"), go = el("button", "small", LG3("+ Crear", "+ Create", "+ Criar")); inp.placeholder = LG3("Nueva etiqueta", "New tag", "Nova etiqueta"); inp.maxLength = 24; inp.setAttribute("aria-label", inp.placeholder); go.type = "button";
+  const mk = () => { const t = addTag(inp.value); if (t) pick(t.id)(); }; go.onclick = mk; inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); mk(); } };
+  row.append(inp, go); m.append(row);
+}
+function setCube(cid, id) { const st = dset(); st.cubeBy = st.cubeBy || {}; if (id) st.cubeBy[cid] = id; else delete st.cubeBy[cid]; save(); drawTagCube(); drawCubeMenu(); }
+function drawCubeMenu() {
+  const m = $("rmCubeMenu"), cid = R.cat.id, all = toolsCubes(); m.innerHTML = "";
+  m.append(el("div", "stkh", LG3("Cubo en uso: se pone solo en cada solve hasta que lo cambies.", "Cube in use: it is put on every solve until you change it.", "Cubo em uso: é colocado em cada solve até você mudá-lo.")));
+  m.append(mItem(LG3("Sin cubo", "No cube", "Sem cubo"), !actCube(cid), () => setCube(cid, "")));
+  const mine = all.filter(c => c.cats && c.cats.length && c.cats.includes(cid)), any = all.filter(c => !(c.cats && c.cats.length));
+  mine.forEach(c => m.append(mItem(c.name, actCube(cid) === c.id, () => setCube(cid, c.id))));
+  if (any.length) { m.append(el("div", "stkh", LG3("Sin categoría asignada", "No category assigned", "Sem categoria atribuída"))); any.forEach(c => m.append(mItem(c.name, actCube(cid) === c.id, () => setCube(cid, c.id)))); }
+  if (!all.length) m.append(el("div", "stkh", LG3("Todavía no tenés cubos. Agregalos en Herramientas → Mis cubos.", "You have no cubes yet. Add them in Tools → My cubes.", "Você ainda não tem cubos. Adicione em Ferramentas → Meus cubos.")));
+  else if (!mine.length && !any.length) m.append(el("div", "stkh", LG3("Ningún cubo está asignado a esta categoría. Asignalo en Herramientas → Mis cubos.", "No cube is assigned to this category. Assign one in Tools → My cubes.", "Nenhum cubo está atribuído a esta categoria. Atribua em Ferramentas → Meus cubos.")));
+}
+["Tag", "Cube"].forEach(k => { $("rm" + k).onclick = e => { e.stopPropagation(); const m = $("rm" + k + "Menu"), o = m.classList.contains("hidden"); closeRunMenus(o ? k : ""); m.classList.toggle("hidden", !o); $("rm" + k).setAttribute("aria-expanded", String(o)); if (o) (k === "Tag" ? drawTagMenu : drawCubeMenu)(); }; });
+document.addEventListener("click", e => { if (!e.target.closest(".tmpw")) closeRunMenus(""); }, true);
+$("rmMoreB").onclick = () => { const o = $("rmMore").classList.toggle("open"); $("rmMoreB").setAttribute("aria-expanded", String(o)); };
+async function openRun(mode, n, kind, resume, weekly, practice) {
   const c = weekly || cur; if (!c) return; let pr = null;
   if (resume) { pr = (D.pending[c.id] || []).find(p => p.id === resume); if (!pr) return; mode = "avg"; n = pr.n; kind = pr.kind; }
   await loadComps(c);
-  delSeq++; Object.assign(R, { open: true, cat: c, mode, n: n || 0, kind: kind || "ao", sess: [], phase: "idle", last: null, pend: "", peek: false, rec: null, inspOn: D.set.insp !== false, iOn: false, pbMsg: "", recMsg: "", warned: false, down: false, weekly: !!weekly }); $("tmRun").classList.toggle("wk", !!weekly);
+  delSeq++; Object.assign(R, { open: true, cat: c, mode, n: n || 0, kind: kind || "ao", sess: [], phase: "idle", last: null, pend: "", peek: false, rec: null, inspOn: D.set.insp !== false, iOn: false, pbMsg: "", recMsg: "", warned: false, down: false, weekly: !!weekly, practice: !!practice }); $("tmRun").classList.toggle("wk", !!weekly); $("tmRun").classList.toggle("pr", !!practice); closeRunMenus(""); $("rmMore").classList.remove("open"); $("rmMoreB").setAttribute("aria-expanded", "false");
   if (pr) { R.sess = pr.ids.map(i => solvesOf(c.id).find(s => s.id === i)).filter(Boolean); R.last = R.sess[R.sess.length - 1] || null; D.pending[c.id] = D.pending[c.id].filter(p => p !== pr); save(); }
   $("tmRun").classList.remove("hidden"); document.body.style.overflow = "hidden"; wlOn(); $("rmRes").classList.add("hidden"); $("rmCmtBox").classList.add("hidden");
-  $("rmTitle").textContent = c.name + " · " + (mode === "single" ? "Single" : (kind + n)); $("rmNew").textContent = mode === "avg" ? "Empezar un " + kind + n + " nuevo" : "Reiniciar";
-  $("rmInsp").textContent = "Inspección: " + (R.inspOn ? "sí" : "no"); cancelAnimationFrame(R.iRaf); boxIdle(); applyHideScr();
-  R.hist = []; R.hi = -1; newScr(); R.last ? showLast() : setTime("0.00", ""); updProg(); $("rmMsg").textContent = ""; renderSide(); renderRec(); cmtSync();
+  $("rmTitle").textContent = c.name + " · " + (mode === "single" ? "Single" : (kind + n)) + (practice ? " · " + LG3("Práctica", "Practice", "Prática") : ""); $("rmNew").textContent = mode === "avg" ? "Empezar un " + kind + n + " nuevo" : "Reiniciar";
+  $("rmInsp").textContent = "Inspección: " + (R.inspOn ? "sí" : "no"); cancelAnimationFrame(R.iRaf); boxIdle(); applyHideScr(); drawTagCube();
+  R.hist = []; R.hi = -1; newScr(); ncApply(); R.last ? showLast() : setTime("0.00", ""); updProg(); $("rmMsg").textContent = ""; renderSide(); renderRec(); cmtSync();
   if (actx && actx.state === "suspended") actx.resume(); else beep(1, .001);
 }
 function closeRun() {
@@ -10782,12 +10978,12 @@ function srcLabel(srcs) {
   return srcs.every(x => x === "tnoodle") ? "Mezclas oficiales (TNoodle)" : "Mezclas mixtas: oficiales (TNoodle) cuando hay pool y generadas por la página (no oficiales) en el resto";
 }
 function newScr() {
-  R.comps = compsOf(R.cat); const xs = R.comps.map(nextScramble); R.scrs = xs.map(x => x.s); R.scr = R.scrs.join("\n"); R.si = 0;
+  R.nc = Math.floor(Math.random() * NC.length); R.comps = compsOf(R.cat); const xs = R.comps.map(nextScramble); R.scrs = xs.map(x => x.s); R.scr = R.scrs.join("\n"); R.si = 0;
   $("rmSrc").textContent = srcLabel(xs.map(x => x.src));
   if (xs.some(x => x.src === "tnoodle" && x.left === 0)) toast("Esta es la última mezcla oficial de TNoodle de esta categoría. Después se usan mezclas generadas por la página (no oficiales) hasta que se renueven.");
   if (xs.some(x => x.src === "exhausted" || x.src === "repeat") && !R.warned) { R.warned = true; toast("Se agotaron las mezclas oficiales de TNoodle de esta categoría: se usan mezclas generadas por la página (no oficiales) hasta que se renueven."); }
   if (!R.comps.length) { $("rmScr").textContent = ""; $("rmPrev").innerHTML = ""; return; }
-  showPart(0);
+  showPart(0); ncApply();
   R.hist = R.hist || []; R.hist.push({ scrs: R.scrs.slice(), src: $("rmSrc").textContent }); if (R.hist.length > 60) R.hist.shift(); R.hi = R.hist.length - 1; scrBtns();
 }
 function setScr(e) {   /* volver a una mezcla que ya salió */
@@ -10801,7 +10997,11 @@ function scrMove(d) {
   if (R.hi < R.hist.length - 1) { R.hi++; setScr(R.hist[R.hi]); } else newScr();
 }
 $("rmPrevS").onclick = () => scrMove(-1); $("rmNextS").onclick = () => scrMove(1);
-function setTime(t, cls) { $("rmTime").textContent = t; $("rmTime").className = "tmtime " + (cls || ""); }
+function setTime(t, cls) {
+  let x = t, extra = "";
+  if (cls === "run" && R.phase === "running") { const m = dispMode(); if (m === "sec") x = String(t).replace(/\.\d+$/, ""); else if (m === "hide") { x = LG3("Resolviendo…", "Solving…", "Resolvendo…"); extra = " tmw"; } }
+  const e = $("rmTime"); if (e.textContent !== x) e.textContent = x; e.className = "tmtime " + (cls || "") + extra;
+}
 /* Mejor / peor promedio posible, solo en la ÚLTIMA resolución de un promedio y solo si lo pedís (por defecto oculto, para no ponerte nervioso) */
 function peekInfo() {
   const kind = R.kind, key = kind + R.n, best = avgOf([...R.sess, { ms: 0 }], kind), worst = avgOf([...R.sess, { dnf: true }], kind);
@@ -10849,7 +11049,7 @@ function updPeek() {
 }
 $("rmPeekBox").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.id === "pkTg") openTarget(); else if (b.id === "pkTgX") { R.target = null; updPeek(); } };
 $("rmPeek").onclick = e => { R.peek = !R.peek; e.currentTarget.blur(); updPeek(); };
-const updProg = () => { $("rmAdd").classList.toggle("hidden", !(R.mode !== "avg" || R.sess.length < R.n)); $("rmProg").textContent = R.mode === "avg" ? `${R.sess.length}/${R.n}` : `${solvesOf(R.cat.id).length} solves`; if (R.sess.length !== R.n - 1) { R.peek = false; R.target = null; } updPeek(); };
+const updProg = () => { $("rmAdd").classList.toggle("hidden", !(R.mode !== "avg" || R.sess.length < R.n)); $("rmProg").textContent = R.mode === "avg" ? `${R.sess.length}/${R.n}` : R.practice ? `${R.sess.length} ${LG3("de práctica", "practice", "de prática")}` : `${solvesOf(R.cat.id).length} solves`; if (R.sess.length !== R.n - 1) { R.peek = false; R.target = null; } updPeek(); };
 function tick() { if (R.phase === "running") { setTime(fmt(Math.floor(performance.now() - R.t0)), "run"); R.raf = requestAnimationFrame(tick); } }
 function boxIdle() { const b = $("rmIbox"); b.className = "tmibox"; b.textContent = "⏱ Tiempo de inspección · tocá para iniciar"; b.classList.toggle("hidden", !R.inspOn); }
 const inspLen = () => { const v = D.set && +D.set.inspLen; return v >= 5 && v <= 60 ? v : 15; };
@@ -10872,10 +11072,11 @@ function startSolve(now, fromStack) {
 function finish(ms, manual) {
   cancelAnimationFrame(R.raf); delSeq++; const c = R.cat, S = solvesOf(c.id), prev = S.map(eff).filter(x => x < Infinity);
   const note = manual ? "" : R.dnf ? `DNF por inspección (más de ${inspLen() + 2} s)` : R.pen ? `+2 por inspección (más de ${inspLen()} s)` : "";
-  const s = { id: uid(), ms: Math.round(ms), plus: R.pen, dnf: R.dnf, date: Date.now(), scramble: R.scr, comment: R.pend || "" }; if (R.weekly && (R.pen || R.dnf)) s.insp = { plus: R.pen, dnf: R.dnf }; if (manual) s.manual = true; R.pend = ""; S.push(s); if (R.weekly) wkTrack(s); save();
+  const s = { id: uid(), ms: Math.round(ms), plus: R.pen, dnf: R.dnf, date: Date.now(), scramble: R.scr, comment: R.pend || "" }; if (R.weekly && (R.pen || R.dnf)) s.insp = { plus: R.pen, dnf: R.dnf }; if (manual) s.manual = true; R.pend = "";
+  if (R.practice) s.practice = true; else { if (!R.weekly) { const tg = actTag(), cb = actCube(c.id); if (tg) s.tag = tg; if (cb) s.cube = cb; } S.push(s); if (R.weekly) wkTrack(s); save(); }
   R.sess.push(s); R.last = s; R.phase = "idle"; $("tmRun").classList.remove("tmfocus"); R.cool = performance.now() + 450; R.pen = 0; R.dnf = false;
-  R.pbMsg = !s.dnf && prev.length && eff(s) < sqMin(prev) ? "🎉 ¡PB single!" : "";
-  if (R.mode !== "avg") {   /* en Single cuenta cualquier grupo de n solves seguidas: avisa si la que acabás de hacer cierra el mejor */
+  R.pbMsg = !R.practice && !s.dnf && prev.length && eff(s) < sqMin(prev) ? "🎉 ¡PB single!" : "";
+  if (R.mode !== "avg" && !R.practice) {   /* en Single cuenta cualquier grupo de n solves seguidas: avisa si la que acabás de hacer cierra el mejor */
     const ks = [["mo3", 3, "mo"], ["ao5", 5, "ao"], ["ao12", 12, "ao"], ["ao50", 50, "ao"], ["ao100", 100, "ao"], ["ao1000", 1000, "ao"]].filter(([k, n, kind]) => { if (S.length < n) return false; const b = windowsBest(S, kind, n); return !!b && b.end === S.length - 1; }).map(x => x[0]);
     if (ks.length) R.pbMsg = [R.pbMsg, `🎉 ¡Récord de ${ks.join(", ")}!`].filter(Boolean).join(" · ");
   }
@@ -10904,9 +11105,9 @@ function drawResult() {
 function renderSide() {
   const box = $("rmSide"); box.innerHTML = ""; if (!R.open) return;
   const S = solvesOf(R.cat.id), part = R.mode === "avg" && R.n <= 12;
-  const L = part ? R.sess.map((s, i) => [i + 1, s]) : S.slice(-10).reverse().map((s, i) => [S.length - i, s]);
-  $("rmSideT").textContent = part ? `${R.kind}${R.n}: ${R.sess.length}/${R.n}` : "Últimos 10 tiempos";
-  L.forEach(([i, s]) => { const b = el("button", "small"); b.appendChild(el("span", null, "#" + i)); b.appendChild(el("span", null, fmt(s.ms, s.plus, s.dnf) + (s.comment ? " 💬" : ""))); b.onclick = () => openDlg(s); box.appendChild(b); });
+  const L = part ? R.sess.map((s, i) => [i + 1, s]) : R.practice ? R.sess.slice(-10).reverse().map((s, i) => [R.sess.length - i, s]) : S.slice(-10).reverse().map((s, i) => [S.length - i, s]);
+  $("rmSideT").textContent = part ? `${R.kind}${R.n}: ${R.sess.length}/${R.n}` : R.practice ? LG3("Práctica: estos tiempos no se guardan", "Practice: these times are not saved", "Prática: estes tempos não são salvos") : "Últimos 10 tiempos";
+  L.forEach(([i, s]) => { const b = el("button", "small"); b.appendChild(el("span", null, "#" + i)); b.appendChild(el("span", null, fmt(s.ms, s.plus, s.dnf) + (s.comment ? " 💬" : ""))); b.onclick = () => { if (!R.practice) openDlg(s); }; box.appendChild(b); });
 }
 function cmtSync() { $("rmCmt").value = R.last ? R.last.comment || "" : R.pend || ""; const ph = R.last ? "Comentario de esta resolución…" : "Comentario para la próxima resolución…"; $("rmCmt").setAttribute("placeholder", window.sqTr ? window.sqTr(ph) : ph); }
 function afterEdit() {
@@ -10921,7 +11122,9 @@ $("rmDnf").onclick = () => R.weekly ? wkPen("dnf") : editLast(s => { s.dnf = !s.
 $("rmCm").onclick = () => { const b = $("rmCmtBox");   /* sin resolución previa: el comentario queda para la próxima */ b.classList.toggle("hidden"); if (!b.classList.contains("hidden")) $("rmCmt").focus(); };
 $("rmCmt").oninput = e => { if (R.last) { R.last.comment = e.target.value; save(); renderSide(); } else R.pend = e.target.value; };
 $("rmDel").onclick = () => {
-  if (!R.last || R.phase === "running") return; const s = R.last, id = R.cat.id, sn = snapDel(id, s);
+  if (!R.last || R.phase === "running") return;
+  if (R.practice) { R.sess = R.sess.filter(x => x !== R.last); R.last = R.sess[R.sess.length - 1] || null; R.pbMsg = ""; showLast(); $("rmMsg").textContent = "Solve borrado."; $("rmCmtBox").classList.add("hidden"); cmtSync(); renderSide(); return; }
+  const s = R.last, id = R.cat.id, sn = snapDel(id, s);
   D.solves[id] = solvesOf(id).filter(x => x !== s); R.sess = R.sess.filter(x => x !== s);
   if (R.rec) { D.avgs[id] = avgsOf(id).filter(a => a !== R.rec); R.rec = null; $("rmRes").classList.add("hidden"); }
   R.last = R.sess[R.sess.length - 1] || null; save(); updProg(); showLast(); R.pbMsg = ""; $("rmShare").classList.add("hidden"); $("rmMsg").textContent = "Solve borrado."; $("rmCmtBox").classList.add("hidden"); cmtSync(); renderSide(); renderRec(); offerUndo(sn);
@@ -10973,7 +11176,7 @@ function placePrev() {
 if (mqPhone.addEventListener) mqPhone.addEventListener("change", placePrev); else if (mqPhone.addListener) mqPhone.addListener(placePrev);
 placePrev();
 const pad = $("tmRun");
-pad.addEventListener("pointerdown", e => { if (e.target.closest("button,a,input,select,textarea,.tmside,#rmRes,#rmCmtBox")) { if (R.phase === "running") { e.preventDefault(); down(performance.now()); } return; } e.preventDefault(); down(performance.now()); });
+pad.addEventListener("pointerdown", e => { if (e.target.closest("button,a,input,select,textarea,.tmside,#rmRes,#rmCmtBox,.stkmenu")) { if (R.phase === "running") { e.preventDefault(); down(performance.now()); } return; } e.preventDefault(); down(performance.now()); });
 addEventListener("pointerup", () => { if (R.open) up(performance.now()); });
 addEventListener("keydown", e => {
   if (!R.open || e.repeat) return;
@@ -11031,6 +11234,8 @@ function stPkt(p) {
 }
 /* Motor de caras (3x3, notación Kociemba URFDLB): sirve para saber el estado del cubo a partir de sus movimientos y para comparar con la mezcla. */
 const CUBE_SOLVED = "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB";
+/* movimientos extra: [eje (cara que marca el sentido), capa mínima, capa máxima] medidas sobre ese eje */
+const MSPEC = { Uw: ["U", 0, 1], Rw: ["R", 0, 1], Fw: ["F", 0, 1], Dw: ["D", 0, 1], Lw: ["L", 0, 1], Bw: ["B", 0, 1], M: ["L", 0, 0], E: ["D", 0, 0], S: ["F", 0, 0], x: ["R", -1, 1], y: ["U", -1, 1], z: ["F", -1, 1] };
 var CUBE_GEO;
 const CUBE_MOVES = (() => {
   const AX = { U: [0, 1, 0], R: [1, 0, 0], F: [0, 0, 1], D: [0, -1, 0], L: [-1, 0, 0], B: [0, 0, -1] };
@@ -11048,6 +11253,11 @@ const CUBE_MOVES = (() => {
     P.forEach((q, i) => { if (dot(q.pos, a) === 1) perm[i] = find(rot(a, q.pos), rot(a, q.n)); });   /* la pegatina i va a perm[i] */
     M[m] = perm;
     const p2 = perm.map(x => perm[x]), p3 = p2.map(x => perm[x]); M[m + "2"] = p2; M[m + "'"] = p3;
+  });
+  Object.keys(MSPEC).forEach(n => {
+    const [l, lo, hi] = MSPEC[n], a = AX[l], perm = Array.from({ length: 54 }, (_, i) => i);
+    P.forEach((q, i) => { const d = dot(q.pos, a); if (d >= lo && d <= hi) perm[i] = find(rot(a, q.pos), rot(a, q.n)); });
+    M[n] = perm; const p2 = perm.map(x => perm[x]), p3 = p2.map(x => perm[x]); M[n + "2"] = p2; M[n + "'"] = p3;
   });
   return M;
 })();
@@ -11237,10 +11447,10 @@ function scrMap(scr) {
   if (SCM.s === scr) return SCM.v; SCM = { s: scr, v: null };
   const tk = String(scr || "").split("\n")[0].trim().split(/\s+/).filter(Boolean); if (!tk.length || tk.some(t => !CUBE_MOVES[t])) return null;
   const m = new Map(), fs = [CUBE_SOLVED]; let f = CUBE_SOLVED; m.set(f, 0);
-  tk.forEach((t, i) => { if (t.endsWith("2")) { const h = cubeApply(f, t[0]), h2 = cubeApply(f, t[0] + "'"); if (!m.has(h)) m.set(h, i); if (!m.has(h2)) m.set(h2, i); } f = cubeApply(f, t); m.set(f, i + 1); fs.push(f); });
+  tk.forEach((t, i) => { if (t.endsWith("2")) { const b0 = t.slice(0, -1), h = cubeApply(f, b0), h2 = cubeApply(f, b0 + "'"); if (!m.has(h)) m.set(h, i); if (!m.has(h2)) m.set(h2, i); } f = cubeApply(f, t); m.set(f, i + 1); fs.push(f); });
   return SCM.v = { m, n: tk.length, tk, fs };
 }
-const invMv = mv => mv.endsWith("2") ? mv : mv.endsWith("'") ? mv[0] : mv + "'";
+const invMv = mv => mv.endsWith("2") ? mv : mv.endsWith("'") ? mv.slice(0, -1) : mv + "'";
 function scrCheck(S, scr, mv) {
   const g = scrMap(scr); if (!g || !S.fl) { S.err = ""; S.prog = -1; return; }
   if (g.m.has(S.fl)) { S.done = []; S.err = ""; S.prog = g.m.get(S.fl); return; }
@@ -11249,7 +11459,7 @@ function scrCheck(S, scr, mv) {
 }
 function nextHint(g, S) {
   const i = S.prog; if (i < 0 || i >= g.n) return ""; const t = g.tk[i];
-  if (S.fl !== g.fs[i] && t.endsWith("2")) { const q = [t[0], t[0] + "'"].find(m => cubeApply(S.fl, m) === g.fs[i + 1]); return " · siguiente: " + (q || t); }   /* a mitad de un giro doble */
+  if (S.fl !== g.fs[i] && t.endsWith("2")) { const b0 = t.slice(0, -1), q = [b0, b0 + "'"].find(m => cubeApply(S.fl, m) === g.fs[i + 1]); return " · siguiente: " + (q || t); }   /* a mitad de un giro doble */
   return " · siguiente: " + t;
 }
 function cubeMsg(S, scr) {
@@ -11390,7 +11600,21 @@ $("sqApp").onclick = async () => {
 };
 try { $("sqStrip").innerHTML = ["333", "pyra", "minx", "skewb", "sq1", "clock"].map(i => icon(i, 38)).join(""); } catch (e) {}
 window.sqCore = { loadPool, getPool: p => pools[p] || null, fallbackScramble, cubeSvg, sqPrev, NX, POOLS, POOLNAME, fmt, beep };
-window.sqStackmat = { async on(cb) { exOff(); if (SM.on) { SM.ext = cb; return true; } SM.ext = cb; await stackOn(); if (!SM.on) SM.ext = null; return SM.on; }, off() { SM.ext = null; stackOff(); exOff(); }, async btOn(kind, env) { exOff(); if (kind === "timer") await exTimer(env); else await exCube(env); }, btOff: exOff, get btKind() { return EX.kind; }, get isOn() { return SM.on; } };
+window.sqStackmat = { async on(cb) { exOff(); if (SM.on) { SM.ext = cb; return true; } SM.ext = cb; await stackOn(); if (!SM.on) SM.ext = null; return SM.on; }, off() { SM.ext = null; stackOff(); exOff(); }, async btOn(kind, env) { exOff(); if (kind === "timer") await exTimer(env); else await exCube(env); }, btOff: exOff, get btKind() { return EX.kind; }, get btFl() { return EX.fl; }, cubeState: scr => cubeFromScramble(scr), get isOn() { return SM.on; } };
+function algMoves(txt) {
+  const out = [];
+  for (const t of String(txt || "").replace(/[()\[\]]/g, " ").split(/\s+/).filter(Boolean)) {
+    const m = /^([URFDLBurfdlbMESxyz])(w?)(2'|'2|2|')?$/.exec(t); if (!m) return null;
+    let b = m[1], suf = m[3] || ""; if (suf === "2'" || suf === "'2") suf = "2";
+    if (m[2] === "w" && !/[URFDLB]/.test(b)) return null;
+    if (m[2] === "w" || "urfdlb".includes(b)) b = b.toUpperCase() + "w";
+    out.push(b + suf);
+  }
+  return out.length ? out : null;
+}
+window.sqReplayOk = alg => !!algMoves(alg);
+window.sqReplay3D = (host, alg) => { const m = algMoves(alg); if (!m) return false; cubeReplay(host, { m, t: m.map((_, i) => i * 450) }); return true; };
+{ const mq = window.matchMedia("(min-width:761px)"), sync = () => document.querySelectorAll("details.mobcol").forEach(d => { d.open = mq.matches; }); sync(); (mq.addEventListener ? mq.addEventListener("change", sync) : mq.addListener(sync)); }
 window.sqTimer = { route };
 route(window.sqView, window.sqSub);
 
@@ -12312,6 +12536,12 @@ if (window.sqToday) window.sqToday.render();
     sor: ["Suma de rankings (SOR)", "Sum of ranks (SOR)", "Soma de rankings (SOR)"], wFetch: ["Traer mis rankings de la WCA", "Get my ranks from the WCA", "Buscar meus rankings da WCA"], wFetchNo: ["Poné tu WCA ID arriba para poder traerlos.", "Enter your WCA ID above to fetch them.", "Coloque seu WCA ID acima para buscá-los."], wFetching: ["Consultando la WCA…", "Asking the WCA…", "Consultando a WCA…"], wFetched: ["Listo: {n} rankings cargados. Los totales de cubers todavía se cargan a mano.", "Done: {n} ranks loaded. The cuber totals are still entered by hand.", "Pronto: {n} rankings carregados. Os totais de cubers ainda são digitados à mão."], wFetchErr: ["No se pudo traer de la WCA (sin conexión o la WCA no respondió). Probá de nuevo o cargalos a mano.", "Couldn't fetch from the WCA (offline or no reply). Try again or enter them by hand.", "Não foi possível buscar da WCA (sem conexão ou sem resposta). Tente de novo ou digite à mão."], sorTot: ["Cantidad de cubers en cada ranking (para las categorías que no hiciste)", "Number of cubers in each ranking (for events you haven't done)", "Quantidade de cubers em cada ranking (para as categorias que você não fez)"], sorTotH: ["La suma de rankings de la WCA cuenta las categorías sin resultado como (cantidad de personas con resultado en esa categoría + 1). Cargá acá ese total, del mundo, continente o país según corresponda, solo para las categorías que no hiciste.", "The WCA sum of ranks counts events with no result as (number of people with a result in that event + 1). Enter that total here (world, continent or country) only for the events you haven't done.", "A soma de rankings da WCA conta categorias sem resultado como (quantidade de pessoas com resultado nessa categoria + 1). Digite aqui esse total (mundo, continente ou país), só para as categorias que você não fez."], sorMiss: ["⚠ Faltan categorías sin ranking ni total: la suma todavía no está completa.", "⚠ Some events have neither a rank nor a total: the sum is not complete yet.", "⚠ Faltam categorias sem ranking nem total: a soma ainda não está completa."], sorH: ["Cargá los rankings que ves en tu perfil (el mundial, continental o nacional, el que prefieras) y se suman solos.", "Enter the ranks shown on your profile (world, continental or national) and they add up automatically.", "Digite os rankings do seu perfil (mundial, continental ou nacional) e eles são somados automaticamente."],
     events: ["eventos", "events", "eventos"], img: ["Imagen (opcional)", "Image (optional)", "Imagem (opcional)"], search: ["Buscar en el diario…", "Search the diary…", "Buscar no diário…"], todayB: ["Ir a hoy", "Go to today", "Ir para hoje"], written: ["días escritos", "days written", "dias escritos"], prev: ["Día anterior", "Previous day", "Dia anterior"], next: ["Día siguiente", "Next day", "Dia seguinte"], nores: ["Sin resultados", "No results", "Sem resultados"]
   };
+  Object.assign(X, {
+    cbCats: ["Categorías donde lo usás", "Categories where you use it", "Categorias onde você o usa"], cbAny: ["todas", "all", "todas"],
+    cbHint: ["Si no marcás ninguna, el cubo aparece en todas las categorías del timer.", "If you tick none, the cube shows up in every timer category.", "Se você não marcar nenhuma, o cubo aparece em todas as categorias do timer."],
+    cbStats: ["Estadísticas con este cubo", "Stats with this cube", "Estatísticas com este cubo"], cbNone: ["Todavía no hay solves hechas con este cubo. Elegilo en el timer con el botón 🧊.", "No solves done with this cube yet. Pick it in the timer with the 🧊 button.", "Ainda não há solves feitas com este cubo. Escolha-o no timer com o botão 🧊."],
+    cbBest: ["mejor", "best", "melhor"], cbMean: ["promedio", "mean", "média"], cbDnf: ["DNF", "DNF", "DNF"]
+  });
   var t = function (k) { return (X[k] || [k, k, k])[IX()]; };
   var PX = {
     profs: ["Perfiles en este navegador", "Profiles in this browser", "Perfis neste navegador"],
@@ -12386,6 +12616,28 @@ if (window.sqToday) window.sqToday.render();
   function goalProg(g, D) { D = D || timerData(); var S = (D && D.solves && D.solves[g.cat]) || [];
     if (g.kind === "avg") { var A = S.slice().sort(function (a, b) { return a.date - b.date; }), N = g.size || 5, cnt = 0, lastEnd = -1; for (var i = N - 1; i < A.length; i++) { if (A[i].date < g.start || i - N + 1 <= lastEnd) continue; var w = A.slice(i - N + 1, i + 1).map(function (x) { return x.dnf ? Infinity : x.ms + 2000 * (x.plus || 0); }); if (aoVal(w) < g.x * 1000) { cnt++; lastEnd = i; } } return cnt; }
     return S.filter(function (x) { if (x.date < g.start) return false; if (g.kind === "count") return true; return !x.dnf && x.ms + 2000 * (x.plus || 0) < g.x * 1000; }).length; }
+  function fm(ms) { var c = Math.floor(ms / 10), s = Math.floor(c / 100) % 60, m = Math.floor(c / 6000); return (m ? m + ":" + String(s).padStart(2, "0") : s) + "." + String(c % 100).padStart(2, "0"); }
+  function catBoxes(sel, attr) {
+    var L = window.sqTimerCats ? window.sqTimerCats() : [];
+    return '<details class="kcats"><summary class="meta">' + esc(t("cbCats")) + ' (<span class="kcn">' + (sel.length || esc(t("cbAny"))) + '</span>)</summary><div class="kcl">' + L.map(function (c) { return '<label class="kcb"><input type="checkbox" ' + attr + '="' + esc(c.id) + '"' + (sel.indexOf(c.id) >= 0 ? " checked" : "") + '> ' + esc(window.sqTr ? window.sqTr(c.name) : c.name) + '</label>'; }).join("") + '</div><div class="meta">' + esc(t("cbHint")) + '</div></details>';
+  }
+  function cubeStatsHtml(cube) {
+    var D = timerData(), rows = [];
+    if (D && D.solves) Object.keys(D.solves).forEach(function (cid) {
+      var L = (D.solves[cid] || []).filter(function (s) { return s.cube === cube.id; }).sort(function (a, b) { return a.date - b.date; });
+      if (!L.length) return;
+      var v = L.map(function (s) { return s.dnf ? Infinity : s.ms + 2000 * (s.plus || 0); }), ok = v.filter(function (x) { return x < Infinity; });
+      var bestAo = function (n) { var b = null; for (var i = n - 1; i < v.length; i++) { var a = aoVal(v.slice(i - n + 1, i + 1)); if (a < Infinity && (b === null || a < b)) b = a; } return b; };
+      rows.push({ cid: cid, n: L.length, best: ok.length ? Math.min.apply(null, ok) : null, mean: ok.length ? ok.reduce(function (a, b) { return a + b; }, 0) / ok.length : null, a5: bestAo(5), a12: bestAo(12), dnf: v.length - ok.length });
+    });
+    var h = '<h4 style="margin:12px 0 4px">' + esc(t("cbStats")) + '</h4>';
+    if (!rows.length) return h + '<div class="meta">' + esc(t("cbNone")) + '</div>';
+    return h + rows.map(function (r) {
+      var parts = [r.n + " solves", t("cbBest") + " " + (r.best === null ? "—" : fm(r.best)), t("cbMean") + " " + (r.mean === null ? "—" : fm(r.mean))];
+      if (r.a5 !== null) parts.push("ao5 " + fm(r.a5)); if (r.a12 !== null) parts.push("ao12 " + fm(r.a12)); if (r.dnf) parts.push(r.dnf + " " + t("cbDnf"));
+      return '<div class="meta" style="margin:4px 0"><b>' + esc(catName(r.cid)) + '</b> · ' + esc(parts.join(" · ")) + '</div>';
+    }).join("");
+  }
   function catName(id) { var n = id; (window.sqTimerCats ? window.sqTimerCats() : []).forEach(function (c) { if (c.id === id) n = window.sqTr ? window.sqTr(c.name) : c.name; }); return n; }
   function goalTitle(g) { return catName(g.cat) + ": " + g.n + (g.kind === "avg" ? " ao" + (g.size || 5) : " solves") + (g.kind === "count" ? "" : " sub-" + g.x); }
   function goalsRefresh() { var D = timerData(), ch = false; DB.goals.forEach(function (g) { if (!g.done && goalProg(g, D) >= g.n) { g.done = true; g.doneAt = Date.now(); ch = true; } }); if (ch) save(); return D; }
@@ -12462,10 +12714,10 @@ if (window.sqToday) window.sqToday.render();
       var age = function (d) { if (!d) return ""; var n = Math.floor((Date.now() - new Date(d + "T00:00:00").getTime()) / 864e5); if (!(n >= 0)) return ""; return t("age") + ": " + (n >= 60 ? Math.floor(n / 30) + " " + t("months") : n + " " + t("days")); };
       var cube = DB.cubes.find(function (c) { return c.id === metro.cube; }), svgc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">' + ICO.cubes + '</svg>';
       h = head("cubes") + (DB.cubes.length ? '<div class="shelf">' + DB.cubes.map(function (c) { return '<button class="shi" data-sk="' + esc(c.id) + '" aria-pressed="' + (c.id === metro.cube) + '">' + (c.img ? '<img src="' + esc(c.img) + '" alt="">' : svgc) + '<small>' + esc(c.name) + '</small></button>'; }).join("") + '</div>' : '<p class="meta">' + esc(t("shelfE")) + '</p>') +
-        (cube ? '<div class="panel"><b>' + esc(cube.name) + '</b><div class="meta">' + esc(age(cube.date)) + '</div><div class="meta">' + ((cube.cleans || []).length ? esc(t("lastc")) + ': ' + esc(fdate(cube.cleans[cube.cleans.length - 1])) + ' · ' + cube.cleans.length + ' ' + esc(t("cleans")) : '') + '</div>' + (cube.notes ? '<div class="meta">' + esc(cube.notes) + '</div>' : '') + '<div class="row" style="margin-top:6px"><button class="small" data-kc="' + esc(cube.id) + '">' + esc(t("clean")) + '</button><button class="small" data-kd="' + esc(cube.id) + '">' + esc(t("del")) + '</button></div>' +
+        (cube ? '<div class="panel"><b>' + esc(cube.name) + '</b><div class="meta">' + esc(age(cube.date)) + '</div><div class="meta">' + ((cube.cleans || []).length ? esc(t("lastc")) + ': ' + esc(fdate(cube.cleans[cube.cleans.length - 1])) + ' · ' + cube.cleans.length + ' ' + esc(t("cleans")) : '') + '</div>' + (cube.notes ? '<div class="meta">' + esc(cube.notes) + '</div>' : '') + catBoxes(cube.cats || [], "data-kcat") + cubeStatsHtml(cube) + '<div class="row" style="margin-top:6px"><button class="small" data-kc="' + esc(cube.id) + '">' + esc(t("clean")) + '</button><button class="small" data-kd="' + esc(cube.id) + '">' + esc(t("del")) + '</button></div>' +
           '<h4 style="margin:12px 0 4px">' + esc(t("clog")) + '</h4><div class="row"><input id="kLn" placeholder="' + esc(t("cnote")) + '" style="flex:1;min-width:0"><button class="small" id="kLa">' + esc(t("cadd")) + '</button></div>' +
           (cube.log || []).slice().reverse().map(function (n) { return '<div class="row" style="justify-content:space-between;gap:8px;margin:4px 0"><span class="meta">' + esc(fdate(n.d)) + ' — ' + esc(n.t) + '</span><button class="small" data-kln="' + esc(n.id) + '" aria-label="' + esc(t("del")) + '">✕</button></div>'; }).join("") + '</div>' : '') +
-        '<details class="panel"' + (DB.cubes.length ? '' : ' open') + '><summary><b>' + esc(t("addCube")) + '</b></summary><input id="kN" placeholder="' + esc(t("model")) + '" style="width:100%;margin:6px 0"><div class="row"><label>' + esc(t("acq")) + ' <input id="kD" type="date"></label></div><label class="meta">' + esc(t("photo")) + ' <input id="kF" type="file" accept="image/*"></label><textarea id="kT" rows="2" placeholder="' + esc(t("notes")) + '" style="width:100%;margin-top:6px"></textarea><div class="row" style="margin-top:6px"><button class="main" id="kAdd">' + esc(t("add")) + '</button></div></details>';
+        '<details class="panel"' + (DB.cubes.length ? '' : ' open') + '><summary><b>' + esc(t("addCube")) + '</b></summary><input id="kN" placeholder="' + esc(t("model")) + '" style="width:100%;margin:6px 0"><div class="row"><label>' + esc(t("acq")) + ' <input id="kD" type="date"></label></div><label class="meta">' + esc(t("photo")) + ' <input id="kF" type="file" accept="image/*"></label><textarea id="kT" rows="2" placeholder="' + esc(t("notes")) + '" style="width:100%;margin-top:6px"></textarea>' + catBoxes([], "data-nkcat") + '<div class="row" style="margin-top:6px"><button class="main" id="kAdd">' + esc(t("add")) + '</button></div></details>';
     } else if (sub === "calc") {
       var CK = [["ao5", 5, "ao"], ["mo3", 3, "mo"], ["ao12", 12, "ao"], ["ao50", 50, "ao"], ["ao100", 100, "ao"]];
       h = head("calc") + '<div class="panel"><div class="row"><label>' + esc(t("cType")) + ' <select id="cK">' + CK.map(function (k) { return '<option value="' + k[0] + '"' + (calcS.k === k[0] ? " selected" : "") + '>' + k[0] + '</option>'; }).join("") + '</select></label></div>' +
@@ -12629,8 +12881,9 @@ if (window.sqToday) window.sqToday.render();
     }
     if ($("kAdd")) {
       var img = ""; if (window.sqFileUi) window.sqFileUi($("kF")); $("kF").onchange = function () { var f = $("kF").files && $("kF").files[0]; if (!f) { img = ""; return; } shrink(f, 160, function (u) { img = u; }, .6); };
-      $("kAdd").onclick = function () { var n = $("kN").value.trim(); if (!n) { $("kN").focus(); return; } var c = { id: uid(), name: n.slice(0, 80), date: $("kD").value || "", notes: $("kT").value.slice(0, 500), img: img, cleans: [] }; DB.cubes.push(c); metro.cube = c.id; save(); render(); };
+      $("kAdd").onclick = function () { var n = $("kN").value.trim(); if (!n) { $("kN").focus(); return; } var c = { id: uid(), name: n.slice(0, 80), date: $("kD").value || "", notes: $("kT").value.slice(0, 500), img: img, cleans: [], cats: [].slice.call(main.querySelectorAll("[data-nkcat]:checked")).map(function (i) { return i.getAttribute("data-nkcat"); }) }; DB.cubes.push(c); metro.cube = c.id; save(); render(); };
       main.querySelectorAll("[data-sk]").forEach(function (b) { b.onclick = function () { metro.cube = metro.cube === b.dataset.sk ? "" : b.dataset.sk; render(); }; });
+      main.querySelectorAll("[data-kcat]").forEach(function (i) { i.onchange = function () { var c = DB.cubes.find(function (x) { return x.id === metro.cube; }); if (!c) return; c.cats = [].slice.call(main.querySelectorAll("[data-kcat]:checked")).map(function (q) { return q.getAttribute("data-kcat"); }); save(); var n = i.closest("details").querySelector(".kcn"); if (n) n.textContent = c.cats.length || t("cbAny"); }; });
       main.querySelectorAll("[data-kc]").forEach(function (b) { b.onclick = function () { var c = DB.cubes.find(function (x) { return x.id === b.dataset.kc; }); if (c) { (c.cleans = c.cleans || []).push(ymd()); save(); render(); } }; });
       main.querySelectorAll("[data-kd]").forEach(function (b) { b.onclick = function () { confirmDel(b, function () { var c = DB.cubes.find(function (x) { return x.id === b.dataset.kd; }); var tid = c && window.sqTrash ? window.sqTrash.add("toolCube", c.name, { c: c }, {}) : null; DB.cubes = DB.cubes.filter(function (x) { return x.id !== b.dataset.kd; }); metro.cube = ""; save(); render(); if (c) undoToast(t("deletedT") + ": " + c.name, function () { DB.cubes.push(c); save(); if (tid && window.sqTrash.drop) window.sqTrash.drop(tid); if (sub === "cubes") render(); }); }); }; });
       if ($("kLa")) { var addNote = function () { var c = DB.cubes.find(function (x) { return x.id === metro.cube; }), v = $("kLn").value.trim(); if (!c || !v) return; (c.log = c.log || []).push({ id: uid(), d: ymd(), t: v.slice(0, 200) }); save(); render(); }; $("kLa").onclick = addNote; $("kLn").onkeydown = function (e) { if (e.key === "Enter") addNote(); }; }
