@@ -1861,13 +1861,36 @@ function setReveal(key, show) {
   if (key === "anim") { const h = $("vAnim"); h.innerHTML = ""; if (show) { const c = cur ? cases()[cur.i] : null; if (!(c && window.sqReplay3D && window.sqReplay3D(h, solText(c)))) h.innerHTML = ""; } }
 }
 const AUTOPOOL = { "333": "333", "222": "222", "444": "444", "555": "555", "666": "666", "777": "777", pyra: "pyra", mega: "minx", skewb: "skewb", sq1: "sq1", clock: "clock" };
+const NXN = { "333": 3, "222": 2, "444": 4, "555": 5, "666": 6, "777": 7 };
+/* Pasa la mezcla del caso a la notación que entiende el dibujo del timer. Devuelve null si tiene algo que no puede dibujar bien (mejor sin imagen que una imagen falsa). */
+function imgScrFor(cat, scr) {
+  const tk = String(scr || "").trim().split(/\s+/).filter(Boolean), sf = x => x === "2'" || x === "'2" ? "2" : (x || "");
+  if (!tk.length) return null;
+  const N = NXN[cat];
+  if (N) {
+    const out = [];
+    for (let t of tk) {
+      t = t.replace(/[()]/g, ""); if (!t) continue; let m;
+      if ((m = /^(\d*)([UDLRFB])(w?)(2'|'2|2|')?$/.exec(t))) out.push(m[1] + m[2] + m[3] + sf(m[4]));
+      else if ((m = /^([udlrfb])(2'|'2|2|')?$/.exec(t))) out.push(m[1].toUpperCase() + "w" + sf(m[2]));
+      else if (N === 3 && (m = /^([MES])(2'|'2|2|')?$/.exec(t))) out.push({ M: "2L", E: "2D", S: "2F" }[m[1]] + sf(m[2]));
+      else if ((m = /^([xyz])(2'|'2|2|')?$/.exec(t))) out.push(N + { x: "Rw", y: "Uw", z: "Fw" }[m[1]] + sf(m[2]));
+      else return null;
+    }
+    return out.join(" ");
+  }
+  if (cat === "pyra") return tk.every(t => /^[ULRBulrb]'?$/.test(t)) ? tk.join(" ") : null;
+  if (cat === "skewb") return tk.every(t => /^[ULRB]'?$/.test(t)) ? tk.join(" ") : null;
+  if (cat === "mega") return tk.every(t => /^(?:R\+\+|R--|D\+\+|D--|(?:U|F|R|L|BL|BR|DR|DL|DBL|DBR|B|D)(?:2'|'2|2|')?)$/.test(t)) ? tk.map(t => /^[A-Z]+('2|2')$/.test(t) ? t.replace(/'2|2'/, "2") : t).join(" ") : null;
+  if (cat === "sq1") { const q = sq1Split(scr), out = []; for (const t of q) { if (t === "/") out.push("/"); else { const m = sq1Pair.exec(t); if (!m) return null; out.push("(" + (m[1] ?? m[3]) + "," + (m[2] ?? m[4]) + ")"); } } return out.join(" "); }
+  if (cat === "clock") return tk.every(t => /^(?:(?:UR|DR|DL|UL|U|R|D|L|ALL)\d{1,2}[+-]|y2|x2|UR|DR|DL|UL)$/.test(t)) ? tk.join(" ") : null;
+  return null;
+}
+window.sqImgScr = imgScrFor;
 function autoImgHtml(c) {
   try {
-    const core = window.sqCore, pool = AUTOPOOL[curCat()]; if (!core || !pool || !c) return "";
-    const scr = shownScr(c).trim(); if (!scr) return "";
-    const tk = scr.split(/\s+/);
-    if (pool === "minx" && !tk.every(t => /^(?:R\+\+|R--|D\+\+|D--|U'?)$/.test(t))) return "";
-    if (pool === "clock" && !tk.every(t => /^(?:(?:UR|DR|DL|UL|U|R|D|L|ALL)\d[+-]?|y2|x2)$/.test(t))) return "";
+    const core = window.sqCore, cat = curCat(), pool = AUTOPOOL[cat]; if (!core || !pool || !c) return "";
+    const scr = imgScrFor(cat, shownScr(c)); if (!scr) return "";
     const N = core.NX[pool], h = N ? core.cubeSvg(N, scr, N > 5 ? 8 : N > 3 ? 12 : 16) : core.sqPrev(pool, scr);
     return typeof h === "string" && h.includes("<svg") ? h : "";
   } catch (e) { return ""; }
@@ -10737,11 +10760,11 @@ const sqPrev = (() => {
     const dots = (ax) => st.map(s => V.dot(s.p, ax)).sort((a, b) => b - a), capT = ax => { const d = dots(ax); return (d[25] + d[26]) / 2; };
     const nR = faces[Ri].n, nD = V.mul(nU, -1);
     const turn = (ax, an, fromCap) => { if (fromCap) { const t = capT(ax); applyTurn(st, ax, an, p => V.dot(p, ax) > t); } else { const t = capT(V.mul(ax, -1)); applyTurn(st, ax, an, p => V.dot(p, V.mul(ax, -1)) <= t); } };
-    (scr.match(/R\+\+|R--|D\+\+|D--|U'|U/g) || []).forEach(t => {
-      const s2 = 2 * Math.PI / 5;
-      if (t[0] === "U") turn(nU, (t[1] === "'" ? 1 : -1) * s2, true);
-      else if (t[0] === "R") turn(nR, (t[1] === "+" ? -2 : 2) * s2, false);   /* R++ / D++ = girar TODO menos la capa opuesta: el puzzle cambia de orientación y los giros siguientes se miden en el espacio */
-      else turn(nD, (t[1] === "+" ? -2 : 2) * s2, false);
+    const FM = { U: Uf, F: Fi, R: ring[1], BR: ring[2], BL: ring[3], L: ring[4], B: opp(Fi), DBL: opp(ring[1]), DL: opp(ring[2]), DR: opp(ring[3]), DBR: opp(ring[4]), D: Di };   /* anillo antihorario desde arriba: F R BR BL L; cada cara de abajo es la opuesta de una de arriba */
+    String(scr || "").split(/\s+/).filter(Boolean).forEach(t => {
+      const s2 = 2 * Math.PI / 5, w = /^(R|D)(\+\+|--)$/.exec(t);
+      if (w) { if (w[1] === "R") turn(nR, (w[2] === "++" ? -2 : 2) * s2, false); else turn(nD, (w[2] === "++" ? -2 : 2) * s2, false); }   /* R++ / D++ = girar TODO menos la capa opuesta: el puzzle cambia de orientación y los giros siguientes se miden en el espacio */
+      else { const f = /^(U|F|R|L|BL|BR|DR|DL|DBL|DBR|B|D)(2'|'2|2|')?$/.exec(t); if (f && FM[f[1]] !== undefined && FM[f[1]] >= 0) turn(faces[FM[f[1]]].n, (f[2] === "'" ? 1 : f[2] === "2" ? -2 : f[2] ? 2 : -1) * s2, true); }
     });
     /* al final se vuelve a poner el puzzle en la orientación estándar (blanco arriba, verde al frente) para que los centros queden en su lugar */
     { const cs = faces.map(f => st.findIndex(s => V.len(V.sub(s.p, f.c)) < 1e-6)), wI = cs.find(i => i >= 0 && st[i].c === colOf[Uf]), gI = cs.find(i => i >= 0 && st[i].c === colOf[Fi]);
