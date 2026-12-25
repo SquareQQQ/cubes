@@ -11092,11 +11092,10 @@ function openDlg(s) {
 /* ---- Vista previa de mezclas: Pyraminx, Skewb, Megaminx, Clock y Square-1 ----
    Ajustes de convención (por si algo no coincide con tu puzzle físico):
    SKEWB_AX  -> qué esquina del cubo corresponde a cada giro R/L/U/B
-   MINX_R    -> en Megaminx el eje "R" es la cara de abajo a la derecha del frente (DR en Twizzle: R++ = "dr2"). 0 = entre F y la cara de su derecha; 1..4 = las siguientes en sentido antihorario
    SQ1_BOT   -> sentido de giro de la capa de abajo. -1 es el correcto: verificado con mezclas reales de TNoodle (con 1 la mayoría de las "/" resultaban imposibles) */
 /* FCN (notación oficial WCA): la esquina U-R-F queda fija. R = esquina abajo-derecha-atrás, L = abajo-izquierda-adelante, U = arriba-izquierda-atrás, B = abajo-izquierda-atrás. Coordenadas: x derecha, y arriba, z adelante */
 const SKEWB_AX = { R: [1, -1, -1], L: [-1, -1, 1], U: [-1, 1, -1], B: [-1, -1, -1], F: [1, -1, 1] };
-const MINX_R = 0, SQ1_BOT = -1;
+const SQ1_BOT = -1;
 const sqPrev = (() => {
   const V = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k],
     dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
@@ -11178,68 +11177,67 @@ const sqPrev = (() => {
     return wrap(st.map(s => poly(s.poly, s.c)).join(""), 0, 0, 4 * (2 * S + G) - G, 3 * (2 * S + G) - G);
   }
 
-  /* ---------- Megaminx ---------- */
-  let MX = null;
-  function minxInit() {
-    if (MX) return MX; const ph = (1 + Math.sqrt(5)) / 2, ip = 1 / ph, vs = [];
-    [-1, 1].forEach(a => [-1, 1].forEach(b => [-1, 1].forEach(c => vs.push([a, b, c]))));
-    [-1, 1].forEach(a => [-1, 1].forEach(b => { vs.push([0, a * ip, b * ph]); vs.push([a * ip, b * ph, 0]); vs.push([b * ph, 0, a * ip]); }));
-    const nrm = []; [-1, 1].forEach(a => [-1, 1].forEach(b => { nrm.push([0, a * ph, b]); nrm.push([b, 0, a * ph]); nrm.push([a * ph, b, 0]); }));
-    const faces = nrm.map(n => { const nu = V.unit(n), mx = sqMax(vs.map(v => V.dot(v, nu))), vv = vs.filter(v => Math.abs(V.dot(v, nu) - mx) < 1e-6), c = V.avg(vv);
-      const e1 = V.unit(V.sub(vv[0], c)), e2 = V.cross(nu, e1); vv.sort((p, q) => Math.atan2(V.dot(V.sub(p, c), e2), V.dot(V.sub(p, c), e1)) - Math.atan2(V.dot(V.sub(q, c), e2), V.dot(V.sub(q, c), e1)));
-      return { n: nu, c, v: vv }; });
-    MX = { faces }; return MX;
+  /* ---------- Megaminx: mismo modelo y mismo dibujo que TNoodle (MegaminxPuzzle.java) ----------
+     R++ / R-- giran todo menos la capa de la cara L (violeta); D++ / D-- todo menos la capa U. Los centros se mueven con los giros y NO se reacomodan:
+     la imagen muestra el puzzle tal como queda en la mano al terminar la mezcla. */
+  const MX_F = ["U", "BL", "BR", "R", "F", "L", "D", "DR", "DBR", "B", "DBL", "DL"];
+  const MX_C = ["#f4f4f4", "#f2c230", "#2f62d8", "#d8382f", "#1ea34a", "#a35bd6", "#9a9a9a", "#e8d9a8", "#ff8fb8", "#8fdc4a", "#f08a1c", "#7fd4f0"];
+  /* vecinas de cada cara (en la mitad de arriba; para la de abajo se suma 6): pares [cara, pegatina inicial] */
+  const MX_SIDE = [[1, 6, 5, 4, 4, 2, 3, 0, 2, 8], [0, 0, 2, 0, 9, 6, 10, 6, 5, 2], [0, 2, 3, 2, 8, 4, 9, 4, 1, 4], [0, 4, 4, 4, 7, 2, 8, 2, 2, 6], [0, 6, 5, 6, 11, 0, 7, 0, 3, 8], [0, 8, 1, 8, 10, 8, 11, 8, 4, 0]];
+  function mxCycle(im, cells) { const t = im[cells[0][0]][cells[0][1]]; for (let i = 0; i < 4; i++) im[cells[i][0]][cells[i][1]] = im[cells[i + 1][0]][cells[i + 1][1]]; im[cells[4][0]][cells[4][1]] = t; }
+  const mxRotate = (im, f) => { mxCycle(im, [0, 8, 6, 4, 2].map(k => [f, k])); mxCycle(im, [1, 9, 7, 5, 3].map(k => [f, k])); };
+  function mxTurn(im, f) { /* solo la cara */
+    const base = f >= 6 ? 6 : 0, t = MX_SIDE[f % 6];
+    for (let i = 0; i < 3; i++) mxCycle(im, [0, 1, 2, 3, 4].map(k => [(t[2 * k] + base) % 12, (t[2 * k + 1] + i) % 10]));
+    mxRotate(im, f);
   }
-  const near = (a, b) => V.len(V.sub(a, b)) < 1e-6;
-  function minx(scr) {
-    const { faces } = minxInit(), K = .52, T = .34, Uf = 0, nU = faces[Uf].n;
-    const nb = f => faces.map((g, i) => i).filter(i => i !== f && faces[f].v.filter(v => faces[i].v.some(w => near(v, w))).length === 2);
-    const ring = nb(Uf), e1 = V.unit(V.sub(faces[Uf].v[0], faces[Uf].c)), e2 = V.cross(nU, e1);
-    const ang = i => Math.atan2(V.dot(V.sub(faces[i].c, faces[Uf].c), e2), V.dot(V.sub(faces[i].c, faces[Uf].c), e1)); ring.sort((a, b) => ang(a) - ang(b)); /* antihorario visto desde arriba */
-    const Fi = ring[0], Ri0 = ring[(1 + MINX_R) % 5], Di = faces.findIndex(g => near(g.n, V.mul(nU, -1)));
-    const Ri = faces.findIndex((g, i) => i !== Uf && !ring.includes(i) && nb(Fi).includes(i) && nb(Ri0).includes(i));   /* eje R de Pochmann = cara DR (debajo del encuentro de F con su derecha) */
-    const low = nb(Di); const sh = (f, g) => faces[f].v.filter(v => faces[g].v.some(w => near(v, w)));
-    /* despliegue: dos flores (U arriba+anillo, D abajo+anillo) */
-    const S = 34, maps = {};
-    const flower = (ci, downFace, ox) => {
-      const f = faces[ci], mid = V.avg(sh(ci, downFace)), loc0 = frameFn(f.n, V.sub(mid, f.c)), k = S / (V.len(V.sub(f.v[0], f.c))), loc = p => { const q = loc0(p); return [q[0] * k + ox, q[1] * k]; };
-      maps[ci] = loc;
-      nb(ci).forEach(gi => { const g = faces[gi], [a, b] = sh(ci, gi), lg0 = frameFn(g.n, V.sub(g.v[0], g.c)), lg = p => { const q = lg0(p); return [q[0] * k, q[1] * k]; }; maps[gi] = unfoldTo(lg, a, b, loc(a), loc(b)); });
-    };
-    const Bi = faces.findIndex(g => near(g.n, V.mul(faces[Fi].n, -1)));
-    flower(Uf, Fi, 0); flower(Di, Bi >= 0 && low.includes(Bi) ? Bi : low[0], 215);
-    /* pegatinas */
-    const st = [], PAL = ["#f4f4f4", "#1ea34a", "#d8382f", "#f2c230", "#2f62d8", "#f08a1c", "#a35bd6", "#8fdc4a", "#ff8fb8", "#7fd4f0", "#9a9a9a", "#e8d9a8"];
-    /* esquema oficial de 12 colores (blanco arriba, verde al frente): alrededor del blanco F verde, R rojo, BR azul, BL amarillo, L violeta; cada cara tiene su opuesta: blanco-gris, verde-verde claro, rojo-naranja, azul-celeste, amarillo-beige, violeta-rosa */
-    const colOf = {}, RING_C = [PAL[1], PAL[2], PAL[4], PAL[3], PAL[6]], OPP_C = [PAL[7], PAL[5], PAL[9], PAL[11], PAL[8]], opp = i => faces.findIndex(g => near(g.n, V.mul(faces[i].n, -1)));
-    colOf[Uf] = PAL[0]; colOf[Di] = PAL[10]; ring.forEach((fi, k) => { colOf[fi] = RING_C[k]; colOf[opp(fi)] = OPP_C[k]; });
-    faces.forEach((f, fi) => {
-      const O = f.v.slice(), c = f.c, I = O.map(o => V.add(c, V.mul(V.sub(o, c), K))), n = O.length, Pp = (a, b, t) => V.add(a, V.mul(V.sub(b, a), t));
-      const add = pts => st.push({ p: V.avg(pts), poly: pts.map(maps[fi]), c: colOf[fi] });
-      add(I);
-      for (let i = 0; i < 5; i++) { const j = (i + 1) % 5, h = (i + 4) % 5; add([Pp(O[i], O[j], T), Pp(O[i], O[j], 1 - T), I[j], I[i]]); add([O[i], Pp(O[i], O[j], T), I[i], Pp(O[h], O[i], 1 - T)]); }
-    });
-    const dots = (ax) => st.map(s => V.dot(s.p, ax)).sort((a, b) => b - a), capT = ax => { const d = dots(ax); return (d[25] + d[26]) / 2; };
-    const nR = faces[Ri].n, nD = V.mul(nU, -1);
-    const turn = (ax, an, fromCap) => { if (fromCap) { const t = capT(ax); applyTurn(st, ax, an, p => V.dot(p, ax) > t); } else { const t = capT(V.mul(ax, -1)); applyTurn(st, ax, an, p => V.dot(p, V.mul(ax, -1)) <= t); } };
-    const FM = { U: Uf, F: Fi, R: ring[1], BR: ring[2], BL: ring[3], L: ring[4], B: opp(Fi), DBL: opp(ring[1]), DL: opp(ring[2]), DR: opp(ring[3]), DBR: opp(ring[4]), D: Di };   /* anillo antihorario desde arriba: F R BR BL L; cada cara de abajo es la opuesta de una de arriba */
+  function mxBig(im, f) { /* R (f = DBR) o D: se mueve todo menos la cara opuesta */
+    const centers = l => mxCycle(im, l.map(k => [k, 10]));
+    if (f === 8) {
+      for (let i = 0; i < 7; i++) mxCycle(im, [[0, 1], [4, 3], [11, 1], [10, 1], [1, 1]].map(([g, k]) => [g, (k + i) % 10]));
+      centers([0, 4, 11, 10, 1]);
+      for (let i = 0; i < 10; i++) mxCycle(im, [[2, 0], [3, 0], [7, 0], [6, 8], [9, 8]].map(([g, k]) => [g, (k + i) % 10]));
+      centers([2, 3, 7, 6, 9]);
+    } else {
+      for (let i = 0; i < 7; i++) mxCycle(im, [[1, 9], [2, 1], [3, 3], [4, 5], [5, 7]].map(([g, k]) => [g, (k + i) % 10]));
+      centers([1, 2, 3, 4, 5]);
+      for (let i = 0; i < 10; i++) mxCycle(im, [[11, 0], [10, 8], [9, 6], [8, 4], [7, 2]].map(([g, k]) => [g, (k + i) % 10]));
+      centers([11, 10, 9, 8, 7]);
+    }
+    mxRotate(im, f);
+  }
+  function minxState(scr) {
+    const im = MX_F.map((_, i) => new Array(11).fill(i)), times = (fn, f, n) => { for (let i = 0; i < n; i++) fn(im, f); };
     String(scr || "").split(/\s+/).filter(Boolean).forEach(t => {
-      const s2 = 2 * Math.PI / 5, w = /^(R|D)(\+\+|--)$/.exec(t);
-      if (w) { if (w[1] === "R") turn(nR, (w[2] === "++" ? -2 : 2) * s2, false); else turn(nD, (w[2] === "++" ? -2 : 2) * s2, false); }   /* R++ / D++ = girar TODO menos la capa opuesta: el puzzle cambia de orientación y los giros siguientes se miden en el espacio */
-      else { const f = /^(U|F|R|L|BL|BR|DR|DL|DBL|DBR|B|D)(2'|'2|2|')?$/.exec(t); if (f && FM[f[1]] !== undefined && FM[f[1]] >= 0) turn(faces[FM[f[1]]].n, (f[2] === "'" ? 1 : f[2] === "2" ? -2 : f[2] ? 2 : -1) * s2, true); }
+      const w = /^(R|D)(\+\+|--|\+|-)$/.exec(t);
+      if (w) { times(mxBig, w[1] === "R" ? 8 : 6, { "+": 1, "++": 2, "--": 3, "-": 4 }[w[2]]); return; }
+      const m = /^(U|F|R|L|BL|BR|DR|DL|DBL|DBR|B|D)(2'|'2|2|')?$/.exec(t);
+      if (m) times(mxTurn, MX_F.indexOf(m[1]), !m[2] ? 1 : m[2] === "'" ? 4 : m[2] === "2" ? 2 : 3);
     });
-    /* al final se vuelve a poner el puzzle en la orientación estándar (blanco arriba, verde al frente) para que los centros queden en su lugar */
-    { const cs = faces.map(f => st.findIndex(s => V.len(V.sub(s.p, f.c)) < 1e-6)), wI = cs.find(i => i >= 0 && st[i].c === colOf[Uf]), gI = cs.find(i => i >= 0 && st[i].c === colOf[Fi]);
-      if (wI !== undefined && gI !== undefined) {
-        const fr = (a, b) => { const e1 = V.unit(a), e2 = V.unit(V.sub(b, V.mul(e1, V.dot(b, e1)))); return [e1, e2, V.cross(e1, e2)]; };
-        const A = fr(st[wI].p, st[gI].p), B = fr(faces[Uf].c, faces[Fi].c);
-        const Rm = p => V.add(V.add(V.mul(B[0], V.dot(A[0], p)), V.mul(B[1], V.dot(A[1], p))), V.mul(B[2], V.dot(A[2], p)));
-        const nc = st.map(s => s.c);
-        st.forEach(s => { const q = Rm(s.p); let bj = -1, bd = 1e9; st.forEach((t, j) => { const d = V.len(V.sub(t.p, q)); if (d < bd) { bd = d; bj = j; } }); nc[bj] = s.c; });
-        st.forEach((s, i) => { s.c = nc[i]; });
-      } }
-    const all = []; st.forEach(s => s.poly.forEach(p => all.push(p))); const bb = bbox(all);
-    return wrap(st.map(s => poly(s.poly, s.c)).join(""), bb[0], bb[1], bb[2], bb[3]);
+    return im;
+  }
+  function minx(scr) {
+    const im = minxState(scr), R = 34, rad = d => d * Math.PI / 180;
+    const x = R * Math.sqrt(2 * (1 - Math.cos(.6 * Math.PI))), a = R * Math.cos(.1 * Math.PI), b = x * Math.cos(.1 * Math.PI), c = x * Math.cos(.3 * Math.PI), d = x * Math.sin(.1 * Math.PI), e = x * Math.sin(.3 * Math.PI);
+    const lx = a + b + d / 2, ly = x + R - d, sx = lx + d * .6 + R * (Math.cos(.1 * Math.PI) + Math.cos(.2 * Math.PI));
+    /* centro de cada cara y si apunta hacia arriba */
+    const at = [[lx, ly, 1], [lx - c, ly - e, 0], [lx + c, ly - e, 0], [lx + b, ly + d, 0], [lx, ly + x, 0], [lx - b, ly + d, 0],
+      [sx + a + b, x + R, 0], [sx + a + b - c, x + e + R, 1], [sx + a, x - d + R, 1], [sx + a + b, R, 1], [sx + a + 2 * b, x - d + R, 1], [sx + a + b + c, x + e + R, 1]];
+    const mix = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+    const cross = (p, q, r, s) => { const k = ((r[0] - p[0]) * (s[1] - r[1]) - (r[1] - p[1]) * (s[0] - r[0])) / ((q[0] - p[0]) * (s[1] - r[1]) - (q[1] - p[1]) * (s[0] - r[0])); return mix(p, q, k); };
+    const out = [], all = [], labels = [];
+    at.forEach(([cx, cy, up], f) => {
+      const P = [234, 306, 18, 90, 162].map(g => { const an = rad(up ? g - 36 : g); return [cx + R * Math.cos(an), cy + R * Math.sin(an)]; });
+      const A = P.map((p, i) => mix(p, P[(i + 1) % 5], .4)), B = P.map((p, i) => mix(p, P[(i + 1) % 5], .6));
+      const I = P.map((p, i) => cross(A[i], B[(i + 3) % 5], A[(i + 1) % 5], B[(i + 4) % 5]));
+      const ps = []; for (let i = 0; i < 5; i++) ps.push([P[i], A[i], I[i], B[(i + 4) % 5]], [A[i], B[i], I[(i + 1) % 5], I[i]]);
+      ps.push(I);
+      const turns = f === 0 ? 0 : f < 6 ? 1 : 2;
+      ps.forEach((pts, i) => { out.push(poly(pts, MX_C[im[f][i < 10 ? (i + 2 * turns) % 10 : 10]])); pts.forEach(p => all.push(p)); });
+      if ((f === 0 || f === 4) && /\S/.test(scr || "")) labels.push(`<text x="${f1(cx)}" y="${f1(cy + 4)}" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#111">${MX_F[f]}</text>`);
+    });
+    const bb = bbox(all);
+    return wrap(out.join("") + labels.join(""), bb[0], bb[1], bb[2], bb[3]);
   }
 
   /* ---------- Clock ---------- */
