@@ -10422,6 +10422,8 @@ function extras() { ["xCfg", "xBld"].forEach(i => { const e = $(i); if (e) e.rem
   ri.type = "number"; ri.min = "0"; ri.inputMode = "numeric"; ri.value = dset().restN || 0; ri.style.cssText = "width:6em;margin-left:8px;padding:6px"; ri.onchange = () => { dset().restN = Math.max(0, parseInt(ri.value) || 0); save(); }; rl.append(ri);
   const ta = document.createElement("textarea"), b = el("button", "main", "{play} " + T3("Abrir timer con mi lista", "Open timer with my list", "Abrir timer com minha lista")); ta.rows = 4; ta.style.width = "100%"; ta.value = dset().myList || "";
   ta.placeholder = T3("Tus mezclas, una por línea", "Your scrambles, one per line", "Suas mezclas, uma por linha"); ta.oninput = () => { dset().myList = ta.value; save(); }; icz(b); b.type = "button"; b.onclick = () => { const L = ta.value.split("\n").map(x => x.trim()).filter(Boolean); if (L.length) runList(c, L); else ta.focus(); };
+  const il = el("label", "meta", T3("Cómo empieza la inspección ", "How inspection starts ", "Como começa a inspeção ")), is = choose([["cst", T3("Espacio o toque (como csTimer)", "Space or tap (like csTimer)", "Espaço ou toque (como csTimer)")], ["btn", T3("Tocando el cuadro de inspección (recomendado para Stackmat)", "Tapping the inspection box (recommended for Stackmat)", "Tocando o quadro de inspeção (recomendado para Stackmat)")]]);
+  is.value = cstMode() ? "cst" : "btn"; is.style.maxWidth = "100%"; is.onchange = () => { dset().inspMode = is.value; save(); }; il.append(is); box.append(il);
   box.append(rl, el("div", "meta", T3("Mis mezclas", "My scrambles", "Meus embaralhamentos")), ta, b); cfg.append(box);
   const m = /^(333|444|555|333m)bf/.exec(compsOf(c)[0] || "") || (/bld|blind|ciegas|vendad/i.test(c.name) && [0, (/[45]/.exec(c.name) || ["3"])[0].repeat(3)]); if (m) { const k = el("button", "", "{letter} " + T3("Mis letras", "My letters", "Minhas letras")); k.id = "xBld"; k.type = "button"; k.onclick = () => letters(+m[1][0]); k.className = "main"; k.style.margin = "8px 0"; const host = $("tmCat"); icz(k); host.insertBefore(k, host.children[1] || null); } }
 const rc0 = renderCat; renderCat = function () { rc0.apply(this, arguments); extras(); };
@@ -10670,6 +10672,15 @@ function fmcBox() { const s = $("fmcStart"); if (!s || $("xFmc")) return; const 
 const fs0 = fmcScramble; fmcScramble = function () { const o = String(D.fmcMine || "").split("\n").map(x => x.trim()).filter(Boolean); if (!o.length) return fs0(); const k = (D.fmcNext || 0) % o.length; D.fmcNext = k + 1; return o[k]; };
 new MutationObserver(() => { appCards(); fmcBox(); }).observe(document.body, { childList: true, subtree: true }); setTimeout(() => { appCards(); fmcBox(); favRow(); const k = jget("squareq_start", ""); if (k && !location.hash.replace("#", "")) openTool(k); }, 600);
 const xl5 = window.sqExtraLang; window.sqExtraLang = () => { const k = APP && APP.key; closeApp(); xl5(); setTimeout(() => { appCards(); fmcBox(); favRow(); if (k) openApp(k); }, 100); };
+/* ---- Inicio de la inspección estilo csTimer y color fijo mientras se mantiene apretado ---- */
+const cstMode = () => !(D.set && D.set.inspMode === "btn");
+{ const d0 = down, u0 = up, b0 = boxIdle; let arm = false;
+  down = function (now) { if (R.open && R.inspOn && cstMode() && !R.iOn && R.phase !== "running") { if (now >= R.cool && !(R.rec && !$("rmRes").classList.contains("hidden"))) arm = true; return; } d0(now); };
+  up = function (now) { if (arm) { arm = false; inspStart(); return; } u0(now); };
+  boxIdle = function () { b0(); if (cstMode()) $("rmIbox").textContent = LG3("Inspección: apretá espacio o tocá la pantalla", "Inspection: press space or tap the screen", "Inspeção: aperte espaço ou toque na tela"); };
+  addEventListener("pointercancel", () => { arm = false; if (R.open && R.down) { R.down = false; R.ready = false; clearTimeout(R.hT); showLast(); } });
+  $("tmRun").addEventListener("contextmenu", e => { if (R.down || arm) e.preventDefault(); });
+  const st = document.createElement("style"); st.textContent = "#tmRun:has(#rmTime.hold){background-image:linear-gradient(rgba(229,72,77,.28),rgba(229,72,77,.28))}#tmRun:has(#rmTime.ready){background-image:linear-gradient(rgba(48,164,108,.34),rgba(48,164,108,.34))}#rmTime{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}"; document.head.append(st); }
 function drawTagMgr() {
   const box = $("tmTagMgr"); if (!box) return; box.innerHTML = "";
   if (!D.tags.length) box.append(el("div", "meta", LG3("Todavía no creaste etiquetas.", "You haven't created any tags yet.", "Você ainda não criou etiquetas.")));
