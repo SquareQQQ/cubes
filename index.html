@@ -1071,7 +1071,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
       <div class="row" style="margin-top:8px"><button class="small hidden" id="tmClrRst">Restaurar colores</button></div>
     </details>
     <div id="tmPend"></div>
-    <details class="panel" id="tmCfg"><summary>Ajustes del timer</summary><fieldset class="tmdisp"><legend class="meta">Mientras resolvés (elegí una opción)</legend><label><input type="radio" name="tmDisp" value="full"> Ocultar todo menos el tiempo</label><label><input type="radio" name="tmDisp" value="sec"> Ocultar todo y mostrar solo los segundos</label><label><input type="radio" name="tmDisp" value="hide"> Ocultar todo y mostrar solo «Resolviendo…»</label><label><input type="radio" name="tmDisp" value="show"> No ocultar nada</label></fieldset><div class="row" style="margin-top:8px"><label><input type="checkbox" id="tmNc"> Mostrar un cuadradito con el color de cross (neutral) junto a la mezcla</label><label><input type="checkbox" id="tmMk"> Usar los botones de auriculares o controles Bluetooth (teclas multimedia)</label><div class="meta" id="tmMkSt"></div></div><div style="margin-top:10px"><div class="meta"><b>Etiquetas</b> · las creás vos; elegí la activa dentro del timer</div><div id="tmTagMgr"></div></div><div class="row" style="margin-top:8px"><label>Inspección <select id="tmInspLen"><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option><option value="30">30 s</option></select></label></div><div style="margin-top:8px"><div class="meta">Pitidos durante la inspección (segundo en que suenan)</div><div class="row" id="tmBeeps" style="margin-top:4px;gap:6px"></div><div class="row" style="margin-top:6px"><input id="tmBeepN" type="number" min="1" max="59" placeholder="8" style="width:80px"><button class="small" id="tmBeepAdd">Agregar pitido</button></div></div></details>
+    <details class="panel" id="tmCfg"><summary>Ajustes del timer</summary><fieldset class="tmdisp"><legend class="meta">Mientras resolvés (elegí una opción)</legend><label><input type="radio" name="tmDisp" value="full"> Ocultar todo menos el tiempo</label><label><input type="radio" name="tmDisp" value="sec"> Ocultar todo y mostrar solo los segundos</label><label><input type="radio" name="tmDisp" value="hide"> Ocultar todo y mostrar solo «Resolviendo…»</label><label><input type="radio" name="tmDisp" value="show"> No ocultar nada</label></fieldset><div class="row" style="margin-top:8px"><label><input type="checkbox" id="tmNc"> Mostrar un cuadradito con el color de cross (neutral) junto a la mezcla</label></div><div style="margin-top:10px"><div class="meta"><b>Etiquetas</b> · las creás vos; elegí la activa dentro del timer</div><div id="tmTagMgr"></div></div><div class="row" style="margin-top:8px"><label>Inspección <select id="tmInspLen"><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option><option value="30">30 s</option></select></label></div><div style="margin-top:8px"><div class="meta">Pitidos durante la inspección (segundo en que suenan)</div><div class="row" id="tmBeeps" style="margin-top:4px;gap:6px"></div><div class="row" style="margin-top:6px"><input id="tmBeepN" type="number" min="1" max="59" placeholder="8" style="width:80px"><button class="small" id="tmBeepAdd">Agregar pitido</button></div></div></details>
     <section class="panel hidden" id="tmOtherBox">
       <div class="row"><button class="small" data-preset="mo,3">mo3</button><button class="small" data-preset="ao,12">ao12</button><button class="small" data-preset="ao,50">ao50</button><button class="small" data-preset="ao,100">ao100</button></div>
       <div class="row" style="margin-top:8px"><select id="tmKind"><option value="ao">ao (sin mejor ni peor)</option><option value="mo">mo (media de todos)</option></select> <input id="tmN" type="number" min="2" max="1000" value="42" style="width:90px"><button class="main" id="tmGo">Empezar</button></div>
@@ -1190,24 +1190,24 @@ const TX = {
   es: { t: "Papelera", sub: "Todo lo que eliminás queda acá 10 días: podés restaurarlo con sus datos.", home: "← Inicio", empty: "La papelera está vacía.", restore: "Restaurar", forever: "Eliminar para siempre", sure: "¿Seguro?", clear: "Vaciar papelera", ok: "✔ Restaurado", fail: "No se pudo restaurar.", exists: "Ya existe: no hace falta restaurarlo.",
     needFolder: n => `Primero restaurá la carpeta «${n}».`, needCat: n => `Primero restaurá la categoría «${n}».`, needMethod: n => `Primero restaurá el método «${n}».`, needCase: n => `El caso ya no existe en «${n}».`,
     left: d => d <= 1 ? "se borra hoy o mañana" : `se borra en ${d} días`, ago: (m) => m < 60 ? `hace ${Math.max(1, m)} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} d`,
-    ty: { profile: "Perfil", learnHide: "Método quitado de Aprender (sigue en el entrenador)", dojoOnly: "Carpeta quitada del entrenador (sigue en Aprender)", learnFolder: "Método (solo Aprender)", folder: "Carpeta / método", cases: "Casos", caseTimes: "Tiempos de un caso", history: "Historial del entrenador", solve: "Tiempo del timer", cat: "Categoría del timer", splitMethod: "Método del split", toolCube: "Cubo (Herramientas)", toolComp: "Competencia", toolMetro: "Tiempos del metrónomo", toolGoal: "Objetivo", toolMeta: "Meta con fecha", splitSolves: "Tiempos del split" },
+    ty: { profile: "Perfil", learnHide: "Método quitado de Aprender (sigue en el entrenador)", dojoOnly: "Carpeta quitada del entrenador (sigue en Aprender)", learnFolder: "Método (solo Aprender)", folder: "Carpeta / método", cases: "Casos", caseTimes: "Tiempos de un caso", history: "Historial del entrenador", solve: "Tiempo del timer", tag: "Etiqueta del timer", cat: "Categoría del timer", splitMethod: "Método del split", toolCube: "Cubo (Herramientas)", toolComp: "Competencia", toolMetro: "Tiempos del metrónomo", toolGoal: "Objetivo", toolMeta: "Meta con fecha", splitSolves: "Tiempos del split" },
     nn: { caso: ["caso", "casos"], tiempo: ["tiempo", "tiempos"], ronda: ["ronda", "rondas"] }, link: n => "Papelera" + (n ? ` (${n})` : "") },
   en: { t: "Trash", sub: "Everything you delete stays here for 10 days: you can restore it with its data.", home: "← Home", empty: "The trash is empty.", restore: "Restore", forever: "Delete forever", sure: "Sure?", clear: "Empty trash", ok: "✔ Restored", fail: "Could not restore it.", exists: "It already exists: no need to restore it.",
     needFolder: n => `Restore the folder “${n}” first.`, needCat: n => `Restore the category “${n}” first.`, needMethod: n => `Restore the method “${n}” first.`, needCase: n => `The case no longer exists in “${n}”.`,
     left: d => d <= 1 ? "deleted today or tomorrow" : `deleted in ${d} days`, ago: m => m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`,
-    ty: { profile: "Profile", learnHide: "Method removed from Learn (still in the trainer)", dojoOnly: "Folder removed from the trainer (still in Learn)", learnFolder: "Method (Learn only)", folder: "Folder / method", cases: "Cases", caseTimes: "A case's times", history: "Trainer history", solve: "Timer solve", cat: "Timer category", splitMethod: "Split method", toolCube: "Cube (Tools)", toolComp: "Competition", toolMetro: "Metronome times", toolGoal: "Goal", toolMeta: "Goal with deadline", splitSolves: "Split solves" },
+    ty: { profile: "Profile", learnHide: "Method removed from Learn (still in the trainer)", dojoOnly: "Folder removed from the trainer (still in Learn)", learnFolder: "Method (Learn only)", folder: "Folder / method", cases: "Cases", caseTimes: "A case's times", history: "Trainer history", solve: "Timer solve", tag: "Timer tag", cat: "Timer category", splitMethod: "Split method", toolCube: "Cube (Tools)", toolComp: "Competition", toolMetro: "Metronome times", toolGoal: "Goal", toolMeta: "Goal with deadline", splitSolves: "Split solves" },
     nn: { caso: ["case", "cases"], tiempo: ["time", "times"], ronda: ["round", "rounds"] }, link: n => "Trash" + (n ? ` (${n})` : "") },
   pt: { t: "Lixeira", sub: "Tudo o que você exclui fica aqui por 10 dias: dá para restaurar com seus dados.", home: "← Início", empty: "A lixeira está vazia.", restore: "Restaurar", forever: "Excluir para sempre", sure: "Tem certeza?", clear: "Esvaziar lixeira", ok: "✔ Restaurado", fail: "Não foi possível restaurar.", exists: "Já existe: não precisa restaurar.",
     needFolder: n => `Restaure primeiro a pasta «${n}».`, needCat: n => `Restaure primeiro a categoria «${n}».`, needMethod: n => `Restaure primeiro o método «${n}».`, needCase: n => `O caso já não existe em «${n}».`,
     left: d => d <= 1 ? "apagado hoje ou amanhã" : `apagado em ${d} dias`, ago: m => m < 60 ? `há ${Math.max(1, m)} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} d`,
-    ty: { profile: "Perfil", learnHide: "Método removido de Aprender (continua no treinador)", dojoOnly: "Pasta removida do treinador (continua em Aprender)", learnFolder: "Método (só Aprender)", folder: "Pasta / método", cases: "Casos", caseTimes: "Tempos de um caso", history: "Histórico do treinador", solve: "Tempo do timer", cat: "Categoria do timer", splitMethod: "Método do split", toolCube: "Cubo (Ferramentas)", toolComp: "Competição", toolMetro: "Tempos do metrônomo", toolGoal: "Meta", toolMeta: "Meta com prazo", splitSolves: "Tempos do split" },
+    ty: { profile: "Perfil", learnHide: "Método removido de Aprender (continua no treinador)", dojoOnly: "Pasta removida do treinador (continua em Aprender)", learnFolder: "Método (só Aprender)", folder: "Pasta / método", cases: "Casos", caseTimes: "Tempos de um caso", history: "Histórico do treinador", solve: "Tempo do timer", tag: "Etiqueta do timer", cat: "Categoria do timer", splitMethod: "Método do split", toolCube: "Cubo (Ferramentas)", toolComp: "Competição", toolMetro: "Tempos do metrônomo", toolGoal: "Meta", toolMeta: "Meta com prazo", splitSolves: "Tempos do split" },
     nn: { caso: ["caso", "casos"], tiempo: ["tempo", "tempos"], ronda: ["rodada", "rodadas"] }, link: n => "Lixeira" + (n ? ` (${n})` : "") }
 };
 const tt = () => TX[lg()] || TX.es, pl = (k, n) => `${n} ${tt().nn[k][n === 1 ? 0 : 1]}`;
-const ICON = { profile: "👤", learnHide: "📖", dojoOnly: "📁", learnFolder: "📖", folder: "📁", cases: "🧩", caseTimes: "⏱", history: "📜", solve: "⏱", cat: "🗂", splitMethod: "✂️", splitSolves: "⏱", toolCube: "🧊", toolComp: "🏆", toolMetro: "🎼", toolGoal: "🎯", toolMeta: "🎯" };
+const ICON = { profile: "👤", learnHide: "📖", dojoOnly: "📁", learnFolder: "📖", folder: "📁", cases: "🧩", caseTimes: "⏱", history: "📜", solve: "⏱", tag: "🏷", cat: "🗂", splitMethod: "✂️", splitSolves: "⏱", toolCube: "🧊", toolComp: "🏆", toolMetro: "🎼", toolGoal: "🎯", toolMeta: "🎯" };
 function detail(it) {
   const n = it.n | 0, c = it.ctx || "";
-  const v = { profile: [], folder: pl("caso", n), learnFolder: pl("caso", n), learnHide: pl("caso", n), dojoOnly: pl("caso", n), cases: [pl("caso", n), c], caseTimes: [pl("tiempo", n), c], history: [pl("ronda", n), c], solve: [c], cat: pl("tiempo", n), splitMethod: pl("tiempo", n), splitSolves: [pl("tiempo", n), c] }[it.type];
+  const v = { profile: [], folder: pl("caso", n), learnFolder: pl("caso", n), learnHide: pl("caso", n), dojoOnly: pl("caso", n), cases: [pl("caso", n), c], caseTimes: [pl("tiempo", n), c], history: [pl("ronda", n), c], solve: [c], tag: pl("tiempo", n), cat: pl("tiempo", n), splitMethod: pl("tiempo", n), splitSolves: [pl("tiempo", n), c] }[it.type];
   return Array.isArray(v) ? v.filter(Boolean).join(" · ") : (v || "");
 }
 function link() { const a = $("trashLink"); if (!a) return; const n = load().items.length, t = tt().link(n); a.title = t; a.setAttribute("aria-label", t); const b = a.querySelector(".sqbadge"); if (b) b.textContent = n ? String(n) : ""; }
@@ -2859,7 +2859,7 @@ try { if (localStorage.getItem("squareq_pc_open") === "1") pcOpen(true); } catch
     $("spSec").style.borderStyle = SPONSOR.name ? "solid" : "";
     $("langMenu").querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", b.dataset.l === lang));
     document.documentElement.lang = lang;
-    document.title = (window.sqView === "dojo" ? t.t1 + " · " : window.sqView === "timer" ? "Timer · " : window.sqView === "split" ? t.t3 + " · " : window.sqView === "vs" ? t.t4 + " · " : window.sqView === "learn" ? t.t5 + " · " : window.sqView === "trash" ? t.t6 + " · " : "") + "Square-Q"; window.sqLangNow = lang; if (window.sqSplit) window.sqSplit.setLang(lang); if (window.sqVs) window.sqVs.setLang(); if (window.sqLearn) window.sqLearn.setLang(); if (window.sqTrashUI) window.sqTrashUI.setLang(); applyDojo(); paintProf(); if (typeof paintBug === "function") paintBug();
+    document.title = (window.sqView === "dojo" ? t.t1 + " · " : window.sqView === "timer" ? "Timer · " : window.sqView === "split" ? t.t3 + " · " : window.sqView === "vs" ? t.t4 + " · " : window.sqView === "learn" ? t.t5 + " · " : window.sqView === "trash" ? t.t6 + " · " : "") + "Square-Q"; window.sqLangNow = lang; if (window.sqExtraLang) setTimeout(window.sqExtraLang, 0); if (window.sqSplit) window.sqSplit.setLang(lang); if (window.sqVs) window.sqVs.setLang(); if (window.sqLearn) window.sqLearn.setLang(); if (window.sqTrashUI) window.sqTrashUI.setLang(); applyDojo(); paintProf(); if (typeof paintBug === "function") paintBug();
   }
   const open = o => { $("langMenu").classList.toggle("hidden", !o); $("langBtn").setAttribute("aria-expanded", o); };
   Object.entries(LANGS).forEach(([k, v]) => {
@@ -9707,9 +9707,10 @@ function cubeState(N, scr) {
   });
   return st;
 }
-function cubeSvg(N, scr, cell) {
+function cubeSvg(N, scr, cell, rot) {
   cell = cell || 14; const M = N - 1, off = { U: [1, 0], L: [0, 1], F: [1, 1], R: [2, 1], B: [3, 1], D: [1, 2] }, SCH = window.sqCubeScheme ? window.sqCubeScheme() : null;
   const st = cubeState(N, scr), o = [];
+  (rot || []).forEach(([ax, q]) => st.forEach(k => { for (let i = 0; i < q; i++) { k.p = rot1(ax, k.p); k.n = rot1(ax, k.n); } }));
   st.forEach(k => {
     const f = nl(k.n), [x, y, z] = k.p; let c, r;
     if (f === "U") { c = (x + M) / 2; r = (z + M) / 2; } else if (f === "D") { c = (x + M) / 2; r = (M - z) / 2; }
@@ -9990,7 +9991,7 @@ function renderCat() {
   clrFace = null;
   if (pruneAvgs(cur.id)) save();
   const c = cur, S = solvesOf(c.id); $("tmTitle").textContent = c.name; $("tmCat").classList.toggle("fmcmode", c.id === "fmc"); if (c.id === "fmc") { renderFmc(); renderClr(); return; }
-  const pbS = bestSolve(c.id), cells = [["PB single", pbS ? fmt(eff(pbS)) : "—", pbS ? tip(pbS) : ""]];
+  const pbS = bestSolve(c.id), cells = [["PB single", pbS ? fmt(eff(pbS)) : "—", pbS ? tip(pbS) + agoTx(solvesOf(c.id), pbS) : ""]];
   const keys = ["mo3", "ao5", "ao12"]; avgsOf(c.id).forEach(a => { if (!keys.includes(a.key)) keys.push(a.key); });
   keys.sort((a, b) => (+a.slice(2)) - (+b.slice(2)) || a.localeCompare(b));
   keys.forEach(k => {
@@ -9999,7 +10000,7 @@ function renderCat() {
     cells.push(["Mejor " + k, v ? fmt(v.ms) : "—", t]);
   });
   $("tmStats").innerHTML = cells.map(x => `<div class="tmst"${x[2] ? ` title="${esc(x[2])}"` : ""}><small>${x[0]}</small><b>${x[1]}</b></div>`).join("");
-  { const r = document.querySelector('input[name="tmDisp"][value="' + dispMode() + '"]'); if (r) r.checked = true; $("tmNc").checked = !!(D.set && D.set.nc); $("tmMk").checked = !!(D.set && D.set.mk); mkSync(); } drawTagMgr(); fillFt(); $("tmInspLen").value = String(inspLen()); drawBeeps(); $("tmDelCat").classList.toggle("hidden", !!c.builtin); $("tmMDate").max = dayKey(Date.now()); if (!$("tmMDate").value) $("tmMDate").value = dayKey(Date.now());
+  { const r = document.querySelector('input[name="tmDisp"][value="' + dispMode() + '"]'); if (r) r.checked = true; $("tmNc").checked = !!(D.set && D.set.nc); } drawTagMgr(); fillFt(); $("tmInspLen").value = String(inspLen()); drawBeeps(); $("tmDelCat").classList.toggle("hidden", !!c.builtin); $("tmMDate").max = dayKey(Date.now()); if (!$("tmMDate").value) $("tmMDate").value = dayKey(Date.now());
   renderList(); renderChart(); renderStats30(); renderDist(); renderToday(); renderPer(); poolInfo(c); renderPend(c); renderClr();
 }
 function renderToday() {
@@ -10232,7 +10233,7 @@ $("tmDelDate").onclick = () => {
 };
 function renderList() {
   const c = cur, days = +$("tmDays").value, since = days > 0 ? Date.now() - days * 864e5 : 0;
-  const ft = $("tmFt").value; let L = solvesOf(c.id).filter(s => s.date >= since && (!ft || (ft === "-" ? !tagById(s.tag) : s.tag === ft))); const sort = $("tmSort").value;
+  const ft = $("tmFt").value; let L = solvesOf(c.id).filter(s => s.date >= since && (!ft || (ft === "-" ? !tagById(s.tag) : s.tag === ft)) && (!R.onlyVid || s.video)); const sort = $("tmSort").value;
   const v = L.map(eff).filter(x => x < Infinity);
   $("tmSum").textContent = L.length ? `${L.length} solves · promedio ${v.length ? fmt(v.reduce((a, b) => a + b, 0) / v.length) : "—"} · mejor ${v.length ? fmt(sqMin(v)) : "—"}` + (L.length > v.length ? ` · ${L.length - v.length} DNF` : "") : "No hay solves en este rango.";
   L = [...L]; if (sort === "new") L.reverse(); else if (sort === "fast") L.sort((a, b) => eff(a) - eff(b)); else if (sort === "slow") L.sort((a, b) => eff(b) - eff(a));
@@ -10260,9 +10261,9 @@ function mkWav() { const n = 8000, b = new Uint8Array(44 + n), v = new DataView(
   w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true); b.fill(128, 44);
   let s = ""; for (let i = 0; i < b.length; i += 4096) s += String.fromCharCode.apply(null, b.subarray(i, i + 4096)); return "data:audio/wav;base64," + btoa(s); }
 function mkSync() {
-  const st = $("tmMkSt"); if (!st) return; const on = !!(D.set && D.set.mk);
-  if (!("mediaSession" in navigator)) { st.textContent = LG3("Tu navegador no permite usar las teclas multimedia.", "Your browser can't use media keys.", "Seu navegador não permite usar as teclas de mídia."); return; }
-  st.textContent = !on ? "" : MK.last ? LG3("Último botón recibido: ", "Last button received: ", "Último botão recebido: ") + MK.last + " ✓" : LG3("Activado. Tocá un botón del auricular para probar (conectalo antes desde los ajustes Bluetooth de tu dispositivo).", "On. Press a headphone button to test (pair it first in your device's Bluetooth settings).", "Ativado. Toque num botão do fone para testar (pareie antes nas configurações Bluetooth do dispositivo).");
+  if (!(D.set && D.set.mk)) return;
+  if (!("mediaSession" in navigator)) { stkSay( LG3("Tu navegador no permite usar las teclas multimedia.", "Your browser can't use media keys.", "Seu navegador não permite usar as teclas de mídia.")); return; }
+  stkSay(MK.last ? LG3("Último botón recibido: ", "Last button received: ", "Último botão recebido: ") + MK.last + " ✓" : LG3("Activado. Tocá un botón del auricular para probar (conectalo antes desde los ajustes Bluetooth de tu dispositivo).", "On. Press a headphone button to test (pair it first in your device's Bluetooth settings).", "Ativado. Toque num botão do fone para testar (pareie antes nas configurações Bluetooth do dispositivo)."));
 }
 function mkToggle(name) {
   MK.last = name; mkSync(); if (!R.open) return;
@@ -10277,10 +10278,398 @@ function mkOn() {
   const p = MK.au.play(); if (p && p.then) p.then(() => { try { navigator.mediaSession.playbackState = "playing"; } catch (e) {} }).catch(() => {});
 }
 function mkOff() { if (MK.au) MK.au.pause(); ["play", "pause", "stop", "nexttrack", "previoustrack", "seekforward", "seekbackward"].forEach(a => { try { navigator.mediaSession.setActionHandler(a, null); } catch (e) {} }); try { navigator.mediaSession.playbackState = "none"; } catch (e) {} }
-$("tmMk").onchange = e => { dset().mk = e.target.checked; save(); MK.last = ""; if (e.target.checked) mkOn(); else mkOff(); mkSync(); };
 addEventListener("pointerdown", () => { if (D.set && D.set.mk && MK.au && MK.au.paused) mkOn(); }, true);
 if (D.set && D.set.mk) mkOn();
 const dispMode = () => D.set && D.set.focus === false ? "show" : (D.set && D.set.disp) || "full";
+function trashTag(t, n) {
+  const solves = []; Object.values(D.solves).forEach(L => L.forEach(x => { if (x.tag === t.id) solves.push(x.id); }));
+  const data = { tag: t, idx: D.tags.indexOf(t), solves, active: !!(D.set && D.set.tag === t.id) };
+  const tid = window.sqTrash.add("tag", t.name, data, { n });
+  delTag(t.id); renderCat();
+  toast2(LG3("Etiqueta borrada", "Tag deleted", "Etiqueta apagada"), LG3("Deshacer", "Undo", "Desfazer"), () => {
+    window.sqTrash.drop(tid); restoreTag(data); try { renderCat(); drawTagMgr(); } catch (e) {}
+  });
+}
+function restoreTag(d) {
+  if (D.tags.some(x => x.id === d.tag.id)) return false;
+  D.tags.splice(Math.max(0, Math.min(d.idx, D.tags.length)), 0, Object.assign({}, d.tag));
+  const ids = new Set(d.solves);
+  Object.values(D.solves).forEach(L => L.forEach(x => { if (ids.has(x.id) && !x.tag) x.tag = d.tag.id; }));
+  if (d.active && D.set && !D.set.tag) D.set.tag = d.tag.id;
+  save(); return true;
+}
+window.sqTrash.reg("tag", it => restoreTag(it.data) ? { ok: true } : { ok: false, why: "exists" });
+/* Iconos: un texto que empieza con {nombre} se muestra con ese dibujo */
+const ICOP = { camera: "M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7", flip: "M4 12a8 8 0 0 1 14-5M18 3v4h-4M20 12a8 8 0 0 1-14 5M6 21v-4h4", download: "M12 3v12m-5-5 5 5 5-5M4 21h16", share: "M12 15V3m-5 5 5-5 5 5M5 12v9h14v-9",
+  square: "M4 4h16v16H4z", phone: "M7 2h10v20H7zM11 18h2", copy: "M9 9h11v11H9zM5 15H4V4h11v1", letter: "M5 20 12 4l7 16M8 14h8", play: "M7 4v16l13-8z", video: "M3 6h12v12H3zM15 10l6-3v10l-6-3z", chart: "M4 20h17M7 20v-7M12 20V5M17 20v-10", trash: "M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14", headset: "M4 15v-3a8 8 0 0 1 16 0v3M4 14h4v6H4zM16 14h4v6h-4z",
+  mic: "M9 3h6v10H9zM5 11a7 7 0 0 0 14 0M12 18v3", timer: "M12 6a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 14V9M9 2h6", cube: "M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10", learn: "M9 3h6M10 3v6l-6 11h16L14 9V3" };
+const icoSvg = k => `<svg viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.2em;margin-right:6px"><path d="${ICOP[k]}"/></svg>`;
+function icz(n) { const m = /^\{(\w+)\} ?/.exec(n.textContent); if (m) { n.textContent = n.textContent.slice(m[0].length); n.insertAdjacentHTML("afterbegin", icoSvg(m[1])); } return n; }
+/* ---- Cámara: graba la solve (con mezcla y tiempo) y la guarda solo en este dispositivo ---- */
+const CAM = { wait: {}, st: null, vid: null, face: "user", rec: null, raf: 0, job: null };
+const camT = (es, en, pt) => LG3(es, en, pt);
+function camDb(mode, fn) { return new Promise((ok, no) => { const q = indexedDB.open("sq_video", 1); q.onupgradeneeded = () => q.result.createObjectStore("v"); q.onerror = () => no(q.error);
+  q.onsuccess = () => { const db = q.result, tx = db.transaction("v", mode), r = fn(tx.objectStore("v")); tx.oncomplete = () => { db.close(); ok(r && r.result); }; tx.onerror = tx.onabort = () => { db.close(); no(tx.error); }; }; }); }
+const camMax = () => +(D.set && D.set.camMax) || 0;
+function camOff() { if (CAM.st) CAM.st.getTracks().forEach(t => t.stop()); CAM.st = null; if (CAM.vid) CAM.vid.remove(); CAM.vid = null; $("rmCam").setAttribute("aria-pressed", "false"); }
+async function camOn() {
+  if (CAM.st) CAM.st.getTracks().forEach(t => t.stop());
+  CAM.st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: CAM.face, width: { ideal: 1280 } }, audio: false });
+  if (!CAM.vid) { const v = CAM.vid = document.createElement("video"); v.muted = true; v.autoplay = true; v.playsInline = true; }
+  CAM.vid.srcObject = CAM.st; CAM.vid.play().catch(() => {}); $("rmCam").setAttribute("aria-pressed", "true");
+}
+function camPanel() {
+  const p = el("div"); p.id = "camPanel"; p.setAttribute("role", "dialog");
+  const box = el("div"), slot = el("div"), lab = el("label", "meta", camT("Guardar solo si tarda hasta (segundos, vacío = todas)", "Keep only if up to (seconds, empty = all)", "Guardar só se levar até (segundos, vazio = todas)")), inp = document.createElement("input"), row = el("div", "row"), msg = el("div", "meta");
+  inp.type = "number"; inp.min = "0"; inp.step = "0.1"; inp.inputMode = "decimal"; inp.value = camMax() || ""; inp.onchange = () => { dset().camMax = Math.max(0, +inp.value || 0); save(); };
+  const btn = (t, f, c) => { const b = el("button", c || "", t); b.type = "button"; b.onclick = e => { e.stopPropagation(); b.blur(); f(); }; row.append(icz(b)); };
+  const show = async () => { try { await camOn(); slot.append(CAM.vid); msg.textContent = ""; } catch (e) { msg.textContent = camT("No se pudo abrir la cámara. Revisá el permiso del navegador.", "Couldn't open the camera. Check the browser permission.", "Não foi possível abrir a câmera. Verifique a permissão do navegador."); } };
+  btn(camT("{flip} Girar", "{flip} Flip", "{flip} Virar"), () => { CAM.face = CAM.face === "user" ? "environment" : "user"; show(); });
+  btn(camT("Apagar cámara", "Turn camera off", "Desligar câmera"), () => { camOff(); p.remove(); });
+  btn(camT("Listo", "Done", "Pronto"), () => { if (CAM.vid) $("tmRun").append(CAM.vid); p.remove(); if (CAM.vid) CAM.vid.play().catch(() => {}); }, "main");
+  lab.append(inp); box.append(slot, msg, lab, row); p.append(box); ["pointerdown", "pointerup", "keydown", "keyup", "touchstart", "touchend"].forEach(n => p.addEventListener(n, e => e.stopPropagation()));
+  $("tmRun").append(p); show();
+}
+function camScrImg() {
+  const svg = $("rmPrev").querySelector("svg"); if (!svg) return $("rmPrev").querySelector("canvas");
+  const c = svg.cloneNode(true), a = [svg, ...svg.querySelectorAll("*")], b = [c, ...c.querySelectorAll("*")];
+  a.forEach((n, i) => { const s = getComputedStyle(n); ["fill", "stroke", "stroke-width"].forEach(k => b[i].style.setProperty(k, s.getPropertyValue(k))); });
+  const r = svg.getBoundingClientRect(); c.setAttribute("width", r.width * 2 || 300); c.setAttribute("height", r.height * 2 || 225); c.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(c)); return im;
+}
+function camStop() { const j = CAM.job; if (!j) return; CAM.job = null; clearTimeout(j.tail); cancelAnimationFrame(j.raf); if (j.rec.state !== "inactive") j.rec.stop(); }
+function camStart(t0) {
+  camStop(); const v = CAM.vid; if (!CAM.st || !v || !v.videoWidth || !window.MediaRecorder || R.practice) return;
+  const k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)), cv = document.createElement("canvas"), W = cv.width = Math.round(v.videoWidth * k), H = cv.height = Math.round(v.videoHeight * k), g = cv.getContext("2d");
+  const fs = Math.max(14, Math.round(Math.min(W, H) / 28)), img = camScrImg(), scr = String(R.scr || ""), j = CAM.job = { t0, text: "", chunks: [] };
+  g.font = fs + "px monospace"; const lines = []; scr.split("\n").forEach(part => { let l = ""; part.split(" ").forEach(w => { if (l && g.measureText(l + " " + w).width > W - fs * 2) { lines.push(l); l = w; } else l = l ? l + " " + w : w; }); lines.push(l); });
+  const draw = () => { g.drawImage(v, 0, 0, W, H);
+    const bh = lines.length * fs * 1.3 + fs; g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(0, H - bh, W, bh); g.fillStyle = "#fff"; g.font = fs + "px monospace"; lines.forEach((l, i) => g.fillText(l, fs, H - bh + fs * 1.5 + i * fs * 1.3));
+    const tx = j.text || ((performance.now() - j.t0) / 1000).toFixed(2); g.font = "bold " + fs * 2 + "px monospace"; g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(0, 0, g.measureText(tx).width + fs * 2, fs * 3); g.fillStyle = "#fff"; g.fillText(tx, fs, fs * 2.2);
+    if (img && (img.width && img.complete !== false)) { const iw = W * .3, ih = iw * img.height / img.width; g.fillStyle = "rgba(255,255,255,.85)"; g.fillRect(W - iw - 8, 0, iw + 8, ih + 8); g.drawImage(img, W - iw - 4, 4, iw, ih); }
+    j.raf = requestAnimationFrame(draw); };
+  draw();
+  const type = ["video/mp4", "video/webm;codecs=vp8", "video/webm"].find(t => MediaRecorder.isTypeSupported(t));
+  try { j.rec = new MediaRecorder(cv.captureStream(30), type ? { mimeType: type, videoBitsPerSecond: 2500000 } : {}); } catch (e) { cancelAnimationFrame(j.raf); CAM.job = null; return; }
+  j.rec.ondataavailable = e => { if (e.data.size) j.chunks.push(e.data); };
+  j.rec.onstop = () => { const s = j.s; if (!s) return;
+    camDb("readwrite", o => o.put({ blob: new Blob(j.chunks, { type: j.rec.mimeType }), date: Date.now() }, s.id)).then(() => { j.done(); delete CAM.wait[s.id]; }).catch(() => { delete s.video; save(); j.done(); delete CAM.wait[s.id]; toast(camT("No se pudo guardar el video (¿sin espacio?).", "Couldn't save the video (out of space?).", "Não foi possível salvar o vídeo (sem espaço?).")); }); };
+  j.rec.start(1000);
+}
+function camAttach(box, s) {
+  if (!box || !s.video) return;
+  const msg = el("div", "meta", camT("Guardando video…", "Saving video…", "Salvando vídeo…")), w = CAM.wait[s.id]; if (w) box.append(msg);
+  Promise.resolve(w).then(() => { msg.remove(); return camDb("readonly", o => o.get(s.id)); }).then(x => {
+    if (!x || !box.isConnected) return; const url = URL.createObjectURL(x.blob), v = document.createElement("video"), row = el("div", "row"), a = el("a", "", camT("Descargar video", "Download video", "Baixar vídeo")), d = el("button", "", camT("Borrar video", "Delete video", "Apagar vídeo"));
+    v.src = url; v.controls = true; v.playsInline = true; v.style.cssText = "width:100%;max-height:50vh;border-radius:8px";
+    a.insertAdjacentHTML("afterbegin", icoSvg("download")); a.href = url; a.download = "square-q-" + (eff(s) < Infinity ? (eff(s) / 1000).toFixed(2) : "dnf") + (x.blob.type.includes("mp4") ? ".mp4" : ".webm"); d.type = "button";
+    let armed = false; d.onclick = () => { if (!armed) { armed = true; d.textContent = camT("¿Seguro? No se puede deshacer", "Sure? This can't be undone", "Tem certeza? Não dá para desfazer"); return; } camDb("readwrite", o => o.delete(s.id)).then(() => { delete s.video; save(); box.innerHTML = ""; }); };
+    row.append(a, d); box.append(v, row);
+  }).catch(() => {});
+}
+/* borra videos de solves que ya no existen (ni en la papelera ni en otros perfiles) */
+function camPrune() { const all = JSON.stringify(D.solves) + (localStorage.getItem("squareq_trash_v1") || "") + (localStorage.getItem("sqprof_v1") || "");
+  camDb("readwrite", o => { const q = o.openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return; if (Date.now() - c.value.date > 11 * 864e5 && !all.includes(c.key)) c.delete(); c.continue(); }; }).catch(() => {}); }
+{
+  const st = document.createElement("style"); st.textContent = "#tmRun .tmmoreb{display:inline-flex}#tmRun .tmmore{display:none;flex:1 1 100%;flex-wrap:wrap;gap:6px}#tmRun .tmmore.open{display:flex}#tmRun .tmmore .stkmenu{left:0;right:auto}#tmRun>video{position:fixed;left:8px;bottom:72px;width:90px;border-radius:8px;pointer-events:none;z-index:5}#tmRun.tmfocus>video{opacity:0}#camPanel{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:12px}#camPanel>div{background:var(--panel,#222);color:var(--text,#fff);border-radius:12px;padding:12px;width:min(480px,100%);max-height:100%;overflow:auto;display:grid;gap:8px}#camPanel video{width:100%;max-height:50vh}"; document.head.append(st);
+  const b = el("button"); b.innerHTML = icoSvg("camera").replace("margin-right:6px", "margin:0"); b.type = "button"; b.id = "rmCam"; b.title = camT("Cámara", "Camera", "Câmera"); b.setAttribute("aria-label", b.title); b.setAttribute("aria-pressed", "false");
+  $("rmMoreB").before($("rmStack").parentNode, b); b.onclick = () => { b.blur(); if (R.phase !== "running") camPanel(); };
+  const s0 = startSolve, f0 = finish, c0 = closeRun;
+  startSolve = function (now, fs) { s0(now, fs); camStart(now); };
+  finish = function (ms, manual) { const j = CAM.job; if (j) { j.text = (ms / 1000).toFixed(2); } f0(ms, manual); if (j && R.last) { const L = R.last; if (!(camMax() && (L.dnf || eff(L) > camMax() * 1000))) { j.s = L; L.video = 1; CAM.wait[L.id] = new Promise(ok => { j.done = ok; }); save(); } j.text = fmt(R.last.ms, R.last.plus, R.last.dnf); j.tail = setTimeout(() => { if (CAM.job === j) camStop(); }, 2000); } };
+  closeRun = function () { c0(); if (!R.open) { camStop(); camOff(); const p = $("camPanel"); if (p) p.remove(); } };
+  setTimeout(camPrune, 5000);
+}
+/* ---- Tanda 1 ---- */
+const T3 = (es, en, pt) => LG3(es, en, pt);
+const agoTx = (S, s) => { const n = S.length - 1 - S.indexOf(s); return " · " + (n ? T3(`hace ${n} solves`, `${n} solves ago`, `há ${n} solves`) : T3("fue la última", "it was the last one", "foi a última")); };
+let APP = null;
+function dlg(title, page) { if (page && APP) { const B = APP.body; B.innerHTML = ""; return { p: B, b: B, x: null, add(t, f) { const k = el("button", "", t); k.type = "button"; k.onclick = () => f(k); B.append(icz(k)); return k; }, end() {} }; } const p = document.createElement("dialog"), b = el("div"), x = el("button", "", T3("Cerrar", "Close", "Fechar")); p.className = "sqdlg"; x.type = "button"; x.onclick = () => p.remove(); p.oncancel = () => p.remove(); b.append(el("b", "", title)); p.append(b);
+  ["pointerdown", "pointerup", "keydown", "keyup", "touchstart", "touchend", "click"].forEach(n => p.addEventListener(n, e => e.stopPropagation()));
+  b.style.color = getComputedStyle(document.body).color; document.body.append(p); p.showModal(); return { p, b, x, add(t, f) { const k = el("button", "", t); k.type = "button"; k.onclick = () => f(k); b.append(icz(k)); return k; }, end() { b.append(x); } }; }
+const copyTx = (t, k) => navigator.clipboard && navigator.clipboard.writeText(t).then(() => { k.textContent = "✓"; }, () => {});
+/* 1 y 6: opciones al compartir + link de reto */
+{ const share0 = window.sqShareTime; if (share0) window.sqShareTime = (title, big, sub, badge, extra, o) => {
+  const d = dlg(T3("Compartir", "Share", "Compartilhar")), go = v => { d.p.remove(); share0(title, big, sub, badge, extra, Object.assign({}, o, { vertical: v })); };
+  d.add("{square} " + T3("Imagen cuadrada", "Square image", "Imagem quadrada"), () => go(false)); d.add("{phone} " + T3("Imagen vertical (historias)", "Vertical image (stories)", "Imagem vertical (stories)"), () => go(true));
+  d.add("{copy} " + T3("Copiar como texto", "Copy as text", "Copiar como texto"), k => copyTx(`Square-Q · ${(o && o.cat) || ""} ${big}\n${extra || ""}`, k));
+  d.end(); }; }
+/* 26: tu lista de mezclas (también la usa el reto) */
+const n0 = newScr;
+newScr = function () { if (!R.queue) return n0(); if (!R.queue.length) { R.queue = null; toast(T3("Terminaste tu lista de mezclas 🎉", "You finished your scramble list 🎉", "Você terminou sua lista 🎉")); return n0(); }
+  R.comps = compsOf(R.cat).slice(0, 1); R.scrs = [R.queue.shift()]; R.scr = R.scrs[0]; R.si = 0; $("rmSrc").textContent = T3(`Tu lista · quedan ${R.queue.length}`, `Your list · ${R.queue.length} left`, `Sua lista · faltam ${R.queue.length}`); showPart(0); scrBtns(); };
+async function runList(cat, list) { cur = cat; await openRun("single"); R.queue = list.slice(); newScr(); }
+/* 56: tus letras para a ciegas */
+function letters(n) { const d = dlg(T3("Mis letras", "My letters", "Minhas letras") + ` ${n}x${n}`), all = dset().letters || (dset().letters = {}), v = all[n] || (all[n] = {}), wrap = el("div", "bldwrap"), net = el("div", "bldnet");
+  [["U", "#fff", 2, 1], ["L", "#f90", 1, 2], ["F", "#3c4", 2, 2], ["R", "#e33", 3, 2], ["B", "#48f", 4, 2], ["D", "#fe0", 2, 3]].forEach(([f, col, x, y]) => { const g = el("div"); g.style.cssText = `grid-column:${x};grid-row:${y};display:grid;gap:2px;grid-template-columns:repeat(${n},32px)`;
+    for (let i = 0; i < n * n; i++) { const q = document.createElement("input"); q.maxLength = 3; q.value = v[f + i] || ""; q.style.background = col; q.setAttribute("aria-label", f + " " + (i + 1)); q.oninput = () => { v[f + i] = q.value; save(); }; g.append(q); } net.append(g); });
+  wrap.append(net); d.b.append(wrap);
+  const cv = document.createElement("canvas"); cv.width = cv.height = 600; cv.style.cssText = "width:100%;max-width:360px;align-self:center;touch-action:none;cursor:grab;display:none"; let yaw = -.6, pit = .5, drag = null;
+  const draw = () => { const g = cv.getContext("2d"); g.clearRect(0, 0, 600, 600);
+    const rot = ([x, y, z]) => { const a = x * Math.cos(yaw) + z * Math.sin(yaw), b = -x * Math.sin(yaw) + z * Math.cos(yaw); return [a, y * Math.cos(pit) - b * Math.sin(pit), y * Math.sin(pit) + b * Math.cos(pit)]; };
+    [["U", "#fff", [-1, 1, -1], [2, 0, 0], [0, 0, 2]], ["D", "#fe0", [-1, -1, 1], [2, 0, 0], [0, 0, -2]], ["F", "#3c4", [-1, 1, 1], [2, 0, 0], [0, -2, 0]], ["B", "#48f", [1, 1, -1], [-2, 0, 0], [0, -2, 0]], ["R", "#e33", [1, 1, 1], [0, 0, -2], [0, -2, 0]], ["L", "#f90", [-1, 1, -1], [0, 0, 2], [0, -2, 0]]].forEach(([f, col, o, du, dv]) => {
+      const at = (u, w) => o.map((p, k) => p + du[k] * u + dv[k] * w), center = at(.5, .5); if (rot(center)[2] <= 0) return;
+      for (let i = 0; i < n * n; i++) { const r = Math.floor(i / n), c = i % n, pr = (u, w) => { const q = rot(at(u, w)); return [300 + q[0] * 165, 300 - q[1] * 165]; };
+        g.beginPath(); [[c, r], [c + 1, r], [c + 1, r + 1], [c, r + 1]].forEach(([x, y]) => g.lineTo(...pr(x / n, y / n))); g.closePath(); g.fillStyle = col; g.fill(); g.strokeStyle = "#111"; g.lineWidth = 4; g.stroke();
+        const m = pr((c + .5) / n, (r + .5) / n); g.fillStyle = "#000"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `bold ${Math.round(130 / n)}px system-ui`; g.fillText(v[f + i] || "", ...m); } }); };
+  cv.onpointerdown = e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); }; cv.onpointerup = () => { drag = null; };
+  cv.onpointermove = e => { if (!drag) return; yaw += (e.clientX - drag[0]) * .01; pit = Math.max(-1.5, Math.min(1.5, pit + (e.clientY - drag[1]) * .01)); drag = [e.clientX, e.clientY]; draw(); };
+  const tg = d.add(T3("Ver en 3D", "View in 3D", "Ver em 3D"), () => { const on = cv.style.display === "none"; cv.style.display = on ? "" : "none"; wrap.style.display = on ? "none" : ""; tg.textContent = on ? T3("Editar letras", "Edit letters", "Editar letras") : T3("Ver en 3D", "View in 3D", "Ver em 3D"); if (on) draw(); });
+  d.b.append(cv); d.end(); }
+/* 26, 29, 56: controles en la categoría */
+function extras() { ["xCfg", "xBld"].forEach(i => { const e = $(i); if (e) e.remove(); }); const cfg = $("tmCfg"), c = cur; if (!cfg || !c) return;
+  const box = el("div"); box.id = "xCfg"; const rl = el("label", "meta", T3("Recordar descansar cada X solves (0 = no)", "Remind me to rest every X solves (0 = off)", "Lembrar de descansar a cada X solves (0 = não)")), ri = document.createElement("input");
+  ri.type = "number"; ri.min = "0"; ri.inputMode = "numeric"; ri.value = dset().restN || 0; ri.style.cssText = "width:6em;margin-left:8px;padding:6px"; ri.onchange = () => { dset().restN = Math.max(0, parseInt(ri.value) || 0); save(); }; rl.append(ri);
+  const ta = document.createElement("textarea"), b = el("button", "main", "{play} " + T3("Abrir timer con mi lista", "Open timer with my list", "Abrir timer com minha lista")); ta.rows = 4; ta.style.width = "100%"; ta.value = dset().myList || "";
+  ta.placeholder = T3("Tus mezclas, una por línea", "Your scrambles, one per line", "Suas mezclas, uma por linha"); ta.oninput = () => { dset().myList = ta.value; save(); }; icz(b); b.type = "button"; b.onclick = () => { const L = ta.value.split("\n").map(x => x.trim()).filter(Boolean); if (L.length) runList(c, L); else ta.focus(); };
+  box.append(rl, el("div", "meta", T3("Mis mezclas", "My scrambles", "Meus embaralhamentos")), ta, b); cfg.append(box);
+  const m = /^(333|444|555|333m)bf/.exec(compsOf(c)[0] || "") || (/bld|blind|ciegas|vendad/i.test(c.name) && [0, (/[45]/.exec(c.name) || ["3"])[0].repeat(3)]); if (m) { const k = el("button", "", "{letter} " + T3("Mis letras", "My letters", "Minhas letras")); k.id = "xBld"; k.type = "button"; k.onclick = () => letters(+m[1][0]); k.className = "main"; k.style.margin = "8px 0"; const host = $("tmCat"); icz(k); host.insertBefore(k, host.children[1] || null); } }
+const rc0 = renderCat; renderCat = function () { rc0.apply(this, arguments); extras(); };
+/* 21 y 29: avisos de descanso */
+const f1 = finish; finish = function (ms, manual) { f1(ms, manual); if (R.practice || manual) return; const n = +dset().restN; R.cnt = (R.cnt || 0) + 1;
+  const day = new Date().toDateString(), T = solvesOf(R.cat.id).filter(s => !s.dnf && new Date(s.date).toDateString() === day).map(eff), avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+  if (T.length >= 10) { const last = T.slice(-5), prev = T.slice(0, -5).sort((a, b) => a - b), base = prev[prev.length >> 1], key = day + R.cat.id;
+    if (avg(last) > base * 1.08 && last.filter(x => x > base).length >= 4 && !(R.warnKey === key && T.length - R.warnAt < 8)) { R.warnKey = key; R.warnAt = T.length; toast(T3("Venís más lento que tu nivel de hoy: capaz conviene parar un rato.", "You're slower than your level today: maybe take a break.", "Você está mais lento que hoje: talvez valha parar um pouco.")); return; } }
+  if (n && R.cnt % n === 0) toast(T3(`Ya van ${R.cnt} solves: descansá un poco.`, `${R.cnt} solves done: take a short rest.`, `Já são ${R.cnt} solves: descanse um pouco.`)); };
+const c1 = closeRun; closeRun = function () { c1(); if (!R.open) { R.queue = null; R.cnt = 0; } };
+/* 44: tiempo acumulado del promedio */
+const dr0 = drawResult; drawResult = function () { dr0(); const S = R.sess, box = el("div", "meta"), out = el("div"), i = document.createElement("input"), lab = el("label", "", T3("Límite acumulativo (segundos): ", "Cumulative limit (seconds): ", "Limite acumulado (segundos): "));
+  const tot = S.reduce((a, s) => a + s.ms + (s.plus || 0) * 1000, 0); i.type = "number"; i.min = "0"; i.inputMode = "decimal"; i.style.width = "7em"; i.value = dset().cum || "";
+  const calc = () => { const lim = +i.value * 1000; dset().cum = +i.value || 0; let t = 0; const out_ = []; const sim = S.map((s, k) => { t += s.ms + (s.plus || 0) * 1000; if (lim && t > lim) { out_.push(k + 1); return Object.assign({}, s, { dnf: true }); } return s; });
+    out.textContent = !lim ? "" : out_.length ? T3(`No contarían: #${out_.join(", #")}. Promedio: `, `Would not count: #${out_.join(", #")}. Average: `, `Não contariam: #${out_.join(", #")}. Média: `) + fmtAvg(avgOf(sim, R.kind)) : T3("Entran todas ✓", "All fit ✓", "Todas entram ✓"); };
+  i.onchange = () => { calc(); save(); }; ["keydown", "keyup", "pointerdown", "pointerup", "touchstart", "touchend"].forEach(n => i.addEventListener(n, e => e.stopPropagation()));
+  lab.append(i); box.append(el("div", "", T3("Tiempo total: ", "Total time: ", "Tempo total: ") + fmt(tot)), lab, out); $("rmResT").append(box); calc(); };
+{ const st = document.createElement("style"); st.textContent = "dialog.sqdlg{border:0;padding:0;background:transparent;max-width:94vw;max-height:92vh}dialog.sqdlg::backdrop{background:rgba(0,0,0,.75)}.sqdlg>div{background:var(--panel,#222);color:var(--text,#fff);border-radius:12px;padding:14px;max-width:100%;width:440px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:8px}.sqdlg code{word-break:break-word}.bldwrap{overflow:auto}.bldnet{display:grid;gap:6px;width:max-content}.bldnet input{width:32px;height:32px;padding:0;text-align:center;color:#000;border:1px solid #0006;border-radius:4px}"; document.head.append(st); }
+/* ---- Tanda 2 ---- */
+const num = (label, type, val) => { const l = el("label", "meta", label + " "), i = document.createElement(type === "area" ? "textarea" : "input"); if (type !== "area") i.type = type; i.value = val || ""; i.style.cssText = "max-width:100%;padding:6px;margin:4px 0"; l.append(i); return [l, i]; };
+const btnE = (t, f, c) => { const b = el("button", c || "", t); b.type = "button"; b.onclick = f; return icz(b); };
+const meanOf = L => L.length ? L.reduce((a, b) => a + b, 0) / L.length : null, tm = x => x == null ? "—" : fmt(x);
+const times = (S, a, b) => S.filter(s => !s.dnf && s.date >= a && s.date < b).map(eff);
+function lineDraw(g, v, W, H, upto) { g.fillStyle = "#11181a"; g.fillRect(0, 0, W, H); if (!v.length) return; const lo = sqMin(v), hi = sqMax(v), n = Math.max(2, Math.round(v.length * upto)), P = v.slice(0, n);
+  g.strokeStyle = "#3cc24a"; g.lineWidth = 3; g.beginPath(); P.forEach((y, i) => { const X = 30 + i / Math.max(1, v.length - 1) * (W - 60), Y = 70 + (hi - y) / (hi - lo || 1) * (H - 110); i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.stroke();
+  g.fillStyle = "#fff"; g.font = "bold 28px system-ui"; g.fillText(`Square-Q · ${fmt(P[P.length - 1])}`, 30, 42); g.font = "18px system-ui"; g.fillText(`PB ${fmt(sqMin(P))} · ${P.length} solves`, 30, H - 14); }
+const pbList = S => { let best = Infinity; return S.map(eff).filter(x => x < best && (best = x, true)); };
+/* grabar un canvas y ofrecerlo como video */
+function record(cv, ms, step, title) { const d = dlg(title), note = el("div", "meta", T3("Generando video…", "Creating video…", "Gerando vídeo…")); d.b.append(cv, note); d.end(); cv.style.cssText = "width:100%;max-height:55vh;object-fit:contain";
+  if (!window.MediaRecorder || !cv.captureStream) { note.textContent = T3("Este navegador no puede crear videos.", "This browser can't create videos.", "Este navegador não cria vídeos."); return; }
+  const type = ["video/mp4", "video/webm;codecs=vp8", "video/webm"].find(t => MediaRecorder.isTypeSupported(t)), chunks = [], rec = new MediaRecorder(cv.captureStream(30), type ? { mimeType: type } : {}), t0 = performance.now();
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => { const blob = new Blob(chunks, { type: rec.mimeType }); shareFile(d, blob, "square-q" + (blob.type.includes("mp4") ? ".mp4" : ".webm")); note.textContent = ""; const v = document.createElement("video"); v.src = URL.createObjectURL(blob); v.controls = true; v.playsInline = true; v.style.cssText = cv.style.cssText; cv.replaceWith(v); };
+  const loop = () => { const t = performance.now() - t0; step(Math.min(t, ms)); if (t < ms + 700 && d.p.isConnected) requestAnimationFrame(loop); else rec.stop(); }; step(0); rec.start(); loop(); }
+function shareFile(d, blob, name) { const a = el("a", "", T3("Descargar", "Download", "Baixar")); a.insertAdjacentHTML("afterbegin", icoSvg("download")); a.href = URL.createObjectURL(blob); a.download = name; d.b.insertBefore(a, d.x);
+  const f = new File([blob], name, { type: blob.type }); if (navigator.canShare && navigator.canShare({ files: [f] })) d.b.insertBefore(btnE("{share} " + T3("Compartir", "Share", "Compartilhar"), () => navigator.share({ files: [f] }).catch(() => {})), d.x); }
+function card(lines) { const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1080; const g = cv.getContext("2d"); g.fillStyle = "#11181a"; g.fillRect(0, 0, 1080, 1080); g.textAlign = "center";
+  lines.forEach((t, i) => { g.fillStyle = i ? "#e6f0ee" : "#3cc24a"; g.font = (i ? "40px" : "bold 60px") + " system-ui"; g.fillText(t, 540, 180 + i * 90, 1000); }); g.fillStyle = "#789"; g.fillText("Square-Q", 540, 1020); window.sqFrame(g, 1080, 1080);
+  const d = dlg(lines[0]); cv.style.width = "100%"; d.b.append(cv); d.end(); cv.toBlob(b => shareFile(d, b, "square-q.png")); }
+/* 2: video 3D de una solve (reutiliza la reproducción 3D) */
+function video3d(sol, info) { const host = el("div"); host.style.cssText = "position:fixed;left:-9999px;top:0;width:280px"; document.body.append(host); cubeReplay(host, sol);
+  const src = host.querySelector("canvas"), cv = document.createElement("canvas"), g = cv.getContext("2d"), total = sol.t[sol.t.length - 1], tps = (sol.m.length / (total / 1000)).toFixed(2); cv.width = 720; cv.height = 900; let on = false;
+  record(cv, total + 800, t => { if (!on) { on = true; host.querySelector("#rpP").click(); } g.fillStyle = "#11181a"; g.fillRect(0, 0, 720, 900); g.drawImage(src, 80, 130, 560, 560); g.fillStyle = "#fff"; g.textAlign = "center"; g.font = "bold 72px monospace"; g.fillText((Math.min(t, total) / 1000).toFixed(2), 360, 110); g.font = "30px system-ui"; g.fillText(`${tps} TPS · ${sol.m.length} ${T3("movimientos", "moves", "movimentos")}`, 360, 750); g.font = "22px monospace"; g.fillText(info || "", 360, 800, 680); g.fillText("Square-Q", 360, 870); if (t >= total + 800) setTimeout(() => host.remove(), 800); }, "3D"); }
+function videoForm() { const d = dlg(T3("Video 3D de tu solve (3x3)", "3D video of your solve (3x3)", "Vídeo 3D da sua solve (3x3)"), true), [a, sc] = num(T3("Mezcla", "Scramble", "Embaralhamento"), "area"), [b, so] = num(T3("Tu solución", "Your solution", "Sua solução"), "area"), [c, ti] = num(T3("Tiempo (segundos)", "Time (seconds)", "Tempo (segundos)"), "number"), msg = el("div", "meta");
+  d.b.append(a, b, c, msg); d.add("{video} " + T3("Crear video", "Create video", "Criar vídeo"), () => { const parse = x => x.replace(/\/\/.*$/gm, "").replace(/[’´]/g, "'").replace(/2'/g, "2").replace(/[()]/g, " ").trim().split(/\s+/).filter(Boolean), S = parse(sc.value), M = parse(so.value), ms = +ti.value * 1000;
+    if (!S.length || !M.length || !(ms > 0) || S.concat(M).some(m => !CUBE_MOVES[m])) { msg.textContent = T3("Revisá la mezcla, la solución y el tiempo.", "Check the scramble, solution and time.", "Confira o embaralhamento, a solução e o tempo."); return; }
+    const f = S.concat(M).reduce(cubeApply, CUBE_SOLVED); if ([0, 1, 2, 3, 4, 5].some(i => new Set(f.slice(i * 9, i * 9 + 9)).size > 1)) { msg.textContent = T3("Esa solución no resuelve esa mezcla.", "That solution doesn't solve that scramble.", "Essa solução não resolve esse embaralhamento."); return; }
+    if (!APP) d.p.remove(); video3d({ m: M, t: M.map((_, i) => (i + 1) * ms / M.length) }, sc.value.trim()); }); d.end(); }
+/* 4 y 7: resumen y antes vs. hoy */
+function recap() { const d = dlg(T3("Mi progreso", "My progress", "Meu progresso")), sel = document.createElement("select"); D.cats.forEach(c => sel.add(new Option(c.name, c.id)));
+  const now = new Date(), iso = x => new Date(x - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), [a, da] = num(T3("Antes", "Before", "Antes"), "date", iso(new Date(Date.now() - 90 * 864e5))), [b, db] = num(T3("Después", "After", "Depois"), "date", iso(now));
+  d.b.append(sel, a, b);
+  d.add(T3("Comparar", "Compare", "Comparar"), () => { const S = solvesOf(sel.value), at = v => meanOf(times(S, 0, new Date(v + "T23:59:59").getTime()).slice(-50)); card([sel.selectedOptions[0].text, `${da.value}: ${tm(at(da.value))}`, `${db.value}: ${tm(at(db.value))}`, T3("(media de las 50 solves hasta esa fecha)", "(mean of the 50 solves up to that date)", "(média das 50 solves até essa data)")]); });
+  [[T3("Resumen del mes", "Month recap", "Resumo do mês"), new Date(now.getFullYear(), now.getMonth(), 1)], [T3("Resumen del año", "Year recap", "Resumo do ano"), new Date(now.getFullYear(), 0, 1)]].forEach(([t, from]) => d.add(t, () => { const all = D.cats.map(c => ({ c, S: solvesOf(c.id).filter(s => s.date >= +from) })).filter(x => x.S.length).sort((x, y) => y.S.length - x.S.length), L = all.flatMap(x => x.S), top = all[0];
+    card([t, `${L.length} solves`, `${(L.reduce((n, s) => n + s.ms, 0) / 36e5).toFixed(1)} h`, `${new Set(L.map(s => new Date(s.date).toDateString())).size} ${T3("días de práctica", "practice days", "dias de prática")}`, top ? `${top.c.name}: PB ${tm(sqMin(times(top.S, 0, Infinity).concat(Infinity)))}` : "—"]); }));
+  d.end(); }
+function videoTools() { const ft = $("tmFt"); if (!ft) return; const row = el("div", "row x2"), lab = el("label", "meta"), ck = document.createElement("input"); ck.type = "checkbox"; ck.checked = !!R.onlyVid;
+  ck.onchange = () => { R.onlyVid = ck.checked; listPage = 0; renderList(); }; lab.append(ck, " " + T3("Solo con video", "Only with video", "Só com vídeo"));
+  let armed = false; const del = btnE("{trash} " + T3("Borrar todos los videos", "Delete all videos", "Apagar todos os vídeos"), () => { const L = Object.values(D.solves).flat().filter(s => s.video);
+    if (!L.length) return toast(T3("No hay videos guardados.", "No saved videos.", "Não há vídeos salvos."));
+    if (!armed) { armed = true; del.textContent = T3(`¿Borrar ${L.length} videos? No se puede deshacer`, `Delete ${L.length} videos? This can't be undone`, `Apagar ${L.length} vídeos? Não dá para desfazer`); return; }
+    camDb("readwrite", o => { L.forEach(s => o.delete(s.id)); }).then(() => { L.forEach(s => delete s.video); save(); renderList(); videoToolsRedo(); }); }, "small");
+  row.append(lab, del); ft.closest(".row").after(row); if (R.onlyVid) renderList(); }
+function videoToolsRedo() { extras2(); }
+/* 16, 8, 18, 22: controles en la categoría */
+function extras2() { document.querySelectorAll(".x2").forEach(e => e.remove()); const ch = $("tmChart"), c = cur; if (!ch || !c) return; videoTools(); const S = () => solvesOf(c.id);
+  const bar = el("div", "row x2"), lab = el("label", "meta"), ck = document.createElement("input"), pbBox = el("div", "x2"), cv = document.createElement("canvas"); ck.type = "checkbox"; lab.append(ck, " " + T3("Ver solo PBs", "PBs only", "Ver só PBs")); cv.width = 640; cv.height = 360; cv.style.width = "100%";
+  ck.onchange = () => { R.pbOnly = ck.checked; ch.classList.toggle("hidden", ck.checked); pbBox.innerHTML = ""; if (ck.checked) { pbBox.append(cv); const v = pbList(S()).filter(x => x < Infinity); lineDraw(cv.getContext("2d"), v, 640, 360, 1); if (!v.length) pbBox.textContent = "—"; } };
+  bar.append(lab, btnE("{video} " + T3("Video del progreso", "Progress video", "Vídeo do progresso"), () => { const v = S().map(eff).filter(x => x < Infinity); if (v.length < 2) return toast(T3("Hacen falta al menos 2 solves.", "At least 2 solves are needed.", "São necessárias 2 solves.")); const k = document.createElement("canvas"); k.width = 960; k.height = 540; record(k, 6000, t => lineDraw(k.getContext("2d"), R.pbOnly ? pbList(S()).filter(x => x < Infinity) : v, 960, 540, t / 6000), T3("Video del progreso", "Progress video", "Vídeo do progresso")); }, "small"));
+  ch.before(bar); ch.after(pbBox); ck.checked = !!R.pbOnly; ck.onchange();
+  const dist = $("tmDist"); if (dist) { const [l, i] = num(T3("Probabilidad de hacer sub-", "Chance of getting sub-", "Chance de fazer sub-"), "number", R.subX), out = el("b"); l.classList.add("x2"); i.style.width = "6em"; i.oninput = () => { R.subX = i.value; const L = S().slice(-100); out.textContent = +i.value > 0 && L.length >= 5 ? ` ${Math.round(L.filter(s => eff(s) < i.value * 1000).length / L.length * 100)}% (${T3("últimas", "last", "últimas")} ${L.length})` : ""; }; l.append(out); dist.append(l); i.oninput(); }
+  const per = $("tmPer"); if (per) { const box = el("div", "x2"), out = el("div"), now = Date.now(), iso = t => new Date(t).toISOString().slice(0, 10), f = [60, 31, 30, 0].map((n, k) => num([T3("A desde", "A from", "A de"), T3("A hasta", "A to", "A até"), T3("B desde", "B from", "B de"), T3("B hasta", "B to", "B até")][k], "date", iso(now - n * 864e5)));
+    const calc = () => { out.innerHTML = ""; ["A", "B"].forEach((n, k) => { const L = times(S(), +new Date(f[k * 2][1].value + "T00:00"), +new Date(f[k * 2 + 1][1].value + "T23:59:59")); out.append(el("div", "meta", `${n}: ${L.length} solves · ${T3("media", "mean", "média")} ${tm(meanOf(L))} · ${T3("mejor", "best", "melhor")} ${L.length ? fmt(sqMin(L)) : "—"}`)); }); };
+    box.append(el("b", "", T3("Elegir fechas", "Pick dates", "Escolher datas"))); f.forEach(([l, i]) => { i.onchange = calc; box.append(l, " "); }); box.append(out); per.append(box); calc(); } }
+/* accesos en Herramientas y en el diario */
+new MutationObserver(() => { const q = $("dQ"); if (q && !$("xRec")) { const b = btnE("{chart} " + T3("Mi progreso y resúmenes", "My progress and recaps", "Meu progresso e resumos"), recap); b.id = "xRec"; q.parentNode.before(b); }
+}).observe(document.body, { childList: true, subtree: true });
+window.sqExtraLang = () => { ["xRec", "xV3"].forEach(i => { const e = $(i); if (e) e.remove(); }); const b = $("rmCam"); if (b) { b.title = camT("Cámara", "Camera", "Câmera"); b.setAttribute("aria-label", b.title); } if (cur) { extras(); extras2(); } document.body.append(document.createComment("")); };
+const rc2 = renderCat; renderCat = function () { rc2.apply(this, arguments); extras2(); };
+/* ---- Tanda 3 ---- */
+Object.assign(ICOP, { sound: "M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11", gear: "M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2", exam: "M6 3h12v18H6zM9 8h6M9 12h6M9 16l2 2 4-4", poster: "M4 3h16v18H4zM8 7h3v3H8zM13 7h3v3h-3zM8 13h3v3H8zM13 13h3v3h-3z" });
+const jget = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+/* 33.5: colores y cara al centro en las imágenes de casos */
+const RAW = {};
+const recolor = h => { const m = jget("squareq_imgclr", {}); return h.replace(/fill="([^"]+)"/g, (a, c) => m[c] ? `fill="${m[c]}"` : a); };
+function hookImgs() { const core = window.sqCore; if (!core) return; ["cubeSvg", "sqPrev"].forEach(k => { RAW[k] = core[k]; core[k] = (...a) => { let h = RAW[k](...a); if (typeof h !== "string" || !["dojo", "learn"].includes(window.sqView)) return h;
+  return recolor(h).replace("<svg", `<svg data-sqimg="${encodeURIComponent(JSON.stringify([k, a[0], a[1]]))}"`); }; }); }
+setTimeout(hookImgs, 0);
+function viewer(info) { const [k, p, scr] = info, cubic = k === "cubeSvg", rot = [], d = dlg(T3("Imagen del caso", "Case image", "Imagem do caso")), box = el("div"), pick = el("div", "row"); box.style.textAlign = "center";
+  const raw = () => cubic ? RAW.cubeSvg(p, scr, p > 5 ? 10 : p > 3 ? 16 : 24, rot) : RAW.sqPrev(p, scr);
+  const draw = () => { box.innerHTML = recolor(raw()); const s = box.querySelector("svg"); if (s) { s.style.cssText = "width:100%;height:auto;max-height:55vh;touch-action:manipulation"; } };
+  box.onclick = e => { const r = e.target.closest("rect"); if (!cubic || !r) return; const vb = r.ownerSVGElement.viewBox.baseVal, bx = Math.floor(+r.getAttribute("x") / ((vb.width - 9) / 4 + 3)), by = Math.floor(+r.getAttribute("y") / ((vb.height - 6) / 3 + 3));
+    const q = { "1,0": ["x", 1], "1,2": ["x", 3], "0,1": ["y", 1], "2,1": ["y", 3], "3,1": ["y", 2] }[bx + "," + by]; if (q) { rot.push(q); draw(); } };
+  [...new Set([...raw().matchAll(/fill="(#[0-9a-fA-F]{3,6})"/g)].map(m => m[1]))].forEach(c => { const i = document.createElement("input"), full = c.length === 4 ? "#" + [...c.slice(1)].map(x => x + x).join("") : c; i.type = "color"; i.value = jget("squareq_imgclr", {})[c] || full; i.setAttribute("aria-label", T3("Cambiar color", "Change color", "Mudar cor") + " " + c); i.oninput = () => { const m = jget("squareq_imgclr", {}); m[c] = i.value; jset("squareq_imgclr", m); draw(); }; pick.append(i); });
+  if (cubic) d.b.append(el("div", "meta", T3("Tocá una cara para ponerla en el centro.", "Tap a face to move it to the center.", "Toque numa face para colocá-la no centro.")));
+  d.b.append(box, pick); d.add(T3("Volver a los colores y la vista originales", "Reset colors and view", "Restaurar cores e vista"), () => { jset("squareq_imgclr", {}); rot.length = 0; d.p.remove(); viewer(info); }); d.end(); draw(); }
+document.addEventListener("click", e => { const s = e.target.closest && e.target.closest("svg[data-sqimg]"); if (!s || s.getBoundingClientRect().width < 100) return; e.preventDefault(); e.stopPropagation(); viewer(JSON.parse(decodeURIComponent(s.dataset.sqimg))); }, true);
+/* 38: audio del algoritmo + ruedita */
+const rate = () => +jget("squareq_voice", 0.9);
+function speak(alg) { if (!window.speechSynthesis) return toast(T3("Este navegador no tiene voz.", "This browser has no voice.", "Este navegador não tem voz."));
+  const name = { R: T3("erre", "R", "érre"), L: T3("ele", "L", "éle"), U: T3("u", "U", "u"), D: T3("de", "D", "dê"), F: T3("efe", "F", "éfe"), B: T3("be", "B", "bê"), M: T3("eme", "M", "ême"), x: T3("equis", "X", "xis"), y: T3("ye", "Y", "ípsilon"), z: T3("zeta", "Z", "zê") };
+  const tx = alg.replace(/[()\[\]]/g, " ").trim().split(/\s+/).map(m => { const x = /^([RLUDFBMESxyzrludfb])(w?)(2?)(['’]?)$/.exec(m); if (!x) return m; const L = name[x[1]] || name[x[1].toUpperCase()] || x[1];
+    return [L, x[2] || /[rludfb]/.test(x[1]) ? T3("doble capa", "wide", "duas camadas") : "", x[3] ? T3("dos", "two", "dois") : "", x[4] ? T3("prima", "prime", "linha") : ""].filter(Boolean).join(" "); }).join(", ");
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(tx); u.lang = { en: "en-US", pt: "pt-BR" }[window.sqLangNow] || "es-AR"; u.rate = rate(); speechSynthesis.speak(u); }
+const soundBtn = get => { const b = el("button", "small x3"); b.type = "button"; b.innerHTML = icoSvg("sound").replace("margin-right:6px", "margin:0"); b.title = T3("Escuchar", "Listen", "Ouvir"); b.setAttribute("aria-label", b.title); b.onclick = e => { e.stopPropagation(); b.blur(); speak(get()); }; return b; };
+function settings() { const d = dlg(T3("Configuración", "Settings", "Configurações")), [l, i] = num(T3("Velocidad de la voz", "Voice speed", "Velocidade da voz"), "range", ""); i.min = .5; i.max = 1.6; i.step = .1; i.value = rate(); i.onchange = () => { jset("squareq_voice", +i.value); speak("R U R' U'"); }; d.b.append(l); d.end(); }
+/* 37 y 40: póster y examen */
+function learnSets() { const S = jget("squareq_learn_v2", {}), F = ((window.sqDojo && window.sqDojo.folders()) || []).filter(f => !(S.off || []).includes(f.id)).concat(S.own || []);
+  return F.map(f => { const kn = ((S.f || {})[f.id] || {}).known || {}, cases = f.cases || []; return { f, cases, known: cases.filter(c => kn[String(c.created)]) }; }).filter(x => x.cases.length); }
+const caseHtml = (f, c) => c.img ? `<img src="${esc(c.img)}" alt="" style="max-width:100%;max-height:35vh">` : (window.sqCaseImg ? window.sqCaseImg(f.cat, window.sqDojo.base(f, c)) : "");
+function pickSet(title, list, go) { const d = dlg(title); if (!list.length) d.b.append(el("div", "meta", T3("Todavía no hay casos para esto.", "There are no cases for this yet.", "Ainda não há casos para isso."))); list.forEach(x => d.add(`${x.f.name} (${x.known.length}/${x.cases.length})`, () => { d.p.remove(); go(x); })); d.end(); }
+function exam(x) { const named = x.cases.filter(c => c.name), names = [...new Set(named.map(c => c.name))]; if (names.length < 2) return toast(T3("Hacen falta al menos 2 casos con nombre.", "At least 2 named cases are needed.", "São necessários 2 casos com nome."));
+  const mix = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(v => v[1]), Q = mix(named), d = dlg(T3("Examen: ", "Exam: ", "Exame: ") + x.f.name), body = el("div"); let i = 0, ok = 0; d.b.append(body); d.end();
+  const next = () => { body.innerHTML = ""; if (i >= Q.length) { body.append(el("b", "", T3(`Nota: ${Math.round(ok / Q.length * 10)}/10 (${ok} de ${Q.length})`, `Score: ${Math.round(ok / Q.length * 10)}/10 (${ok} of ${Q.length})`, `Nota: ${Math.round(ok / Q.length * 10)}/10 (${ok} de ${Q.length})`))); return; }
+    const c = Q[i], im = el("div"), msg = el("div", "meta", `${i + 1}/${Q.length}`); im.style.textAlign = "center"; im.innerHTML = caseHtml(x.f, c).replace(/ data-sqimg="[^"]*"/, ""); body.append(msg, im); let done = false;
+    mix([c.name, ...mix(names.filter(n => n !== c.name)).slice(0, 3)]).forEach(n => { const b = btnE(n, () => { if (done) return; done = true; const good = n === c.name; if (good) ok++; msg.textContent = good ? T3("Correcto", "Correct", "Correto") : T3("Era: ", "It was: ", "Era: ") + c.name; i++; setTimeout(next, 1100); }); b.style.cssText = "display:block;width:100%;margin:4px 0"; body.append(b); }); };
+  next(); }
+async function poster(x) { const L = x.known.slice(0, 120), cols = Math.max(2, Math.ceil(Math.sqrt(L.length))), cell = 1000 / cols, cv = document.createElement("canvas"); cv.width = 1080; cv.height = Math.round(180 + Math.ceil(L.length / cols) * cell);
+  const g = cv.getContext("2d"); g.fillStyle = "#11181a"; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = "#fff"; g.textAlign = "center"; g.font = "bold 48px system-ui"; g.fillText(`${x.f.name} · ${x.known.length}/${x.cases.length}`, 540, 90, 1000); g.font = "28px system-ui"; g.fillText("Square-Q", 540, 140); window.sqFrame(g, cv.width, cv.height);
+  const load = src => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+  for (let i = 0; i < L.length; i++) { const c = L[i], X = 40 + (i % cols) * cell, Y = 180 + Math.floor(i / cols) * cell, h = c.img ? "" : caseHtml(x.f, c); const src = c.img || (h && "data:image/svg+xml;charset=utf-8," + encodeURIComponent(h.includes("xmlns") ? h : h.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"'))); const im = src && await load(src);
+    if (im) { const k = Math.min((cell - 16) / (im.width || 1), (cell - 46) / (im.height || 1)); g.drawImage(im, X + (cell - im.width * k) / 2, Y, im.width * k, im.height * k); } g.fillStyle = "#e6f0ee"; g.font = `${Math.max(12, Math.min(26, cell / 9))}px system-ui`; g.fillText(c.name || "", X + cell / 2, Y + cell - 16, cell - 8); }
+  const d = dlg(T3("Póster", "Poster", "Pôster")); cv.style.width = "100%"; d.b.append(cv); d.end(); cv.toBlob(b => b && shareFile(d, b, "square-q-poster.png")); }
+{ const st = document.createElement("style"); st.textContent = "svg[data-sqimg]{cursor:pointer}#xGear{flex:none;min-width:0;padding:8px}@media(max-width:430px){a:has(>svg+b){gap:6px!important}a>svg+b{font-size:1.05rem!important;white-space:nowrap}#xGear{padding:5px}}"; document.head.append(st); }
+/* botones */
+const addX3 = () => { const g = $("langBtn"); if (g && !$("xGear")) { const b = el("button", "x3"); b.id = "xGear"; b.type = "button"; b.innerHTML = icoSvg("gear").replace("margin-right:6px", "margin:0"); b.title = T3("Configuración", "Settings", "Configurações"); b.setAttribute("aria-label", b.title); b.onclick = settings; g.parentNode.before(b); }
+  const bl = $("bAlg"); if (bl && !bl.querySelector(".x3")) bl.append(soundBtn(() => $("vAlg").textContent));
+  document.querySelectorAll(".lr-big").forEach(a => { if (!a.nextElementSibling || !a.nextElementSibling.classList.contains("x3")) { const t = a.textContent; a.after(soundBtn(() => t)); } });
+  const v = $("viewLearn"); if (v && !$("xExam") && v.childElementCount) { const r = el("div", "row x3"); r.id = "xExam"; r.append(btnE("{exam} " + T3("Examen", "Exam", "Exame"), () => pickSet(T3("Examen", "Exam", "Exame"), learnSets(), exam)), btnE("{poster} " + T3("Póster de casos aprendidos", "Learned cases poster", "Pôster de casos aprendidos"), () => pickSet(T3("Póster", "Poster", "Pôster"), learnSets().filter(x => x.known.length), poster))); v.prepend(r); } };
+new MutationObserver(addX3).observe(document.body, { childList: true, subtree: true }); setTimeout(addX3, 0);
+/* al terminar un método, ofrece el examen */
+let full = null; const fullNow = () => learnSets().filter(x => x.known.length === x.cases.length);
+setTimeout(() => { try { full = new Set(fullNow().map(x => x.f.id)); } catch (e) {} }, 1500);
+document.addEventListener("click", () => setTimeout(() => { if (!full || window.sqView !== "learn") return; fullNow().forEach(x => { if (full.has(x.f.id)) return; full.add(x.f.id); const d = dlg(T3(`¡Terminaste ${x.f.name}!`, `You finished ${x.f.name}!`, `Você terminou ${x.f.name}!`)); d.add("{exam} " + T3("Rendir examen", "Take the exam", "Fazer o exame"), () => { d.p.remove(); exam(x); }); d.end(); }); }, 600));
+const xl = window.sqExtraLang; window.sqExtraLang = () => { document.querySelectorAll(".x3").forEach(e => e.remove()); xl(); addX3(); };
+/* ---- Tanda 4 ---- */
+const XK = "squareq_extra_v1", X = () => jget(XK, {}), Xs = fn => { const d = X(); fn(d); jset(XK, d); }, nid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const field = (ph, type, val) => { const i = document.createElement(type === "area" ? "textarea" : "input"); if (type !== "area") i.type = type || "text"; i.placeholder = ph; i.setAttribute("aria-label", ph); i.value = val == null ? "" : val; i.style.cssText = "max-width:100%;padding:8px"; return i; };
+const choose = L => { const s = document.createElement("select"); L.forEach(([v, t]) => s.add(new Option(t, v))); s.style.padding = "8px"; return s; };
+const twoTap = (label, fn) => { let a = false; const b = btnE(label, () => { if (!a) { a = true; b.textContent = T3("¿Seguro? Tocá otra vez", "Sure? Tap again", "Certeza? Toque de novo"); } else fn(); }, "small"); return b; };
+function live(title, draw, page = true) { const d = dlg(title, page), body = el("div"); body.style.cssText = "display:flex;flex-direction:column;gap:8px"; d.b.append(body); d.end(); const re = () => { body.innerHTML = ""; draw(body, re, d); }; re(); return d; }
+const shareText = (t, k) => navigator.share ? navigator.share({ text: t }).catch(() => {}) : copyTx(t, k);
+/* organizador */
+const PZ = [["333", "3x3"], ["222", "2x2"], ["444", "4x4"], ["555", "5x5"], ["666", "6x6"], ["777", "7x7"], ["pyra", "Pyraminx"], ["skewb", "Skewb"], ["minx", "Megaminx"], ["sq1", "Square-1"], ["clock", "Clock"]], pzName = p => (PZ.find(x => x[0] === p) || [p, p])[1];
+const pTime = s => { if (/^dn[fs]$/i.test(s)) return { dnf: true, ms: 0 }; const p = s.replace(",", ".").split(":").map(Number); return p.some(isNaN) ? null : { ms: Math.round(p.reduce((a, v) => a * 60 + v, 0) * 1000) }; };
+const result = (c, raw) => { const L = String(raw || "").trim().split(/\s+/).map(pTime).filter(Boolean); if (!L.length || (c.fmt === "ao5" && L.length < 5) || (c.fmt === "mo3" && L.length < 3)) return null; return c.fmt === "single" ? sqMin(L.map(eff)) : avgOf(L.slice(0, c.fmt === "ao5" ? 5 : 3), c.fmt === "ao5" ? "ao" : "mo"); };
+const showRes = v => v == null ? "—" : v === Infinity ? "DNF" : fmt(v);
+const ranking = (ev, c) => ev.people.filter(p => p.cats.includes(c.id)).map(p => ({ p, v: result(c, c.times[p.id]) })).sort((a, b) => { const k = v => v == null ? 2e15 : v === Infinity ? 1e15 : v; return k(a.v) - k(b.v); });
+const evText = ev => ev.name + "\n" + ev.cats.map(c => `\n${pzName(c.pool)} (${c.fmt})\n` + ranking(ev, c).map((r, i) => `${i + 1}. ${r.p.name}  ${showRes(r.v)}  [${c.times[r.p.id] || ""}]`).join("\n") + `\n\n${T3("Mezclas", "Scrambles", "Embaralhamentos")}:\n` + c.scr.map((s, i) => `${i + 1}) ${s}`).join("\n")).join("\n");
+const evSave = ev => Xs(d => { d.events = (d.events || []).map(e => e.id === ev.id ? ev : e); });
+function organizer() { live(T3("Organizador de eventos", "Event organizer", "Organizador de eventos"), (B, re) => { const n = field(T3("Nombre del evento", "Event name", "Nome do evento"));
+  B.append(n, btnE(T3("Crear evento", "Create event", "Criar evento"), () => { if (!n.value.trim()) return n.focus(); const ev = { id: nid(), name: n.value.trim(), people: [], cats: [] }; Xs(d => { (d.events = d.events || []).push(ev); }); eventView(ev); }, "main"));
+  (X().events || []).forEach(ev => B.append(btnE(ev.name, () => eventView(ev)))); }); }
+function eventView(ev) { live(ev.name, (B, re, d) => { const up = () => { evSave(ev); re(); };
+  B.append(el("b", "", T3("Anotados", "Competitors", "Inscritos")));
+  ev.people.forEach(p => { const row = el("div", "row"); row.append(el("b", "", p.name)); ev.cats.forEach(c => { const l = el("label", "meta"), k = document.createElement("input"); k.type = "checkbox"; k.checked = p.cats.includes(c.id); k.onchange = () => { p.cats = k.checked ? p.cats.concat(c.id) : p.cats.filter(x => x !== c.id); up(); }; l.append(k, " " + pzName(c.pool)); row.append(l); }); row.append(twoTap("×", () => { ev.people = ev.people.filter(x => x !== p); up(); })); B.append(row); });
+  const names = field(T3("Nombres, uno por línea", "Names, one per line", "Nomes, um por linha"), "area"); B.append(names, btnE(T3("Anotar", "Add", "Inscrever"), () => { names.value.split("\n").map(x => x.trim()).filter(Boolean).forEach(name => ev.people.push({ id: nid(), name, cats: ev.cats.map(c => c.id) })); up(); }));
+  const pz = choose(PZ), f = choose([["ao5", "ao5"], ["mo3", "mo3"], ["single", "single"]]), q = field(T3("Cantidad de mezclas", "Number of scrambles", "Quantidade"), "number", 5), row = el("div", "row"); q.style.width = "6em";
+  row.append(pz, f, q, btnE(T3("Agregar categoría", "Add category", "Adicionar categoria"), async () => { const p = pz.value, core = window.sqCore; await core.loadPool(p); const pool = core.getPool(p), scr = Array.from({ length: Math.max(1, Math.min(20, +q.value || 5)) }, () => pool ? String(pool[Math.floor(Math.random() * pool.length)]) : String(core.fallbackScramble(p))); const c = { id: nid(), pool: p, fmt: f.value, scr, times: {} }; ev.cats.push(c); ev.people.forEach(x => x.cats.push(c.id)); up(); })); B.append(row);
+  ev.cats.forEach(c => { B.append(el("b", "", `${pzName(c.pool)} · ${c.fmt}`)); c.scr.forEach((s, i) => B.append(el("div", "meta", `${i + 1}) ${s}`)));
+    ranking(ev, c).forEach((r, i) => { const line = el("div", "row"), t = field(T3("Tiempos separados por espacio", "Times separated by spaces", "Tempos separados por espaço"), "text", c.times[r.p.id]); t.style.flex = "1 1 140px"; t.onchange = () => { c.times[r.p.id] = t.value; up(); }; line.append(el("span", "", `${i + 1}. ${r.p.name}: ${showRes(r.v)}`), t); B.append(line); });
+    B.append(twoTap(T3("Quitar categoría", "Remove category", "Remover categoria"), () => { ev.cats = ev.cats.filter(x => x !== c); up(); })); });
+  B.append(btnE("{share} " + T3("Compartir resultados", "Share results", "Compartilhar resultados"), function () { shareText(evText(ev), this); }, "main"), twoTap(T3("Borrar evento", "Delete event", "Apagar evento"), () => { Xs(x => { x.events = x.events.filter(e => e.id !== ev.id); }); if (APP) organizer(); else d.p.remove(); })); }); }
+/* competencias: checklist y cuenta regresiva */
+const findComp = id => { for (let i = 0; i < localStorage.length; i++) { const c = (jget(localStorage.key(i), {}).comps || []).find(c => c.id === id); if (c) return c; } };
+const daysTo = s => Math.round((new Date(s + "T00:00") - new Date().setHours(0, 0, 0, 0)) / 864e5);
+function checklist(c) { live("Checklist · " + c.name, (B, re) => { const base = T3("Cubos|Lubricante|Timer y mat|Credencial / WCA ID|Comida y agua|Pasajes", "Cubes|Lube|Timer and mat|ID / WCA ID|Food and water|Tickets", "Cubos|Lubrificante|Timer e tapete|Credencial / WCA ID|Comida e água|Passagens").split("|");
+  const L = (X().lists || {})[c.id] || base.map(t => ({ t, ok: false })), up = () => { Xs(d => { (d.lists = d.lists || {})[c.id] = L; }); re(); };
+  L.forEach((it, i) => { const row = el("div", "row"), l = el("label"), k = document.createElement("input"); k.type = "checkbox"; k.checked = it.ok; k.onchange = () => { it.ok = k.checked; up(); }; l.append(k, " " + it.t); l.style.flex = "1"; row.append(l, btnE("×", () => { L.splice(i, 1); up(); }, "small")); B.append(row); });
+  const n = field(T3("Agregar a la lista", "Add to the list", "Adicionar à lista")); B.append(n, btnE(T3("Agregar", "Add", "Adicionar"), () => { if (n.value.trim()) { L.push({ t: n.value.trim(), ok: false }); up(); } })); }, false); }
+const countdown = c => { const n = daysTo(c.date); card([c.name, n > 0 ? T3(`Faltan ${n} días`, `${n} days to go`, `Faltam ${n} dias`) : T3("¡Es hoy!", "It's today!", "É hoje!"), c.date, c.place || ""]); };
+/* estante: avisos, repuestos y deseos */
+const allCubes = () => { for (let i = 0; i < localStorage.length; i++) { const c = jget(localStorage.key(i), {}).cubes; if (Array.isArray(c)) return c; } return []; };
+function shelf() { live(T3("Avisos, repuestos y deseos", "Reminders, spares and wishlist", "Lembretes, peças e desejos"), (B, re) => { const D0 = X(), rm = (key, id) => btnE("×", () => { Xs(d => { d[key] = d[key].filter(x => x.id !== id); }); re(); if (window.sqToday) window.sqToday.render(); }, "small"), add = (key, o) => { try { const d = X(); (d[key] = d[key] || []).push(Object.assign({ id: nid() }, o)); localStorage.setItem(XK, JSON.stringify(d)); re(); if (window.sqToday) window.sqToday.render(); } catch (e) { toast(T3("No hay espacio para guardar.", "Not enough storage space.", "Sem espaço para salvar.")); } };
+  const line = (text, key, id) => { const r = el("div", "row"), s = el("span", "", text); s.style.flex = "1"; r.append(s, rm(key, id)); B.append(r); return r; };
+  B.append(el("b", "", T3("Recordatorios", "Reminders", "Lembretes"))); (D0.rem || []).forEach(x => line(`${x.date} · ${x.text}`, "rem", x.id));
+  const cube = choose([["", T3("Sin cubo", "No cube", "Sem cubo")]].concat(allCubes().map(c => [c.name, c.name]))), what = field(T3("Qué hacer (ej. lubricar)", "What to do (e.g. lube)", "O que fazer (ex. lubrificar)")), when = field(T3("Fecha", "Date", "Data"), "date"), inN = field(T3("o dentro de X días", "or in X days", "ou em X dias"), "number");
+  B.append(cube, what, when, inN, btnE(T3("Crear recordatorio", "Create reminder", "Criar lembrete"), () => { const date = when.value || (inN.value && new Date(Date.now() + inN.value * 864e5 - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10)); if (date && what.value.trim()) add("rem", { date, text: (cube.value ? cube.value + ": " : "") + what.value.trim() }); }));
+  B.append(el("b", "", T3("Repuestos y lubricantes", "Spares and lubes", "Peças e lubrificantes"))); (D0.spares || []).forEach(x => line(x.text, "spares", x.id)); const sp = field(T3("Ej. Lubicle 1, 2 unidades", "E.g. Lubicle 1, 2 units", "Ex. Lubicle 1, 2 unidades")); B.append(sp, btnE(T3("Agregar", "Add", "Adicionar"), () => sp.value.trim() && add("spares", { text: sp.value.trim() })));
+  B.append(el("b", "", T3("Quiero comprar", "Wishlist", "Quero comprar"))); (D0.wish || []).forEach(x => { const r = line(x.text, "wish", x.id); if (/^https?:\/\//.test(x.url)) { const a = el("a", "", "Link"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; r.prepend(a); } if (x.img) { const im = el("img"); im.src = x.img; im.alt = x.text; im.style.cssText = "width:56px;height:56px;object-fit:cover;border-radius:6px"; r.prepend(im); } });
+  const wn = field(T3("Nombre", "Name", "Nome")), wu = field("Link", "url"), wf = field(T3("Foto", "Photo", "Foto"), "file"); wf.accept = "image/*"; B.append(wn, wu, wf, btnE(T3("Agregar a la lista", "Add to wishlist", "Adicionar à lista"), async () => { if (!wn.value.trim()) return wn.focus(); let img = ""; if (wf.files[0]) { const bm = await createImageBitmap(wf.files[0]), k = Math.min(1, 320 / Math.max(bm.width, bm.height)), cv = document.createElement("canvas"); cv.width = bm.width * k; cv.height = bm.height * k; cv.getContext("2d").drawImage(bm, 0, 0, cv.width, cv.height); img = cv.toDataURL("image/jpeg", .7); } add("wish", { text: wn.value.trim(), url: wu.value.trim(), img }); })); }, false); }
+if (window.sqToday) { window.sqToday.reg(() => (X().rem || []).filter(x => daysTo(x.date) <= 0).map(x => ({ id: "rem-" + x.id, title: x.text, sub: x.date, icon: "", go: shelf }))); setTimeout(() => window.sqToday.render(), 500); }
+/* ruleta de desafíos (con sus propios tiempos) */
+function roulette() { let cur_ = "", t0 = 0; live(T3("Ruleta de desafíos", "Challenge roulette", "Roleta de desafios"), (B, re, d) => { const L = T3("Con una mano|Sin inspección|Solo cross blanca|Con la mano no hábil|Sin mirar la última capa|Giros lentos, sin pausas|Cross en el color que menos usás|Con música fuerte", "One-handed|No inspection|White cross only|Non-dominant hand|Last layer without looking|Slow turning, no pauses|Cross on your least used color|With loud music", "Com uma mão|Sem inspeção|Só cross branca|Com a mão não dominante|Última camada sem olhar|Giros lentos, sem pausas|Cross na cor menos usada|Com música alta").split("|");
+  const out = el("b", "", cur_ || "—"), clock = el("div", "", "0.00"); out.style.fontSize = "1.4rem"; clock.style.cssText = "font:bold 2.4rem monospace;text-align:center";
+  const go = btnE(T3("Empezar / frenar", "Start / stop", "Começar / parar"), () => { if (!cur_) return; if (!t0) { t0 = performance.now(); const tick = () => { if (!t0 || !d.p.isConnected) return; clock.textContent = ((performance.now() - t0) / 1000).toFixed(2); requestAnimationFrame(tick); }; tick(); } else { const ms = performance.now() - t0; t0 = 0; Xs(x => { (x.roul = x.roul || []).unshift({ c: cur_, ms }); x.roul.length = Math.min(x.roul.length, 30); }); re(); } }, "main");
+  B.append(btnE(T3("Girar ruleta", "Spin", "Girar roleta"), () => { t0 = 0; cur_ = L[Math.floor(Math.random() * L.length)]; re(); }), out, clock, go); (X().roul || []).forEach(r => B.append(el("div", "meta", `${fmt(r.ms)} · ${r.c}`))); }); }
+/* mosaico desde una foto */
+function mosaic() { const d = dlg(T3("Mosaico de cubos", "Cube mosaic", "Mosaico de cubos"), true), file = field("", "file"), w = field(T3("Cubos de ancho", "Cubes wide", "Cubos de largura"), "number", 10), h = field(T3("Cubos de alto", "Cubes tall", "Cubos de altura"), "number", 10), cv = document.createElement("canvas"), info = el("div", "meta"), PAL = [[255, 255, 255], [254, 213, 0], [255, 88, 0], [183, 18, 52], [0, 155, 72], [0, 70, 173]]; file.accept = "image/*"; cv.style.cssText = "width:100%;max-height:55vh;object-fit:contain";
+  const make = async () => { if (!file.files[0]) return; const nx = Math.max(1, Math.min(60, +w.value || 10)), ny = Math.max(1, Math.min(60, +h.value || 10)), W = nx * 3, H = ny * 3, s = document.createElement("canvas"); s.width = W; s.height = H; const g = s.getContext("2d"), bm = await createImageBitmap(file.files[0]), k = Math.max(W / bm.width, H / bm.height); g.drawImage(bm, (W - bm.width * k) / 2, (H - bm.height * k) / 2, bm.width * k, bm.height * k);
+    const px = g.getImageData(0, 0, W, H).data, buf = Float32Array.from(px), cell = 12; cv.width = W * cell; cv.height = H * cell; const o = cv.getContext("2d");
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; let best, bd = Infinity; PAL.forEach(c => { const e = c.reduce((a, v, j) => a + (buf[i + j] - v) ** 2, 0); if (e < bd) { bd = e; best = c; } });
+      [[1, 0, 7], [-1, 1, 3], [0, 1, 5], [1, 1, 1]].forEach(([dx, dy, f]) => { if (x + dx >= 0 && x + dx < W && y + dy < H) for (let j = 0; j < 3; j++) buf[((y + dy) * W + x + dx) * 4 + j] += (buf[i + j] - best[j]) * f / 16; }); o.fillStyle = `rgb(${best})`; o.fillRect(x * cell, y * cell, cell - 1, cell - 1); }
+    o.fillStyle = "#000"; for (let i = 1; i < nx; i++) o.fillRect(i * 3 * cell - 2, 0, 3, cv.height); for (let i = 1; i < ny; i++) o.fillRect(0, i * 3 * cell - 2, cv.width, 3); info.textContent = T3(`${nx * ny} cubos (${nx} × ${ny})`, `${nx * ny} cubes (${nx} × ${ny})`, `${nx * ny} cubos (${nx} × ${ny})`); };
+  [file, w, h].forEach(i => { i.onchange = make; }); d.b.append(file, w, h, cv, info); d.add("{download} " + T3("Guardar imagen", "Save image", "Salvar imagem"), () => cv.toBlob(b => b && shareFile(d, b, "square-q-mosaico.png"))); d.end(); }
+/* glosario y notación */
+function guide() { live(T3("Glosario y notación", "Glossary and notation", "Glossário e notação"), B => { const q = field(T3("Buscar", "Search", "Buscar"), "search"), list = el("div");
+  const G = [["R L U D F B", "Girar esa cara en sentido horario, mirándola", "Turn that face clockwise, looking at it", "Girar essa face no sentido horário, olhando para ela"], ["' (prima)", "Sentido antihorario", "Counterclockwise", "Sentido anti-horário"], ["2", "Media vuelta", "Half turn", "Meia volta"], ["Rw / r", "Dos capas juntas", "Two layers together", "Duas camadas juntas"], ["M E S", "Capas del medio (M como L, E como D, S como F)", "Middle slices (M like L, E like D, S like F)", "Camadas do meio (M como L, E como D, S como F)"], ["x y z", "Rotar el cubo entero (como R, U, F)", "Rotate the whole cube (like R, U, F)", "Girar o cubo inteiro (como R, U, F)"], ["Megaminx ++ --", "Dos quintos de vuelta en cada sentido", "Two fifths of a turn each way", "Dois quintos de volta em cada sentido"], ["Square-1 (x,y) /", "Giro de arriba y abajo; / corta por la mitad", "Top and bottom turns; / slices", "Giro de cima e de baixo; / corta ao meio"], ["CFOP", "Cross, F2L, OLL y PLL", "Cross, F2L, OLL and PLL", "Cross, F2L, OLL e PLL"], ["F2L", "Dos primeras capas", "First two layers", "Duas primeiras camadas"], ["OLL", "Orientar la última capa", "Orient the last layer", "Orientar a última camada"], ["PLL", "Permutar la última capa", "Permute the last layer", "Permutar a última camada"], ["AUF", "Ajuste final de la capa de arriba", "Final top layer adjustment", "Ajuste final da camada de cima"], ["Lookahead", "Mirar las próximas piezas mientras girás", "Tracking next pieces while turning", "Olhar as próximas peças enquanto gira"], ["TPS", "Giros por segundo", "Turns per second", "Giros por segundo"], ["ao5", "Promedio de 5 sin el mejor ni el peor", "Average of 5 without best and worst", "Média de 5 sem o melhor e o pior"], ["DNF / +2", "Intento no válido / penalización de 2 s", "Invalid attempt / 2 s penalty", "Tentativa inválida / penalidade de 2 s"], ["Lockup / Pop", "El cubo se traba / salta una pieza", "Cube jams / a piece pops out", "O cubo trava / uma peça salta"]];
+  const show = () => { list.innerHTML = ""; G.filter(g => g.join(" ").toLowerCase().includes(q.value.toLowerCase())).forEach(g => { const r = el("div"); r.style.margin = "6px 0"; r.append(el("b", "", g[0]), el("div", "meta", T3(g[1], g[2], g[3]))); list.append(r); }); }; q.oninput = show; B.append(q, list); show(); }); }
+/* VS local: dos timers en el mismo celu */
+function duel() { const d = dlg(T3("Duelo local", "Local duel", "Duelo local")), wrap = el("div"); wrap.style.cssText = "display:flex;flex-direction:column;gap:8px";
+  [true, false].forEach(flip => { let t0 = 0, armed = false; const pad = el("button", "", T3("Tocá y soltá para arrancar", "Tap and release to start", "Toque e solte para começar")); pad.type = "button"; pad.style.cssText = `height:30vh;font:bold 1.8rem monospace;touch-action:none;user-select:none;white-space:normal;${flip ? "transform:rotate(180deg)" : ""}`;
+    pad.onpointerdown = e => { e.preventDefault(); if (t0) { pad.textContent = ((performance.now() - t0) / 1000).toFixed(2); t0 = 0; } else armed = true; };
+    pad.onpointerup = () => { if (!armed) return; armed = false; t0 = performance.now(); const tick = () => { if (!t0 || !d.p.isConnected) return; pad.textContent = ((performance.now() - t0) / 1000).toFixed(2); requestAnimationFrame(tick); }; tick(); }; wrap.append(pad); });
+  const scr = el("code", "", String(window.sqCore.fallbackScramble("333"))); wrap.insertBefore(scr, wrap.children[1]); d.b.append(wrap); d.add(T3("Nueva mezcla", "New scramble", "Novo embaralhamento"), () => { scr.textContent = String(window.sqCore.fallbackScramble("333")); }); d.end(); }
+/* accesos */
+const addX4 = () => {
+  if ($("kT") && !$("xShelf")) { const b = btnE("{cube} " + T3("Avisos, repuestos y deseos", "Reminders, spares and wishlist", "Lembretes, peças e desejos"), shelf, "x3"); b.id = "xShelf"; const m = $("kT").closest("#viewTools") || $("kT").parentNode.parentNode; m.prepend(b); }
+  const v = $("viewVs") || $("viewVS"); if (v && v.childElementCount && !$("xDuel")) { const b = btnE("{timer} " + T3("Duelo local (un solo celu)", "Local duel (one phone)", "Duelo local (um celular)"), duel, "x3"); b.id = "xDuel"; v.prepend(b); }
+  document.querySelectorAll("[data-cd]:not([data-x4])").forEach(b => { b.dataset.x4 = 1; const c = findComp(b.dataset.cd); if (!c || !c.date || daysTo(c.date) < 0) return; b.before(btnE("Checklist", () => checklist(c), "small x3"), btnE("{share} " + T3("Cuenta regresiva", "Countdown", "Contagem regressiva"), () => countdown(c), "small x3")); }); };
+new MutationObserver(addX4).observe(document.body, { childList: true, subtree: true }); setTimeout(addX4, 0);
+const xl4 = window.sqExtraLang; window.sqExtraLang = () => { document.querySelectorAll("[data-x4]").forEach(b => delete b.dataset.x4); xl4(); addX4(); };
+/* ---- Tanda 5: apps propias, patrones, marcos, FMC y accesos ---- */
+Object.assign(ICOP, { grid: "M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18", spin: "M12 3a9 9 0 1 0 9 9M12 3v9l6 4M16 3h5v5", book: "M4 4h7l1 2 1-2h7v15h-7l-1 2-1-2H4zM12 6v15", people: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2 20a7 7 0 0 1 14 0M17 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 4 6" });
+const APPS = [["org", "people", () => T3("Eventos", "Events", "Eventos"), () => organizer()], ["roul", "spin", () => T3("Ruleta", "Roulette", "Roleta"), () => roulette()], ["mos", "grid", () => T3("Mosaicos", "Mosaics", "Mosaicos"), () => mosaic()], ["glos", "book", () => T3("Glosario", "Glossary", "Glossário"), () => guide()], ["v3d", "video", () => T3("Video 3D", "3D video", "Vídeo 3D"), () => videoForm()], ["pat", "cube", () => T3("Patrones", "Patterns", "Padrões"), () => patterns()]];
+function closeApp() { if (!APP) return; APP.el.remove(); const v = $("viewTools"); if (v && APP.hid) v.classList.remove("hidden"); APP = null; }
+function openApp(k) { closeApp(); const a = APPS.find(x => x[0] === k), v = $("viewTools"); if (!a || !v) return;
+  const m = document.createElement("main"), back = el("a", "", "← " + T3("Herramientas", "Tools", "Ferramentas")), h = el("h2"), body = el("div"); back.href = "#tools"; back.style.color = "var(--muted)"; back.onclick = e => { e.preventDefault(); closeApp(); };
+  h.innerHTML = icoSvg(a[1]); h.style.color = "var(--accent, #1f6f5b)"; const tx = el("span", "", a[2]()); tx.style.color = getComputedStyle(document.body).color; h.append(tx); body.style.cssText = "display:flex;flex-direction:column;gap:8px";
+  m.id = "xPage"; m.className = v.className.replace("hidden", ""); m.append(back, h, body); APP = { el: m, body, key: k, hid: true }; v.classList.add("hidden"); v.after(m); a[3](); scrollTo(0, 0); }
+addEventListener("hashchange", closeApp);
+document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-go]")) closeApp(); }, true);
+const appCards = () => { const ref = document.querySelector('.tbtn[data-n="diary"]'); if (!ref || ref.parentNode.querySelector("[data-app]")) return;
+  APPS.forEach(a => { const c = ref.cloneNode(true); c.removeAttribute("data-n"); c.dataset.app = a[0]; c.classList.add("x3"); const svg = c.querySelector("svg"); if (svg) { svg.setAttribute("viewBox", "0 0 24 24"); svg.innerHTML = `<path d="${ICOP[a[1]]}"/>`; } c.querySelector("span").textContent = a[2](); c.onclick = e => { e.preventDefault(); e.stopPropagation(); openApp(a[0]); }; ref.parentNode.append(c); }); };
+/* galería de patrones: animación 3D y vista 2D */
+const PATS = [[["Damero", "Checkerboard", "Xadrez"], "R2 L2 U2 D2 F2 B2"], [["Seis puntos", "Six dots", "Seis pontos"], "U D' R L' F B' U D'"], [["Cubo en cubo", "Cube in cube", "Cubo no cubo"], "F L F U' R U F2 L2 U' L' B D' B' L2 U"], [["Cubo en cubo en cubo", "Cube in cube in cube", "Cubo no cubo no cubo"], "U' L' U' F' R2 B' R F U B2 U B' L U' F U R F'"], [["Superflip", "Superflip", "Superflip"], "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2"], [["Anaconda", "Anaconda", "Anaconda"], "L U B' U' R L' B R' F B' D R D' F'"], [["Pitón", "Python", "Píton"], "F2 R' B' U R' L F' L F' B D' R B L2"]];
+function patterns() { live(T3("Patrones", "Patterns", "Padrões"), B => { const sel = choose(PATS.map((p, i) => [i, T3(...p[0])])), host = el("div"), alg = el("code"), flat = el("div");
+  const show = () => { const a = PATS[sel.value][1], m = a.split(" "); host.innerHTML = ""; const h = el("div"); host.append(h); cubeReplay(h, { m, t: m.map((_, i) => (i + 1) * 500), fwd: true }); const sp = h.querySelector("span.meta"); if (sp) sp.textContent = T3("Velocidad", "Speed", "Velocidade"); alg.textContent = a; flat.innerHTML = window.sqCore.cubeSvg(3, a, 18); const s = flat.querySelector("svg"); if (s) s.style.cssText = "width:100%;max-width:320px;height:auto;display:block;margin:auto"; };
+  sel.onchange = show; B.append(sel, host, alg, flat); show(); }, !!APP); }
+/* marcos de las imágenes compartidas */
+window.sqFrame = (g, W, H) => { const f = jget("squareq_frame", {}); if (!f.s) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.strokeStyle = f.c || "#3cc24a"; const w = Math.round(Math.min(W, H) / 45);
+  const box = (d, lw) => { g.lineWidth = lw; g.strokeRect(d, d, W - 2 * d, H - 2 * d); };
+  if (f.s === "solid") box(w / 2, w); else if (f.s === "double") { box(w / 4, w / 2); box(w * 1.3, w / 4); } else { g.lineWidth = w; const L = w * 6; [[0, 0, 1, 1], [W, 0, -1, 1], [0, H, 1, -1], [W, H, -1, -1]].forEach(([x, y, dx, dy]) => { g.beginPath(); g.moveTo(x + dx * w / 2, y + dy * L); g.lineTo(x + dx * w / 2, y + dy * w / 2); g.lineTo(x + dx * L, y + dy * w / 2); g.stroke(); }); }
+  g.restore(); };
+/* accesos directos y ruedita */
+const TOOLS = () => [["calc", T3("Calculadora", "Calculator", "Calculadora")], ["split", "Split"], ["metro", T3("Metrónomo", "Metronome", "Metrônomo")], ["comp", T3("Competencias", "Competitions", "Competições")], ["cubes", T3("Mis cubos", "My cubes", "Meus cubos")], ["diary", T3("Diario", "Diary", "Diário")], ["goals", T3("Metas", "Goals", "Metas")]].concat(APPS.map(a => [a[0], a[2]()]));
+function openTool(k) { closeApp(); location.hash = "#tools"; let n = 0; const go = () => { const b = APPS.some(a => a[0] === k) ? $("viewTools") && !$("viewTools").classList.contains("hidden") && document.querySelector(`[data-app="${k}"]`) : document.querySelector(`.tbtn[data-n="${k}"]`); if (b) b.click(); else if (++n < 30) setTimeout(go, 100); }; setTimeout(go, 50); }
+function favRow() { const old = $("xFav"), home = $("viewHome"); if (old) old.remove(); const fav = jget("squareq_fav", []); if (!home || !fav.length) return; const r = el("div", "row"); r.id = "xFav"; r.style.margin = "8px 0"; TOOLS().filter(t => fav.includes(t[0])).forEach(t => r.append(btnE(t[1], () => openTool(t[0])))); home.prepend(r); }
+settings = function () { const d = dlg(T3("Configuración", "Settings", "Configurações")), [l, i] = num(T3("Velocidad de la voz", "Voice speed", "Velocidade da voz"), "range", ""); i.min = .5; i.max = 1.6; i.step = .1; i.value = rate(); i.onchange = () => { jset("squareq_voice", +i.value); speak("R U R' U'"); };
+  const f = jget("squareq_frame", {}), st = choose([["", T3("Sin marco", "No frame", "Sem moldura")], ["solid", T3("Marco simple", "Solid frame", "Moldura simples")], ["double", T3("Marco doble", "Double frame", "Moldura dupla")], ["corners", T3("Esquinas", "Corners", "Cantos")]]), col = field(T3("Color del marco", "Frame color", "Cor da moldura"), "color", f.c || "#3cc24a"); col.style.cssText = "width:60px;height:36px"; st.value = f.s || ""; st.onchange = col.oninput = () => jset("squareq_frame", { s: st.value, c: col.value });
+  d.b.append(l, el("b", "", T3("Marco de las imágenes", "Image frame", "Moldura das imagens")), st, col, el("b", "", T3("Accesos directos en el inicio", "Home shortcuts", "Atalhos no início")));
+  const fav = jget("squareq_fav", []); TOOLS().forEach(([k, n]) => { const lab = el("label"), c = document.createElement("input"); c.type = "checkbox"; c.checked = fav.includes(k); c.onchange = () => { const L = jget("squareq_fav", []).filter(x => x !== k); if (c.checked) L.push(k); jset("squareq_fav", L); favRow(); }; lab.append(c, " " + n); d.b.append(lab); });
+  const start = choose([["", T3("Inicio", "Home", "Início")]].concat(TOOLS())); start.value = jget("squareq_start", ""); start.onchange = () => jset("squareq_start", start.value); d.b.append(el("b", "", T3("Al abrir la app, ir a", "When the app opens, go to", "Ao abrir o app, ir para")), start); d.end(); };
+/* FMC: tus propias mezclas */
+function fmcBox() { const s = $("fmcStart"); if (!s || $("xFmc")) return; const box = el("div", "x3"); box.id = "xFmc"; const [l, i] = num(T3("Tus mezclas para FMC, una por línea (vacío = al azar)", "Your FMC scrambles, one per line (empty = random)", "Seus embaralhamentos de FMC, um por linha (vazio = aleatório)"), "area", D.fmcMine || ""); i.rows = 3; i.style.width = "100%"; i.oninput = () => { D.fmcMine = i.value; D.fmcNext = 0; save(); }; box.append(l); s.after(box); }
+const fs0 = fmcScramble; fmcScramble = function () { const o = String(D.fmcMine || "").split("\n").map(x => x.trim()).filter(Boolean); if (!o.length) return fs0(); const k = (D.fmcNext || 0) % o.length; D.fmcNext = k + 1; return o[k]; };
+new MutationObserver(() => { appCards(); fmcBox(); }).observe(document.body, { childList: true, subtree: true }); setTimeout(() => { appCards(); fmcBox(); favRow(); const k = jget("squareq_start", ""); if (k && !location.hash.replace("#", "")) openTool(k); }, 600);
+const xl5 = window.sqExtraLang; window.sqExtraLang = () => { const k = APP && APP.key; closeApp(); xl5(); setTimeout(() => { appCards(); fmcBox(); favRow(); if (k) openApp(k); }, 100); };
 function drawTagMgr() {
   const box = $("tmTagMgr"); if (!box) return; box.innerHTML = "";
   if (!D.tags.length) box.append(el("div", "meta", LG3("Todavía no creaste etiquetas.", "You haven't created any tags yet.", "Você ainda não criou etiquetas.")));
@@ -10289,7 +10678,7 @@ function drawTagMgr() {
     dot.style.background = tagColor(t); i.value = t.name; i.maxLength = 24; i.setAttribute("aria-label", LG3("Nombre de la etiqueta", "Tag name", "Nome da etiqueta")); i.style.cssText = "flex:1 1 120px;min-width:0";
     i.onchange = () => { const v = i.value.trim().slice(0, 24); if (!v || D.tags.some(x => x !== t && x.name.toLowerCase() === v.toLowerCase())) { i.value = t.name; return; } t.name = v; save(); renderCat(); };
     const d = el("button", "small", "✕"); d.type = "button"; d.title = LG3("Borrar etiqueta", "Delete tag", "Apagar etiqueta"); d.setAttribute("aria-label", d.title);
-    d.onclick = () => { if (!confirm(LG3(`¿Borrar la etiqueta «${t.name}»? Se quita de ${n} solves.`, `Delete the tag “${t.name}”? It is removed from ${n} solves.`, `Apagar a etiqueta «${t.name}»? Ela é removida de ${n} solves.`))) return; delTag(t.id); renderCat(); };
+    d.onclick = () => trashTag(t, n);
     row.append(dot, i, el("span", "meta", n + " solves"), d); box.append(row);
   });
   const row = el("div", "row"), i = document.createElement("input"), b = el("button", "small", LG3("+ Crear etiqueta", "+ Create tag", "+ Criar etiqueta"));
@@ -10374,7 +10763,7 @@ const pbTipText = (k, kind, n) => { const S = solvesOf(R.cat.id), b = bestWin(R.
 function renderRec() {
   if (!R.open) return; const id = R.cat.id, S = solvesOf(id), A = avgsOf(id), pbS = bestSolve(id);
   const f = x => x === null || x === undefined ? "—" : fmt(x), dt = x => new Date(x.date).toLocaleString();
-  const items = [["PB single", f(pbS ? eff(pbS) : null), pbS ? "PB single: " + fmt(eff(pbS)) + " · " + dt(pbS) + (pbS.comment ? "\nComentario: " + pbS.comment : "") : "", ""]];
+  const items = [["PB single", f(pbS ? eff(pbS) : null), pbS ? "PB single: " + fmt(eff(pbS)) + " · " + dt(pbS) + agoTx(S, pbS) + (pbS.comment ? "\nComentario: " + pbS.comment : "") : "", ""]];
   if (R.mode === "avg") { const k = R.kind + R.n, b = offBest(id, k, null); items.push(["Récord " + k, f(b ? b.ms : null), b ? "Récord " + k + ": " + fmt(b.ms) + " · " + new Date(b.date).toLocaleString() : "", ""]); }
   else [["mo3", 3, "mo"], ["ao5", 5, "ao"], ["ao12", 12, "ao"], ["ao50", 50, "ao"], ["ao100", 100, "ao"]].concat(S.length >= 1000 ? [["ao1000", 1000, "ao"]] : []).forEach(([k, n, kind]) => {
     const cu = S.length >= n ? avgOf(S.slice(-n), kind) : null;
@@ -10608,7 +10997,7 @@ function solHtml(s) {
 /* Animación 3D de la solve: pegatinas proyectadas en canvas; parte del estado resuelto deshaciendo la solución, así no depende de la mezcla guardada */
 function cubeReplay(host, o) {
   const G = CUBE_GEO, P = G.P, AX = G.AX, N = o.m.length, COL = { U: "#f4f4f4", R: "#d6342c", F: "#2fa84f", D: "#f2c200", L: "#f08a1c", B: "#2b63d9" };
-  let f = CUBE_SOLVED; for (let i = N - 1; i >= 0; i--) f = cubeApply(f, invMv(o.m[i]));
+  let f = CUBE_SOLVED; if (!o.fwd) for (let i = N - 1; i >= 0; i--) f = cubeApply(f, invMv(o.m[i]));
   const st = [f]; for (let i = 0; i < N; i++) st.push(cubeApply(st[i], o.m[i]));
   const LEAD = 300, end = o.t.map(x => x + LEAD), dur = o.t.map((x, i) => i ? Math.max(60, Math.min(220, (x - o.t[i - 1]) * .9)) : 220), total = end[N - 1] + 500;
   let T = 0, play = false, speed = 1, last = 0, yaw = -.6, pit = .5, drag = null;
@@ -10657,6 +11046,7 @@ function openDlg(s) {
   const draw = () => {
     w.querySelector(".tmbox").innerHTML = `<h3>${fmt(s.ms, s.plus, s.dnf)}${s.plus ? ` <small>(${fmt(s.ms)} + ${2 * s.plus}s)</small>` : ""}</h3>
     <div class="meta">${new Date(s.date).toLocaleString()}${s.manual ? " · cargado a mano" : ""}<button id="dSh" class="small" title="Compartir" aria-label="Compartir" style="padding:0 6px">📤</button>${parts.length ? ` <button id="dCp" class="small" title="Copiar mezcla" aria-label="Copiar mezcla" style="padding:0 6px">⧉</button>` : ""}</div><div class="tmscr2">${parts.length ? parts.map(esc).join("<br>") : "(sin mezcla)"}</div><div id="dPrev"></div>${solHtml(s)}
+    <div id="dVid"></div>
     <div class="row"><button id="d2">+2 (${s.plus || 0})</button><button id="dm" ${s.plus ? "" : "disabled"}>−2</button><button id="dn" aria-pressed="${!!s.dnf}">${s.dnf ? "Quitar DNF" : "DNF"}</button></div>
     <div class="row"><label>Etiqueta <select id="dTg"><option value="">${LG3("Sin etiqueta", "No tag", "Sem etiqueta")}</option>${D.tags.map(t => `<option value="${esc(t.id)}"${s.tag === t.id ? " selected" : ""}>${esc(t.name)}</option>`).join("")}</select></label><label>Cubo <select id="dCb"><option value="">${LG3("Sin cubo", "No cube", "Sem cubo")}</option>${toolsCubes().filter(q => cubeFits(q, c.id) || q.id === s.cube).map(q => `<option value="${esc(q.id)}"${s.cube === q.id ? " selected" : ""}>${esc(q.name)}</option>`).join("")}</select></label></div>
     <textarea id="dc" rows="3" placeholder="Comentario…">${esc(s.comment || "")}</textarea>
@@ -10670,7 +11060,9 @@ function openDlg(s) {
     if ($("dCp")) $("dCp").onclick = () => { const b = $("dCp"), tx = parts.join("\n"), ok = () => { b.textContent = "✓"; setTimeout(() => { if (b.isConnected) b.textContent = "⧉"; }, 1200); };
       const fb = () => { const t = document.createElement("textarea"); t.value = tx; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); ok(); } catch (e) {} t.remove(); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(ok, fb); else fb(); };
-    $("dSh").onclick = () => { if (window.sqShareTime) window.sqShareTime("Square-Q · " + c.name, fmt(s.ms, s.plus, s.dnf), new Date(s.date).toLocaleString(), "", parts.join(" "), { cat: c.name, kind: "Single", img: c.img || null, icon: c.img ? null : icon(String(c.id || "").replace(/^c_.*/, "x"), 256) }); };
+    camAttach($("dVid"), s);
+    if (s.sol && s.sol.m && s.sol.m.length) $("dVid").before(btnE("{video} " + T3("Video 3D", "3D video", "Vídeo 3D"), () => video3d(s.sol, parts.join(" "))));
+    $("dSh").onclick = () => { if (window.sqShareTime) window.sqShareTime("Square-Q · " + c.name, fmt(s.ms, s.plus, s.dnf), new Date(s.date).toLocaleString(), "", parts.join(" "), { cat: c.name, pool: compsOf(c).length === 1 ? compsOf(c)[0] : "", kind: "Single", img: c.img || null, icon: c.img ? null : icon(String(c.id || "").replace(/^c_.*/, "x"), 256) }); };
     const upd = () => { save(); recomputeAvgs(c.id); draw(); afterEdit(); };
     $("d2").onclick = () => { s.plus = (s.plus || 0) + 1; upd(); }; $("dm").onclick = () => { s.plus = Math.max(0, (s.plus || 0) - 1); upd(); };
     $("dn").onclick = () => { s.dnf = !s.dnf; upd(); };
@@ -11346,7 +11738,7 @@ function cubeFromScramble(s) {
 
 /* ---- Bluetooth: timer GAN y cubo inteligente (GAN / MoYu AI 2023) ---- */
 const BT = { kind: "", name: "", conn: null, fl: null, run: false, mv: [], lastMv: 0, pend: null, rs: 0, busy: false };
-function stkMark() { const b = $("rmStack"); if (b) b.setAttribute("aria-pressed", String(!!(SM.on || BT.kind))); }
+function stkMark() { const b = $("rmStack"); if (b) b.setAttribute("aria-pressed", String(!!(SM.on || BT.kind || (D.set && D.set.mk)))); }
 const btTr = t => t;   /* los estados se traducen solos (observador del DOM); el prompt usa sqTr */
 const btOk = () => R.open && $("tmDlg").classList.contains("hidden") && !(R.rec && !$("rmRes").classList.contains("hidden"));
 function btOff() {
@@ -11638,19 +12030,20 @@ async function exCube(env) {
 }
 const cubeOk = () => { const c = compsOf(R.cat); return c.length === 1 && c[0] === "333"; };
 const BT_ITEMS = [
-  { id: "cable", icon: "🎙", label: "Stackmat (cable)", on: () => SM.on, go: async () => { await stackOn(); } },
-  { id: "timer", icon: "⏱", label: "Stackmat con Bluetooth", on: () => BT.kind === "timer", go: btTimer },
-  { id: "cube", icon: "🧊", label: "Cubo con Bluetooth", on: () => BT.kind === "cube", go: btCube },
-  { id: "learn", icon: "🧪", label: "Otro timer Bluetooth (aprende solo)", on: () => BT.kind === "learn", go: btLearn }
+  { id: "cable", icon: "mic", label: "Stackmat (cable)", on: () => SM.on, go: async () => { await stackOn(); } },
+  { id: "timer", icon: "timer", label: "Stackmat con Bluetooth", on: () => BT.kind === "timer", go: btTimer },
+  { id: "cube", icon: "cube", label: "Cubo con Bluetooth", on: () => BT.kind === "cube", go: btCube },
+  { id: "learn", icon: "learn", label: "Otro timer Bluetooth (aprende solo)", on: () => BT.kind === "learn", go: btLearn },
+  { id: "media", icon: "headset", get label() { return LG3("Control Bluetooth del dispositivo", "Device Bluetooth control", "Controle Bluetooth do dispositivo"); }, on: () => !!(D.set && D.set.mk), go: async () => { dset().mk = true; save(); MK.last = ""; mkOn(); mkSync(); } }
 ];
 function stkMenu(open) { const m = $("rmStkMenu"); m.classList.toggle("hidden", !open); $("rmStack").setAttribute("aria-expanded", String(open)); if (open) drawStkMenu(); }
 function drawStkMenu() {
   const m = $("rmStkMenu"); m.innerHTML = "";
-  BT_ITEMS.filter(it => it.id !== "cube" || cubeOk()).forEach(it => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitem"); const lb = document.createElement("span"); lb.textContent = it.label; b.append(document.createTextNode((it.on() ? "✓ " : "") + it.icon + " "), lb); if (it.on()) b.setAttribute("aria-pressed", "true");
+  BT_ITEMS.filter(it => it.id !== "cube" || cubeOk()).forEach(it => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitem"); const lb = document.createElement("span"); lb.textContent = it.label; b.append(document.createTextNode(it.on() ? "✓ " : ""), lb); lb.insertAdjacentHTML("beforebegin", icoSvg(it.icon)); if (it.on()) b.setAttribute("aria-pressed", "true");
     b.onclick = async () => {
-      stkMenu(false); if (BT.busy) return; const was = it.on(); stackOff(); btOff(); stkSay(""); if (was) return;
-      if (it.id !== "cable" && !navigator.bluetooth) { stkSay(btTr("Bluetooth: este navegador no lo permite (usá Chrome o Edge)")); return; }
-      BT.busy = true; if (it.id !== "cable") stkSay(btTr("Bluetooth: conectando…"));
+      stkMenu(false); if (BT.busy) return; const was = it.on(); stackOff(); btOff(); if (D.set && D.set.mk) { D.set.mk = false; save(); mkOff(); } stkSay(""); if (was) { stkMark(); return; }
+      if (it.id !== "cable" && it.id !== "media" && !navigator.bluetooth) { stkSay(btTr("Bluetooth: este navegador no lo permite (usá Chrome o Edge)")); return; }
+      BT.busy = true; if (it.id !== "cable" && it.id !== "media") stkSay(btTr("Bluetooth: conectando…"));
       try { await it.go(); } catch (e) { btOff(); stkSay(it.id === "cable" ? "Stackmat: Sin encontrar" : (e && e.name === "NotFoundError" ? btTr(it.id === "timer" ? "Bluetooth: no hay ningún timer GAN para elegir (por ahora solo funcionan los GAN)" : "Bluetooth: no elegiste ningún dispositivo") : btTr("Bluetooth: no se pudo conectar"))); }
       BT.busy = false; stkMark();
     }; m.appendChild(b); });
@@ -12819,7 +13212,8 @@ if (window.sqToday) window.sqToday.render();
     var logoEl = document.querySelector(".sqbrand svg"), logoSvg = logoEl ? new XMLSerializer().serializeToString(logoEl) : "";
     if (logoSvg && logoSvg.indexOf("xmlns") < 0) logoSvg = logoSvg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
     return Promise.all([ld(logoSvg ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(logoSvg) : null), ld(o.img || svgSrc(o.icon))]).then(function (im) {
-      return shareImg(W, H, function (g) {
+      return shareImg(W, o.vertical ? 1920 : H, function (g) {
+        if (o.vertical) { g.fillStyle = "#0d1214"; g.fillRect(0, 0, W, 1920); g.translate(0, 420); }
         var bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#0d1214"); bg.addColorStop(1, "#1b2a2c"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
         var gl = g.createRadialGradient(W - 120, 80, 10, W - 120, 80, 640); gl.addColorStop(0, "rgba(60,194,74,.22)"); gl.addColorStop(1, "rgba(60,194,74,0)"); g.fillStyle = gl; g.fillRect(0, 0, W, H);
         var cols = ["#3cc24a", "#3d6fe0", "#e8c33a", "#e0572f", "#f08a1c", "#e9eef0"]; g.globalAlpha = .07;   // trama de stickers de fondo
@@ -12944,7 +13338,7 @@ if (window.sqToday) window.sqToday.render();
   function loadImg(src) { return new Promise(function (ok) { if (!src) return ok(null); var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = src; }); }
   function shareImg(w, hh, paint, name) {
     var cv = document.createElement("canvas"); cv.width = w; cv.height = hh; var g = cv.getContext("2d"); if (!g) return Promise.resolve();
-    return Promise.resolve(paint(g)).then(function () { return new Promise(function (r) { cv.toBlob(r, "image/png"); }); }).then(function (blob) { if (!blob) return; var f = new File([blob], name, { type: "image/png" });
+    return Promise.resolve(paint(g)).then(function () { if (window.sqFrame) window.sqFrame(g, w, hh); return new Promise(function (r) { cv.toBlob(r, "image/png"); }); }).then(function (blob) { if (!blob) return; var f = new File([blob], name, { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).catch(function (e) { if (e && e.name === "AbortError") return; throw e; });
       var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }).catch(function () {});
   }
