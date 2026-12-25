@@ -92,15 +92,9 @@ if(ok())loadGC(0);
   addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ip = e; });
   /* Contador de eventos (GoatCounter). Si el script de estadísticas no cargó (adblock, offline), no pasa nada. */
   window.sqCount = function (name) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (x) {} };
-  /* La app instalada (PWA) casi nunca se recarga: se cuenta una visita cada vez que vuelve a primer plano después de 30 min */
-  var lastSeen = Date.now();
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState !== "visible") return; var n = Date.now(); if (n - lastSeen > 30 * 60 * 1000) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "/reapertura", title: "reapertura" }); } catch (x) {} } lastSeen = n; });
   addEventListener("appinstalled", function () { ip = null; window.sqCount("app-instalada"); });
-  /* clicks al sponsor (logo y botón) y al botón de descargar/instalar; delegado, funciona aunque los elementos se dibujen después */
-  function track(e) {
-    var el = e.target && e.target.closest ? e.target.closest("#spLink,#spLogoA,#sqApp") : null; if (!el) return;
-    window.sqCount(el.id === "spLink" ? "click-sponsor-boton" : el.id === "spLogoA" ? "click-sponsor-logo" : "click-boton-instalar");
-  }
+  /* clicks al botón de descargar/instalar; delegado, funciona aunque se dibuje después */
+  function track(e) { if (e.target && e.target.closest && e.target.closest("#sqApp")) window.sqCount("click-boton-instalar"); }
   document.addEventListener("click", track, true); document.addEventListener("auxclick", track, true);
   /* devuelve "accepted" | "dismissed" | null (null = el navegador no ofrece instalar por ahora). Llamarla directo desde el click. */
   window.sqInstallPrompt = function () {
@@ -1190,21 +1184,21 @@ const TX = {
   es: { t: "Papelera", sub: "Todo lo que eliminás queda acá 10 días: podés restaurarlo con sus datos.", home: "← Inicio", empty: "La papelera está vacía.", restore: "Restaurar", forever: "Eliminar para siempre", sure: "¿Seguro?", clear: "Vaciar papelera", ok: "✔ Restaurado", fail: "No se pudo restaurar.", exists: "Ya existe: no hace falta restaurarlo.",
     needFolder: n => `Primero restaurá la carpeta «${n}».`, needCat: n => `Primero restaurá la categoría «${n}».`, needMethod: n => `Primero restaurá el método «${n}».`, needCase: n => `El caso ya no existe en «${n}».`,
     left: d => d <= 1 ? "se borra hoy o mañana" : `se borra en ${d} días`, ago: (m) => m < 60 ? `hace ${Math.max(1, m)} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} d`,
-    ty: { profile: "Perfil", learnHide: "Método quitado de Aprender (sigue en el entrenador)", dojoOnly: "Carpeta quitada del entrenador (sigue en Aprender)", learnFolder: "Método (solo Aprender)", folder: "Carpeta / método", cases: "Casos", caseTimes: "Tiempos de un caso", history: "Historial del entrenador", solve: "Tiempo del timer", tag: "Etiqueta del timer", cat: "Categoría del timer", splitMethod: "Método del split", toolCube: "Cubo (Herramientas)", toolComp: "Competencia", toolMetro: "Tiempos del metrónomo", toolGoal: "Objetivo", toolMeta: "Meta con fecha", splitSolves: "Tiempos del split" },
+    ty: { profile: "Perfil", learnHide: "Método quitado de Aprender (sigue en el entrenador)", dojoOnly: "Carpeta quitada del entrenador (sigue en Aprender)", learnFolder: "Método (solo Aprender)", folder: "Carpeta / método", cases: "Casos", caseTimes: "Tiempos de un caso", history: "Historial del entrenador", solve: "Tiempo del timer", tag: "Etiqueta del timer", cat: "Categoría del timer", splitMethod: "Método del split", toolCube: "Cubo (Herramientas)", toolComp: "Competencia", toolMetro: "Tiempos del metrónomo", toolGoal: "Objetivo", toolMeta: "Meta con fecha", toolEvent: "Evento", splitSolves: "Tiempos del split" },
     nn: { caso: ["caso", "casos"], tiempo: ["tiempo", "tiempos"], ronda: ["ronda", "rondas"] }, link: n => "Papelera" + (n ? ` (${n})` : "") },
   en: { t: "Trash", sub: "Everything you delete stays here for 10 days: you can restore it with its data.", home: "← Home", empty: "The trash is empty.", restore: "Restore", forever: "Delete forever", sure: "Sure?", clear: "Empty trash", ok: "✔ Restored", fail: "Could not restore it.", exists: "It already exists: no need to restore it.",
     needFolder: n => `Restore the folder “${n}” first.`, needCat: n => `Restore the category “${n}” first.`, needMethod: n => `Restore the method “${n}” first.`, needCase: n => `The case no longer exists in “${n}”.`,
     left: d => d <= 1 ? "deleted today or tomorrow" : `deleted in ${d} days`, ago: m => m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`,
-    ty: { profile: "Profile", learnHide: "Method removed from Learn (still in the trainer)", dojoOnly: "Folder removed from the trainer (still in Learn)", learnFolder: "Method (Learn only)", folder: "Folder / method", cases: "Cases", caseTimes: "A case's times", history: "Trainer history", solve: "Timer solve", tag: "Timer tag", cat: "Timer category", splitMethod: "Split method", toolCube: "Cube (Tools)", toolComp: "Competition", toolMetro: "Metronome times", toolGoal: "Goal", toolMeta: "Goal with deadline", splitSolves: "Split solves" },
+    ty: { profile: "Profile", learnHide: "Method removed from Learn (still in the trainer)", dojoOnly: "Folder removed from the trainer (still in Learn)", learnFolder: "Method (Learn only)", folder: "Folder / method", cases: "Cases", caseTimes: "A case's times", history: "Trainer history", solve: "Timer solve", tag: "Timer tag", cat: "Timer category", splitMethod: "Split method", toolCube: "Cube (Tools)", toolComp: "Competition", toolMetro: "Metronome times", toolGoal: "Goal", toolMeta: "Goal with deadline", toolEvent: "Event", splitSolves: "Split solves" },
     nn: { caso: ["case", "cases"], tiempo: ["time", "times"], ronda: ["round", "rounds"] }, link: n => "Trash" + (n ? ` (${n})` : "") },
   pt: { t: "Lixeira", sub: "Tudo o que você exclui fica aqui por 10 dias: dá para restaurar com seus dados.", home: "← Início", empty: "A lixeira está vazia.", restore: "Restaurar", forever: "Excluir para sempre", sure: "Tem certeza?", clear: "Esvaziar lixeira", ok: "✔ Restaurado", fail: "Não foi possível restaurar.", exists: "Já existe: não precisa restaurar.",
     needFolder: n => `Restaure primeiro a pasta «${n}».`, needCat: n => `Restaure primeiro a categoria «${n}».`, needMethod: n => `Restaure primeiro o método «${n}».`, needCase: n => `O caso já não existe em «${n}».`,
     left: d => d <= 1 ? "apagado hoje ou amanhã" : `apagado em ${d} dias`, ago: m => m < 60 ? `há ${Math.max(1, m)} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} d`,
-    ty: { profile: "Perfil", learnHide: "Método removido de Aprender (continua no treinador)", dojoOnly: "Pasta removida do treinador (continua em Aprender)", learnFolder: "Método (só Aprender)", folder: "Pasta / método", cases: "Casos", caseTimes: "Tempos de um caso", history: "Histórico do treinador", solve: "Tempo do timer", tag: "Etiqueta do timer", cat: "Categoria do timer", splitMethod: "Método do split", toolCube: "Cubo (Ferramentas)", toolComp: "Competição", toolMetro: "Tempos do metrônomo", toolGoal: "Meta", toolMeta: "Meta com prazo", splitSolves: "Tempos do split" },
+    ty: { profile: "Perfil", learnHide: "Método removido de Aprender (continua no treinador)", dojoOnly: "Pasta removida do treinador (continua em Aprender)", learnFolder: "Método (só Aprender)", folder: "Pasta / método", cases: "Casos", caseTimes: "Tempos de um caso", history: "Histórico do treinador", solve: "Tempo do timer", tag: "Etiqueta do timer", cat: "Categoria do timer", splitMethod: "Método do split", toolCube: "Cubo (Ferramentas)", toolComp: "Competição", toolMetro: "Tempos do metrônomo", toolGoal: "Meta", toolMeta: "Meta com prazo", toolEvent: "Evento", splitSolves: "Tempos do split" },
     nn: { caso: ["caso", "casos"], tiempo: ["tempo", "tempos"], ronda: ["rodada", "rodadas"] }, link: n => "Lixeira" + (n ? ` (${n})` : "") }
 };
 const tt = () => TX[lg()] || TX.es, pl = (k, n) => `${n} ${tt().nn[k][n === 1 ? 0 : 1]}`;
-const ICON = { profile: "👤", learnHide: "📖", dojoOnly: "📁", learnFolder: "📖", folder: "📁", cases: "🧩", caseTimes: "⏱", history: "📜", solve: "⏱", tag: "🏷", cat: "🗂", splitMethod: "✂️", splitSolves: "⏱", toolCube: "🧊", toolComp: "🏆", toolMetro: "🎼", toolGoal: "🎯", toolMeta: "🎯" };
+const ICON = { profile: "👤", learnHide: "📖", dojoOnly: "📁", learnFolder: "📖", folder: "📁", cases: "🧩", caseTimes: "⏱", history: "📜", solve: "⏱", tag: "🏷", cat: "🗂", splitMethod: "✂️", splitSolves: "⏱", toolCube: "🧊", toolComp: "🏆", toolMetro: "🎼", toolGoal: "🎯", toolMeta: "🎯", toolEvent: "👥" };
 function detail(it) {
   const n = it.n | 0, c = it.ctx || "";
   const v = { profile: [], folder: pl("caso", n), learnFolder: pl("caso", n), learnHide: pl("caso", n), dojoOnly: pl("caso", n), cases: [pl("caso", n), c], caseTimes: [pl("tiempo", n), c], history: [pl("ronda", n), c], solve: [c], tag: pl("tiempo", n), cat: pl("tiempo", n), splitMethod: pl("tiempo", n), splitSolves: [pl("tiempo", n), c] }[it.type];
@@ -10573,6 +10567,14 @@ const result = (c, raw) => { const L = String(raw || "").trim().split(/\s+/).map
 const showRes = v => v == null ? "—" : v === Infinity ? "DNF" : fmt(v);
 const ranking = (ev, c) => ev.people.filter(p => p.cats.includes(c.id)).map(p => ({ p, v: result(c, c.times[p.id]) })).sort((a, b) => { const k = v => v == null ? 2e15 : v === Infinity ? 1e15 : v; return k(a.v) - k(b.v); });
 const evText = ev => ev.name + "\n" + ev.cats.map(c => `\n${pzName(c.pool)} (${c.fmt})\n` + ranking(ev, c).map((r, i) => `${i + 1}. ${r.p.name}  ${showRes(r.v)}  [${c.times[r.p.id] || ""}]`).join("\n") + `\n\n${T3("Mezclas", "Scrambles", "Embaralhamentos")}:\n` + c.scr.map((s, i) => `${i + 1}) ${s}`).join("\n")).join("\n");
+const evBack = (ev, idx) => { const L = X().events || []; if (L.some(e => e.id === ev.id)) return false; Xs(d => { (d.events = d.events || []).splice(Math.min(idx, d.events.length), 0, ev); }); return true; };
+function evDel(ev) {
+  const L = X().events || [], idx = L.findIndex(e => e.id === ev.id); if (idx < 0) return;
+  const old = L[idx], tid = window.sqTrash.add("toolEvent", old.name, { ev: old }, { idx });
+  Xs(d => { d.events = d.events.filter(e => e.id !== old.id); });
+  toast2(T3("Evento borrado", "Event deleted", "Evento apagado"), T3("Deshacer", "Undo", "Desfazer"), () => { window.sqTrash.drop(tid); evBack(old, idx); if (APP && APP.key === "org") organizer(); });
+}
+window.sqTrash.reg("toolEvent", it => { const ev = it.data && it.data.ev; if (!ev) return { ok: false, why: "fail" }; return evBack(ev, it.idx || 0) ? { ok: true } : { ok: false, why: "exists" }; });
 const evSave = ev => Xs(d => { d.events = (d.events || []).map(e => e.id === ev.id ? ev : e); });
 function organizer() { live(T3("Organizador de eventos", "Event organizer", "Organizador de eventos"), (B, re) => { const n = field(T3("Nombre del evento", "Event name", "Nome do evento"));
   B.append(n, btnE(T3("Crear evento", "Create event", "Criar evento"), () => { if (!n.value.trim()) return n.focus(); const ev = { id: nid(), name: n.value.trim(), people: [], cats: [] }; Xs(d => { (d.events = d.events || []).push(ev); }); eventView(ev); }, "main"));
@@ -10586,7 +10588,7 @@ function eventView(ev) { live(ev.name, (B, re, d) => { const up = () => { evSave
   ev.cats.forEach(c => { B.append(el("b", "", `${pzName(c.pool)} · ${c.fmt}`)); c.scr.forEach((s, i) => B.append(el("div", "meta", `${i + 1}) ${s}`)));
     ranking(ev, c).forEach((r, i) => { const line = el("div", "row"), t = field(T3("Tiempos separados por espacio", "Times separated by spaces", "Tempos separados por espaço"), "text", c.times[r.p.id]); t.style.flex = "1 1 140px"; t.onchange = () => { c.times[r.p.id] = t.value; up(); }; line.append(el("span", "", `${i + 1}. ${r.p.name}: ${showRes(r.v)}`), t); B.append(line); });
     B.append(twoTap(T3("Quitar categoría", "Remove category", "Remover categoria"), () => { ev.cats = ev.cats.filter(x => x !== c); up(); })); });
-  B.append(btnE("{share} " + T3("Compartir resultados", "Share results", "Compartilhar resultados"), function () { shareText(evText(ev), this); }, "main"), twoTap(T3("Borrar evento", "Delete event", "Apagar evento"), () => { Xs(x => { x.events = x.events.filter(e => e.id !== ev.id); }); if (APP) organizer(); else d.p.remove(); })); }); }
+  B.append(btnE("{share} " + T3("Compartir resultados", "Share results", "Compartilhar resultados"), function () { shareText(evText(ev), this); }, "main"), twoTap(T3("Borrar evento", "Delete event", "Apagar evento"), () => { evDel(ev); if (APP) organizer(); else d.p.remove(); })); }); }
 /* competencias: checklist y cuenta regresiva */
 const findComp = id => { for (let i = 0; i < localStorage.length; i++) { const c = (jget(localStorage.key(i), {}).comps || []).find(c => c.id === id); if (c) return c; } };
 const daysTo = s => Math.round((new Date(s + "T00:00") - new Date().setHours(0, 0, 0, 0)) / 864e5);
@@ -10628,7 +10630,10 @@ function duel() { const d = dlg(T3("Duelo local", "Local duel", "Duelo local")),
   [true, false].forEach(flip => { let t0 = 0, armed = false; const pad = el("button", "", T3("Tocá y soltá para arrancar", "Tap and release to start", "Toque e solte para começar")); pad.type = "button"; pad.style.cssText = `height:30vh;font:bold 1.8rem monospace;touch-action:none;user-select:none;white-space:normal;${flip ? "transform:rotate(180deg)" : ""}`;
     pad.onpointerdown = e => { e.preventDefault(); if (t0) { pad.textContent = ((performance.now() - t0) / 1000).toFixed(2); t0 = 0; } else armed = true; };
     pad.onpointerup = () => { if (!armed) return; armed = false; t0 = performance.now(); const tick = () => { if (!t0 || !d.p.isConnected) return; pad.textContent = ((performance.now() - t0) / 1000).toFixed(2); requestAnimationFrame(tick); }; tick(); }; wrap.append(pad); });
-  const scr = el("code", "", String(window.sqCore.fallbackScramble("333"))); wrap.insertBefore(scr, wrap.children[1]); d.b.append(wrap); d.add(T3("Nueva mezcla", "New scramble", "Novo embaralhamento"), () => { scr.textContent = String(window.sqCore.fallbackScramble("333")); }); d.end(); }
+  const scr = el("code", "", String(window.sqCore.fallbackScramble("333"))), mid = el("div"); let turned = false;
+  scr.style.cssText = "display:block;text-align:center;font-size:1.05rem;padding:4px 0";
+  const turn = btnE("⇅ " + T3("Girar mezcla", "Flip scramble", "Virar embaralhamento"), () => { turned = !turned; scr.style.transform = turned ? "rotate(180deg)" : ""; turn.setAttribute("aria-pressed", String(turned)); }, "small");
+  turn.setAttribute("aria-pressed", "false"); turn.style.alignSelf = "center"; mid.style.cssText = "display:flex;flex-direction:column;gap:6px"; mid.append(scr, turn); wrap.insertBefore(mid, wrap.children[1]); d.b.append(wrap); d.add(T3("Nueva mezcla", "New scramble", "Novo embaralhamento"), () => { scr.textContent = String(window.sqCore.fallbackScramble("333")); }); d.end(); }
 /* accesos */
 const addX4 = () => {
   if ($("kT") && !$("xShelf")) { const b = btnE("{cube} " + T3("Avisos, repuestos y deseos", "Reminders, spares and wishlist", "Lembretes, peças e desejos"), shelf, "x3"); b.id = "xShelf"; const m = $("kT").closest("#viewTools") || $("kT").parentNode.parentNode; m.prepend(b); }
@@ -11655,8 +11660,20 @@ function placePrev() {
 }
 if (mqPhone.addEventListener) mqPhone.addEventListener("change", placePrev); else if (mqPhone.addListener) mqPhone.addListener(placePrev);
 placePrev();
+/* celular: cámara y stackmat van dentro de «Opciones», y lo secundario de abajo detrás de «⋯» */
+const botMore = el("button", "sqm-only", "⋯"); botMore.type = "button"; botMore.id = "rmBotMore"; botMore.setAttribute("aria-label", LG3("Más acciones", "More actions", "Mais ações")); botMore.setAttribute("aria-expanded", "false");
+$("rmNextS").parentNode.append(botMore);
+botMore.onclick = () => { botMore.blur(); const o = botMore.parentNode.classList.toggle("open"); botMore.setAttribute("aria-expanded", String(o)); botMore.setAttribute("aria-label", LG3("Más acciones", "More actions", "Mais ações")); };
+function placeTools() {
+  const tools = [$("rmStack").parentNode, $("rmCam")].filter(Boolean);
+  tools.forEach(n => { if (mqPhone.matches) $("rmMore").append(n); else $("rmMoreB").before(n); });
+}
+if (mqPhone.addEventListener) mqPhone.addEventListener("change", placeTools); else if (mqPhone.addListener) mqPhone.addListener(placeTools);
+setTimeout(placeTools, 0);
+/* tocar la imagen de la mezcla la agranda o achica (sin arrancar el timer) */
+$("rmPrev").addEventListener("click", e => { if (mqPhone.matches && !e.target.closest("button")) $("rmPrev").classList.toggle("big"); });
 const pad = $("tmRun");
-pad.addEventListener("pointerdown", e => { if (e.target.closest("button,a,input,select,textarea,.tmside,#rmRes,#rmCmtBox,.stkmenu")) { if (R.phase === "running") { e.preventDefault(); down(performance.now()); } return; } e.preventDefault(); down(performance.now()); });
+pad.addEventListener("pointerdown", e => { if (mqPhone.matches && R.phase !== "running" && e.target.closest("#rmPrev")) return; if (e.target.closest("button,a,input,select,textarea,.tmside,#rmRes,#rmCmtBox,.stkmenu")) { if (R.phase === "running") { e.preventDefault(); down(performance.now()); } return; } e.preventDefault(); down(performance.now()); });
 addEventListener("pointerup", () => { if (R.open) up(performance.now()); });
 addEventListener("keydown", e => {
   if (!R.open || e.repeat) return;
@@ -13896,6 +13913,126 @@ function show(manual){
 setTimeout(function(){show(false)},2500);
 function lnk(){var a=document.getElementById("sqPromoLnk");if(!a)return;a.textContent=FT[lang()];a.onclick=function(e){e.preventDefault();show(true)}}
 lnk();setInterval(lnk,1500);
+})();
+</script>
+<!-- ===== Vista compacta para celular (en pantallas grandes no cambia nada) ===== -->
+<style>
+.sqfold, .sqm-only { display:none; }
+@media (max-width:760px) {
+  /* general */
+  main { padding:8px 10px 32px; }
+  h1 { font-size:1.2rem; }
+  .sub { margin-bottom:10px; font-size:.85rem; }
+  .meta { font-size:.8rem; }
+  .panel, #splitScope .panel { padding:12px; margin-bottom:10px; border-radius:14px; border-width:1px; border-bottom-width:3px; }
+  button, #splitScope button { padding:7px 12px; font-size:.9rem; border-radius:11px; }
+  button.small { padding:4px 9px; font-size:.82rem; }
+  button.big { padding:10px 18px; font-size:1rem; }
+  .row { margin-top:8px; gap:6px; }
+  .sqhead { padding:8px 10px 0; gap:8px; }
+  .sqbrand svg { width:30px; height:30px; } .sqbrand b { font-size:1.15rem; }
+  .sqlang > button { padding:3px 8px; }
+  .sqlang > button#profBtn { width:34px; height:34px; }
+
+  /* botones que despliegan secciones */
+  button.sqfold { display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; margin:0 0 8px; min-height:42px; text-align:left; font-weight:600; background:var(--panel); }
+  button.sqfold::after { content:"▾"; color:var(--muted); }
+  button.sqfold[aria-expanded="true"]::after { content:"▴"; }
+  body:not(.session) button.sqfold + .sqclosed, button.sqfold + .sqclosed { display:none !important; }
+  button.sqfold:has(+ .hidden) { display:none; }
+
+  /* inicio */
+  .sqhero { margin:8px 0 10px; padding:12px; gap:10px; }
+  .sqm { width:46px; height:46px; }
+  .sqhero > div:not([class]):not([id]) { flex:1 1 calc(100% - 60px); min-width:0; }
+  .sqhero h2 { font-size:1.05rem; margin:0; } .sqhero p { font-size:.82rem; line-height:1.35; }
+  .sqstrip { display:none; }
+  .sqstreak { margin:0; padding:4px 12px; font-size:.82rem; }
+  .sqgrid { grid-template-columns:1fr 1fr; gap:8px; }
+  #viewHome .sqcard { flex-direction:row; justify-content:flex-start; text-align:left; gap:8px; padding:8px; }
+  #viewHome .sqcard .sqtile { width:42px; height:42px; flex:none; padding:3px; border-radius:10px; }
+  #viewHome .sqcard b { font-size:.85rem; line-height:1.25; min-width:0; }
+  #viewHome .sqcard span.d { display:none; }
+  .sqtrash { margin:8px 0; }
+  #trashLink { width:40px; height:40px; } #trashLink svg { width:22px; height:22px; }
+  .sqsp { margin-top:10px; padding:12px; }
+  #spLogo { width:44px; height:44px; }
+
+  /* timer: categorías y ficha */
+  .tmgrid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+  .tmtile { padding:8px 2px; gap:3px; border-radius:11px; }
+  .tmtile svg, .tmtile img { width:34px; height:34px; }
+  .tmtile span { font-size:.72rem; line-height:1.2; overflow-wrap:anywhere; }
+  .sqmin > :not(#tmAdd):not(.sqmin-b) { display:none !important; }
+  .sqmin.open > :not(.sqmin-b):not(.hidden):not(input[type=file]) { display:inline-block !important; }
+  .sqmin > .sqmin-b.sqm-only { display:inline-block; }
+  .tmstats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin:8px 0; }
+  .tmst { padding:5px 6px; border-radius:9px; } .tmst small { font-size:.65rem; } .tmst b { font-size:.95rem; }
+  .tmbig { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:8px 0; }
+  .tmbig button { padding:9px 6px; line-height:1.25; }
+  details.panel > summary { padding-top:2px; padding-bottom:2px; }
+  details.mobcol h3 { font-size:.95rem; }
+
+  /* timer corriendo */
+  .tmtop { flex-wrap:wrap; padding:5px 8px; }
+  .tmmore .stkwrap, .tmmore #rmCam { display:inline-block; }
+  .tmmid { padding:34px 8px 4px; gap:6px; }
+  .tmrbar { top:4px; left:8px; right:8px; }
+  .tmrec { font-size:.72rem; gap:10px; }
+  #rmSrc { margin:0; font-size:.68rem; line-height:1.3; }
+  #rmPrev { margin:0; cursor:zoom-in; flex:none; }
+  #rmPrev svg, #rmPrev canvas { width:auto; max-width:min(60%,230px); height:auto; max-height:14vh; }
+  #rmPrev.big { cursor:zoom-out; }
+  #rmPrev.big svg, #rmPrev.big canvas { max-width:100%; max-height:36vh; width:min(100%,420px); }
+  .tmrun.hscr #rmPrev { display:none; }
+  .tmibox { font-size:.82rem; padding:8px 10px; min-height:0; }
+  .tmbot { flex-wrap:wrap; gap:6px; padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px)); }
+  .tmbot button { min-width:44px; min-height:42px; padding:6px 12px; }
+  .tmbot #rmPrevS, .tmbot #rmNextS { font-size:0; }
+  .tmbot #rmPrevS::before { content:"◀"; font-size:1rem; }
+  .tmbot #rmNextS::before { content:"▶"; font-size:1rem; }
+  .tmbot #rmNextS { order:2; }
+  .tmbot #rmBotMore { display:inline-block; order:1; }
+  .tmbot #rm2, .tmbot #rmDnf { order:0; }
+  .tmbot #rmPrevS { order:-1; }
+  .tmbot #rmCm, .tmbot #rmAdd, .tmbot #rmDel, .tmbot #rmShare { display:none; order:3; }
+  .tmbot.open #rmCm, .tmbot.open #rmAdd:not(.hidden), .tmbot.open #rmDel, .tmbot.open #rmShare:not(.hidden) { display:inline-block; }
+
+  /* entrenador y demás imágenes */
+  .pic { max-height:150px; margin-top:6px; }
+  .autoimg { max-width:170px; }
+  #vsMain .vsprev svg { max-height:18vh; width:auto; max-width:100%; }
+  .scrwrap { padding:10px 12px; }
+  .scr { font-size:calc(1.15rem * var(--sq-alg,1)); min-height:3em; }
+  .stage { padding:14px; }
+  .mascot { width:52px; height:52px; } .mascotrow { gap:10px; margin-bottom:8px; }
+  body:not(.session) .stage { padding:16px 12px; }
+  body:not(.session) .mascot { width:72px; height:72px; }
+  body:not(.session) .actions button { font-size:1rem; padding:11px 18px; }
+  .actions { gap:8px; margin-top:12px; } .actions button { flex:1 1 130px; }
+  .peek { gap:6px; margin-top:8px; }
+  .tut .slide { min-height:0; }
+}
+</style>
+<script>
+(function () {
+  var L = { es: ["¿Cómo funciona?", "Copia de seguridad y app", "Sincronizar dispositivos", "Copia de seguridad", "Torneo semanal", "Mis tiempos y filtros", "Gráficos", "Más ▾"],
+            en: ["How does it work?", "Backup and app", "Sync devices", "Backup", "Weekly tournament", "My times and filters", "Charts", "More ▾"],
+            pt: ["Como funciona?", "Cópia de segurança e app", "Sincronizar dispositivos", "Cópia de segurança", "Torneio semanal", "Meus tempos e filtros", "Gráficos", "Mais ▾"] };
+  var made = [];
+  function $(s) { return document.querySelector(s); }
+  function up(s) { var e = $(s); return e && e.closest("section"); }
+  [[$("#tut"), 0], [up("#sqBkDown"), 1], [$("#sqSync"), 2], [up("#btnExport"), 3], [$("#tmWk"), 4], [up("#tmDays"), 5], [up("#tmChR"), 6]].forEach(function (x) {
+    var sec = x[0]; if (!sec) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "sqfold" + (sec.classList.contains("home") ? " home" : ""); b.setAttribute("aria-expanded", "false");
+    sec.classList.add("sqclosed"); sec.parentNode.insertBefore(b, sec); made.push([b, x[1]]);
+    b.onclick = function () { b.blur(); var closed = sec.classList.toggle("sqclosed"); b.setAttribute("aria-expanded", String(!closed)); };
+  });
+  var csv = $("#tmCsvAll"), more;
+  if (csv) { more = document.createElement("button"); more.type = "button"; more.className = "sqm-only sqmin-b"; more.setAttribute("aria-expanded", "false"); csv.parentNode.classList.add("sqmin"); csv.parentNode.append(more); made.push([more, 7]);
+    more.onclick = function () { more.blur(); more.setAttribute("aria-expanded", String(csv.parentNode.classList.toggle("open"))); }; }
+  function label() { var t = L[(document.documentElement.lang || "es").slice(0, 2)] || L.es; made.forEach(function (m) { if (m[0].textContent !== t[m[1]]) m[0].textContent = t[m[1]]; }); }
+  label(); new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();
 </script>
 </body>
