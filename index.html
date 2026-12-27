@@ -1854,7 +1854,7 @@ function setReveal(key, show) {
   $("reveal").classList.toggle("hidden", !Object.values(REV).some(x => x.inPanel !== false && !$(x.blk).classList.contains("hidden")));
   if (key === "anim") { const h = $("vAnim"); h.innerHTML = ""; if (show) { const c = cur ? cases()[cur.i] : null; if (!(c && window.sqReplay3D && window.sqReplay3D(h, solText(c), curCat()))) h.innerHTML = ""; } }
 }
-const AUTOPOOL = { "333": "333", "222": "222", "444": "444", "555": "555", "666": "666", "777": "777", pyra: "pyra", mega: "minx", skewb: "skewb", sq1: "sq1", clock: "clock" };
+const AUTOPOOL = { "333": "333", "222": "222", "444": "444", "555": "555", "666": "666", "777": "777", pyra: "pyra", mega: "minx", skewb: "skewb", sq1: "sq1", clock: "clock", fto: "fto" };
 const NXN = { "333": 3, "222": 2, "444": 4, "555": 5, "666": 6, "777": 7 };
 /* Pasa la mezcla del caso a la notación que entiende el dibujo del timer. Devuelve null si tiene algo que no puede dibujar bien (mejor sin imagen que una imagen falsa). */
 function imgScrFor(cat, scr) {
@@ -1873,6 +1873,7 @@ function imgScrFor(cat, scr) {
     }
     return out.join(" ");
   }
+  if (cat === "fto") return tk.every(t => /^(?:(?:BL|BR|[UDFBLR])w?|bl|br|[udfblr])'?$/.test(t)) ? tk.join(" ") : null;
   if (cat === "pyra") return tk.every(t => /^[ULRBulrb]'?$/.test(t)) ? tk.join(" ") : null;
   if (cat === "skewb") return tk.every(t => /^[ULRBFulrbf]'?$/.test(t) || /^[xyz](?:2'|2|')?$/.test(t)) ? tk.map(t => t.replace(/^([xyz])'2$/, "$12")).join(" ") : null;
   if (cat === "mega") return tk.every(t => /^(?:R\+\+|R--|D\+\+|D--|(?:U|F|R|L|BL|BR|DR|DL|DBL|DBR|B|D)(?:2'|'2|2|')?)$/.test(t)) ? tk.map(t => t.replace(/'2$/, "2'")).join(" ") : null;
@@ -9748,7 +9749,7 @@ function fallbackScramble(pool, rnd) {
   if (pool === "clock") { const mv = k => k + Math.floor(rnd() * 7) + pick(["+", "-"]); return ["UR", "DR", "DL", "UL", "U", "R", "D", "L", "ALL"].map(mv).join(" ") + " y2 " + ["U", "R", "D", "L", "ALL"].map(mv).join(" ") + ((p) => p ? " " + p : "")(["UR", "DR", "DL", "UL"].filter(() => rnd() < .5).join(" ")); }
   if (pool === "minx") { const o = []; for (let l = 0; l < 7; l++) { for (let k = 0; k < 5; k++) o.push("R" + pick(["++", "--"]), "D" + pick(["++", "--"])); o.push(pick(["U", "U'"])); } return o.join(" "); }
   const gen = (faces, len) => { const o = []; let last = ""; while (o.length < len) { const f = pick(faces); if (f === last) continue; last = f; o.push(f + pick(["", "'"])); } return o.join(" "); };
-  if (pool === "fto") return gen(["U", "D", "F", "B", "L", "R", "BL", "BR"], 28);
+  if (pool === "fto") return gen(["U", "D", "F", "B", "L", "R", "BL", "BR"], 30);
   if (pool === "kilo") return gen(["U", "F", "R", "L", "BL", "BR", "DR", "DL", "DBL", "DBR", "B", "D"], 30);
   return "";
 }
@@ -9772,11 +9773,11 @@ function stPackets(bytes) {
   return { packets: out, used: Math.max(used, bytes.length > 40 ? bytes.length - 20 : 0) };
 }
 //PURE-END
-const POOLS = { 222: "2x2", 333: "3x3", 444: "4x4", 555: "5x5", 666: "6x6", 777: "7x7", clock: "Clock", minx: "Megaminx", pyra: "Pyraminx", skewb: "Skewb", sq1: "Square-1" };
+const POOLS = { 222: "2x2", 333: "3x3", 444: "4x4", 555: "5x5", 666: "6x6", 777: "7x7", clock: "Clock", minx: "Megaminx", pyra: "Pyraminx", skewb: "Skewb", sq1: "Square-1", fto: "FTO" };
 const EVENTS = [["333", "3x3", "333"], ["222", "2x2", "222"], ["444", "4x4", "444"], ["555", "5x5", "555"], ["666", "6x6", "666"], ["777", "7x7", "777"],
   ["333bf", "3x3 a ciegas", "333"], ["333oh", "3x3 a una mano", "333"], ["clock", "Clock", "clock"], ["minx", "Megaminx", "minx"], ["pyra", "Pyraminx", "pyra"],
-  ["skewb", "Skewb", "skewb"], ["sq1", "Square-1", "sq1"], ["444bf", "4x4 a ciegas", "444"], ["555bf", "5x5 a ciegas", "555"], ["fmc", "FMC (movimientos mínimos)", "333"]];
-const EXTRA = { fto: "FTO", kilo: "Kilominx", gear: "Gear Cube", mirror: "Mirror Cube" };
+  ["skewb", "Skewb", "skewb"], ["sq1", "Square-1", "sq1"], ["fto", "FTO", "fto"], ["444bf", "4x4 a ciegas", "444"], ["555bf", "5x5 a ciegas", "555"], ["fmc", "FMC (movimientos mínimos)", "333"]];
+const EXTRA = { kilo: "Kilominx", gear: "Gear Cube", mirror: "Mirror Cube" };
 const NX = { 222: 2, 333: 3, 444: 4, 555: 5, 666: 6, 777: 7 };
 const POOLNAME = Object.assign({}, POOLS, EXTRA);
 const KEY = "squareq_timer_v1";
@@ -9856,6 +9857,10 @@ function icon(id, sz) {
   if (n) b = iso(n) + (id.endsWith("bf") ? `<rect x="24" y="33" width="23" height="13" rx="3" fill="var(--panel)" stroke-width="1.5"/><text x="35.5" y="43" text-anchor="middle" font-size="9" stroke="none" fill="currentColor" font-weight="700">BLD</text>` : id === "fmc" ? `<rect x="22" y="33" width="25" height="13" rx="3" fill="var(--panel)" stroke-width="1.5"/><text x="34.5" y="43" text-anchor="middle" font-size="9" stroke="none" fill="currentColor" font-weight="700">FMC</text>` : id.endsWith("oh") ? `<rect x="28" y="33" width="19" height="13" rx="3" fill="var(--panel)" stroke-width="1.5"/><text x="37.5" y="43" text-anchor="middle" font-size="9" stroke="none" fill="currentColor" font-weight="700">OH</text>` : "");
   else if (id === "skewb") { const Q = (...p) => `<path d="M${p.map(a => a.join(" ")).join("L")}Z" stroke-width="1.5"/>`; b = iso(1) + Q([33, 8.25], [33, 18.75], [15, 18.75], [15, 8.25]) + Q([15, 18.75], [24, 34.5], [15, 39.75], [6, 24]) + Q([33, 18.75], [42, 24], [33, 39.75], [24, 34.5]); }
   else if (id === "pyra") { const A = [24, 4], B = [44, 40], C = [4, 40]; b = `<path d="M24 4L44 40H4Z" stroke-width="2.2"/>`; [[A, B, C], [B, C, A], [C, A, B]].forEach(([V, W, X]) => [1 / 3, 2 / 3].forEach(t => { b += ln(V[0] + (W[0] - V[0]) * t, V[1] + (W[1] - V[1]) * t, V[0] + (X[0] - V[0]) * t, V[1] + (X[1] - V[1]) * t, 1); })); }
+  else if (id === "fto") {
+    const O = [24, 24], Q = [[6, 6], [42, 6], [42, 42], [6, 42]]; b = `<path d="M6 6H42V42H6ZM6 6L42 42M42 6L6 42" stroke-width="2.2"/>`;
+    Q.forEach((P1, i) => { const P2 = Q[(i + 1) % 4], T = [O, P1, P2]; [0, 1, 2].forEach(k => { const V0 = T[k], W = T[(k + 1) % 3], X = T[(k + 2) % 3]; [1 / 3, 2 / 3].forEach(t => { b += ln(V0[0] + (W[0] - V0[0]) * t, V0[1] + (W[1] - V0[1]) * t, V0[0] + (X[0] - V0[0]) * t, V0[1] + (X[1] - V0[1]) * t, .8); }); }); });
+  }
   else if (id === "minx") {
     const R0 = 8, c0 = [24, 24], V = [0, 1, 2, 3, 4].map(i => pt(c0[0], c0[1], R0, i, 0)), P = pts => `<path d="M${pts.map(p => f1(p[0]) + " " + f1(p[1])).join("L")}Z" stroke-width="1.6"/>`;
     b = P(V); for (let i = 0; i < 5; i++) { const a = V[i], d = V[(i + 1) % 5], dx = d[0] - a[0], dy = d[1] - a[1], L2 = dx * dx + dy * dy; b += P(V.map(v => { const t = ((v[0] - a[0]) * dx + (v[1] - a[1]) * dy) / L2, fx = a[0] + t * dx, fy = a[1] + t * dy; return [2 * fx - v[0], 2 * fy - v[1]]; })); }
@@ -10321,7 +10326,8 @@ function camPanel() {
   btn(camT("{flip} Girar", "{flip} Flip", "{flip} Virar"), () => { CAM.face = CAM.face === "user" ? "environment" : "user"; show(); });
   btn(camT("Apagar cámara", "Turn camera off", "Desligar câmera"), () => { camOff(); p.remove(); });
   btn(camT("Listo", "Done", "Pronto"), () => { if (CAM.vid) $("tmRun").append(CAM.vid); p.remove(); if (CAM.vid) CAM.vid.play().catch(() => {}); }, "main");
-  lab.append(inp); box.append(slot, msg, lab, row); p.append(box); ["pointerdown", "pointerup", "keydown", "keyup", "touchstart", "touchend"].forEach(n => p.addEventListener(n, e => e.stopPropagation()));
+  const chk = (key, t) => { const l = el("label", "meta"), c = document.createElement("input"); l.style.cssText = "display:flex;gap:8px;align-items:center;margin:4px 0"; c.type = "checkbox"; c.checked = !dset()[key]; c.onchange = () => { dset()[key] = c.checked ? 0 : 1; save(); }; l.append(c, el("span", null, t)); return l; };
+  lab.append(inp); box.append(slot, msg, lab, chk("camNoScr", camT("Mostrar la mezcla (texto) en el video", "Show the scramble text in the video", "Mostrar o embaralhamento (texto) no vídeo")), chk("camNoImg", camT("Mostrar la imagen de la mezcla en el video", "Show the scramble image in the video", "Mostrar a imagem do embaralhamento no vídeo")), row); p.append(box); ["pointerdown", "pointerup", "keydown", "keyup", "touchstart", "touchend"].forEach(n => p.addEventListener(n, e => e.stopPropagation()));
   $("tmRun").append(p); show();
 }
 function camScrImg() {
@@ -10335,10 +10341,10 @@ function camStop() { const j = CAM.job; if (!j) return; CAM.job = null; clearTim
 function camStart(t0) {
   camStop(); const v = CAM.vid; if (!CAM.st || !v || !v.videoWidth || !window.MediaRecorder || R.practice) return;
   const k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)), cv = document.createElement("canvas"), W = cv.width = Math.round(v.videoWidth * k), H = cv.height = Math.round(v.videoHeight * k), g = cv.getContext("2d");
-  const fs = Math.max(14, Math.round(Math.min(W, H) / 28)), img = camScrImg(), scr = String(R.scr || ""), j = CAM.job = { t0, text: "", chunks: [] };
+  const fs = Math.max(14, Math.round(Math.min(W, H) / 28)), img = dset().camNoImg ? null : camScrImg(), scr = String(R.scr || ""), noScr = !!dset().camNoScr, j = CAM.job = { t0, text: "", chunks: [] };
   g.font = fs + "px monospace"; const lines = []; scr.split("\n").forEach(part => { let l = ""; part.split(" ").forEach(w => { if (l && g.measureText(l + " " + w).width > W - fs * 2) { lines.push(l); l = w; } else l = l ? l + " " + w : w; }); lines.push(l); });
   const draw = () => { g.drawImage(v, 0, 0, W, H);
-    const bh = lines.length * fs * 1.3 + fs; g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(0, H - bh, W, bh); g.fillStyle = "#fff"; g.font = fs + "px monospace"; lines.forEach((l, i) => g.fillText(l, fs, H - bh + fs * 1.5 + i * fs * 1.3));
+    const bh = noScr ? 0 : lines.length * fs * 1.3 + fs; if (!noScr) { g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(0, H - bh, W, bh); g.fillStyle = "#fff"; g.font = fs + "px monospace"; lines.forEach((l, i) => g.fillText(l, fs, H - bh + fs * 1.5 + i * fs * 1.3)); }
     const tx = j.text || ((performance.now() - j.t0) / 1000).toFixed(2); g.font = "bold " + fs * 2 + "px monospace"; g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(0, 0, g.measureText(tx).width + fs * 2, fs * 3); g.fillStyle = "#fff"; g.fillText(tx, fs, fs * 2.2);
     if (img && (img.width && img.complete !== false)) { const iw = W * .3, ih = iw * img.height / img.width; g.fillStyle = "rgba(255,255,255,.85)"; g.fillRect(W - iw - 8, 0, iw + 8, ih + 8); g.drawImage(img, W - iw - 4, 4, iw, ih); }
     j.raf = requestAnimationFrame(draw); };
@@ -10561,7 +10567,7 @@ const twoTap = (label, fn) => { let a = false; const b = btnE(label, () => { if 
 function live(title, draw, page = true) { const d = dlg(title, page), body = el("div"); body.style.cssText = "display:flex;flex-direction:column;gap:8px"; d.b.append(body); d.end(); const re = () => { body.innerHTML = ""; draw(body, re, d); }; re(); return d; }
 const shareText = (t, k) => navigator.share ? navigator.share({ text: t }).catch(() => {}) : copyTx(t, k);
 /* organizador */
-const PZ = [["333", "3x3"], ["222", "2x2"], ["444", "4x4"], ["555", "5x5"], ["666", "6x6"], ["777", "7x7"], ["pyra", "Pyraminx"], ["skewb", "Skewb"], ["minx", "Megaminx"], ["sq1", "Square-1"], ["clock", "Clock"]], pzName = p => (PZ.find(x => x[0] === p) || [p, p])[1];
+const PZ = [["333", "3x3"], ["222", "2x2"], ["444", "4x4"], ["555", "5x5"], ["666", "6x6"], ["777", "7x7"], ["pyra", "Pyraminx"], ["skewb", "Skewb"], ["minx", "Megaminx"], ["sq1", "Square-1"], ["clock", "Clock"], ["fto", "FTO"]], pzName = p => (PZ.find(x => x[0] === p) || [p, p])[1];
 const pTime = s => { if (/^dn[fs]$/i.test(s)) return { dnf: true, ms: 0 }; const p = s.replace(",", ".").split(":").map(Number); return p.some(isNaN) ? null : { ms: Math.round(p.reduce((a, v) => a * 60 + v, 0) * 1000) }; };
 const result = (c, raw) => { const L = String(raw || "").trim().split(/\s+/).map(pTime).filter(Boolean); if (!L.length || (c.fmt === "ao5" && L.length < 5) || (c.fmt === "mo3" && L.length < 3)) return null; return c.fmt === "single" ? sqMin(L.map(eff)) : avgOf(L.slice(0, c.fmt === "ao5" ? 5 : 3), c.fmt === "ao5" ? "ao" : "mo"); };
 const showRes = v => v == null ? "—" : v === Infinity ? "DNF" : fmt(v);
@@ -11306,15 +11312,48 @@ const sqPrev = (() => {
     return wrap(o.join(""), -U * 1.9, -U * 1.9, U * 1.9, cy1 + U * 1.9);
   }
 
+  /* ---------- FTO (octaedro que gira por caras) ----------
+     Misma disposición y colores que TNoodle: cuadrado izquierdo = caras de adelante (U arriba, R derecha, F abajo, L izquierda), derecho = las de atrás (B, BL, D, BR). */
+  const FTO_F = ["U", "R", "F", "L", "B", "BL", "D", "BR"], FTO_C = ["#f4f4f4", "#d8382f", "#1ea34a", "#a35bd6", "#2f62d8", "#f08a1c", "#f2c230", "#9a9a9a"];
+  function ftoState(scr) {
+    const h = Math.SQRT1_2, side = [[[-h, h], [h, h]], [[h, h], [h, -h]], [[h, -h], [-h, -h]], [[-h, -h], [-h, h]]], half = 62, st = [], norm = [];
+    for (let f = 0; f < 8; f++) {
+      const back = f > 3, sq = side[f % 4], cx = back ? 2 * half + 12 : 0;
+      /* esquinas de la cara: a = vértice del frente (o de atrás), b y c = los dos de los costados; en 3D y en pantalla */
+      const A = [0, 0, back ? -1 : 1], B = [back ? -sq[0][0] : sq[0][0], sq[0][1], 0], C = [back ? -sq[1][0] : sq[1][0], sq[1][1], 0];
+      const out = sq[0].map((v, i) => v + sq[1][i]).map(v => v / Math.hypot(sq[0][0] + sq[1][0], sq[0][1] + sq[1][1]));
+      const a2 = [cx + out[0] * 3, -out[1] * 3], b2 = [a2[0] + sq[0][0] / h * half, a2[1] - sq[0][1] / h * half], c2 = [a2[0] + sq[1][0] / h * half, a2[1] - sq[1][1] / h * half];
+      norm.push(V.unit(V.avg([A, B, C])));
+      const at = (P, Q, R, i, j) => P.map((v, k) => v + (Q[k] - v) * i / 3 + (R[k] - v) * j / 3);
+      const add = idx => st.push({ f, c: f, p: V.avg(idx.map(([i, j]) => at(A, B, C, i, j))), q: idx.map(([i, j]) => at(a2, b2, c2, i, j)) });
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3 - i; j++) {
+        if (i + j < 2) add([[i + 1, j], [i, j + 1], [i + 1, j + 1]]);
+        add([[i, j], [i + 1, j], [i, j + 1]]);
+      }
+    }
+    const depth = 1 / Math.sqrt(3) / 3;   /* cortes: un tercio y dos tercios entre una cara y la opuesta */
+    String(scr || "").trim().split(/\s+/).filter(Boolean).forEach(t => {
+      const m = /^(BL|BR|[UDFBLR])(w?)('?)$/.exec(t) || /^(bl|br|[udfblr])()('?)$/.exec(t); if (!m) throw new Error("fto: " + t);
+      const n = norm[FTO_F.indexOf(m[1].toUpperCase())], wide = m[2] || m[1] !== m[1].toUpperCase(), lim = wide ? -depth : depth;
+      applyTurn(st, n, (m[3] ? 1 : -1) * 2 * Math.PI / 3, p => V.dot(p, n) > lim);
+    });
+    return st;
+  }
+  function fto(scr) {
+    const st = ftoState(scr), all = []; st.forEach(s => s.q.forEach(q => all.push(q)));
+    const bb = bbox(all);
+    return wrap(st.map(s => poly(s.q, FTO_C[s.c])).join(""), bb[0], bb[1], bb[2], bb[3]);
+  }
+
   /* Colores personalizables: cada color original se identifica por "puzzle#hex" y se reemplaza con lo que eligió el usuario para esa categoría */
   const PALS = { pyra: ["#1ea34a", "#d8382f", "#2f62d8", "#f2c230"], skewb: ["#f4f4f4", "#f08a1c", "#1ea34a", "#d8382f", "#2f62d8", "#f2c230"],
     minx: ["#f4f4f4", "#1ea34a", "#d8382f", "#f2c230", "#2f62d8", "#f08a1c", "#a35bd6", "#8fdc4a", "#ff8fb8", "#7fd4f0", "#9a9a9a", "#e8d9a8"],
-    sq1: ["#f2c230", "#f4f4f4", "#1ea34a", "#d8382f", "#2f62d8", "#f08a1c"], clock: ["#2c3136", "#3b3f45", "#f2f2f2", "#d8382f", "#f2c230"] };
+    sq1: ["#f2c230", "#f4f4f4", "#1ea34a", "#d8382f", "#2f62d8", "#f08a1c"], clock: ["#2c3136", "#3b3f45", "#f2f2f2", "#d8382f", "#f2c230"], fto: FTO_C };
   const tint = (pool, svg) => { const P = PALS[pool]; if (!P || !svg) return svg; const S = window.sqCubeScheme ? window.sqCubeScheme() : null;
     return svg.replace(/fill="(#[0-9a-fA-F]{6})"/g, (m, h) => { const k = h.toLowerCase(); if (!P.includes(k)) return m; const key = pool + k; return `fill="${(S && S[key]) || h}" data-c="${key}"`; }); };
-  const fn = { pyra, skewb, minx, clock, sq1 };
+  const fn = { pyra, skewb, minx, clock, sq1, fto };
   const out = (pool, scr) => { try { const f = fn[pool]; return f && scr ? tint(pool, f(String(scr))) : ""; } catch (e) { return ""; } };
-  out.solved = pool => out(pool, " "); out.PALS = PALS;
+  out.solved = pool => out(pool, " "); out.PALS = PALS; out.ftoState = ftoState;
   return out;
 })();
 
@@ -11630,7 +11669,7 @@ function openAddTime() {
 $("rmAdd").onclick = openAddTime;
 $("rmShare").onclick = () => { if (!window.sqShareTime || !R.cat) return; const c = R.cat, title = "Square-Q · " + c.name, isAvg = !$("rmRes").classList.contains("hidden"), b = $("rmResT").querySelector("b"), base = c.shadowOf || c.id, oo = { cat: c.name, img: c.img || null, icon: c.img ? null : icon(base.replace(/^c_.*/, "x"), 256) };
   const rawB = R.recMsg || R.pbMsg || "", badge = (window.sqTr ? window.sqTr(rawB) : rawB).replace(/[¡!]/g, "").trim();
-  if (isAvg && b) { const tx = b.textContent.split(":"), tm = $("rmResT").querySelector(".tmres"); oo.kind = tx[0].trim(); oo.times = true; window.sqShareTime(title, (tx[1] || "").trim().split(" ")[0], new Date().toLocaleString(), badge, tm ? tm.textContent.replace(/\s+/g, "  ").trim() : "", oo); }
+  if (isAvg && b) { const tx = b.textContent.split(":"), tm = $("rmResT").querySelector(".tmres"); oo.kind = tx[0].trim(); oo.times = true; window.sqShareTime(title, (tx.slice(1).join(":") || "").trim().split(" ")[0], new Date().toLocaleString(), badge, tm ? tm.textContent.replace(/\s+/g, "  ").trim() : "", oo); }
   else if (R.last) { oo.kind = "Single"; window.sqShareTime(title, fmt(R.last.ms, R.last.plus, R.last.dnf), new Date(R.last.date).toLocaleString(), badge, R.last.scramble || "", oo); } };
 $("rmNew").onclick = () => { delSeq++; R.sess = []; R.last = null; R.rec = null; R.pbMsg = ""; $("rmShare").classList.add("hidden"); $("rmRes").classList.add("hidden"); setTime("0.00", ""); updProg(); newScr(); $("rmMsg").textContent = ""; renderSide(); cmtSync(); };
 $("rmExit").onclick = () => closeRun(); $("rmExit2").onclick = () => closeRun();
