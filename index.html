@@ -14,37 +14,43 @@ window.sqImgShrink=function(src,max,q){return new Promise(function(ok){try{var i
 window.sqImgPass=function(items,save,max,q,minLen){max=max||480;q=q||.62;minLen=minLen||40000;var todo=(items||[]).filter(function(c){return c&&typeof c.img==="string"&&c.img.indexOf("data:image/")===0&&c.img.length>minLen});if(!todo.length)return Promise.resolve(0);var i=0,ch=0;return new Promise(function(done){(function next(){if(i>=todo.length){if(ch){try{save()}catch(e){}}return done(ch)}var c=todo[i++];window.sqImgShrink(c.img,max,q).then(function(d){if(d&&c.img&&d.length<c.img.length){c.img=d;ch++}setTimeout(next,60)})})()})};
 </script>
 <script>(function(){
-var V="2026-12-17",GC="squareqqqqq",K="sq_privacy";
+var V="2026-12-28",GC="squareqqqqq",K="sq_privacy";
 function rec(){try{var j=JSON.parse(localStorage.getItem(K)||"null");return j&&j.v===V?j:null}catch(e){return null}}
 function ok(){var j=rec();return !!(j&&j.ok!==0)}
 function put(a,l){try{localStorage.setItem(K,JSON.stringify({v:V,ok:a?1:0,t:Date.now(),l:l}))}catch(e){}try{window.dispatchEvent(new Event("sqpriv"))}catch(e){}}
 function loadGC(fresh){if(window.__sqgc)return;window.__sqgc=1;var g=document.createElement("script");g.async=true;g.setAttribute("data-goatcounter","https://"+GC+".goatcounter.com/count");g.src="https://gc.zgo.at/count.js";if(fresh)g.onload=function(){try{window.sqCount&&window.sqCount("acepto-politica")}catch(e){}};document.head.appendChild(g)}
 var P={
-es:{t:"Política de privacidad",upd:"Última actualización: 17/12/2026",sum:"Square-Q no tiene cuentas ni guarda tus datos en servidores propios. Todo lo que cargás queda en tu navegador. Si no la aceptás, las salas VS, la sincronización y el envío de reportes por mail quedan bloqueados; el resto de la página sigue funcionando.",
+es:{t:"Política de privacidad",upd:"Última actualización: 28/12/2026",sum:"Square-Q no tiene cuentas ni guarda tus datos en servidores propios. Todo lo que cargás queda en tu navegador. Si no la aceptás, las salas VS, la sincronización y el envío de reportes por mail quedan bloqueados; el resto de la página sigue funcionando.",
 s:[["Qué se guarda y dónde","Tus tiempos, categorías, algoritmos, ajustes y perfiles se guardan solo en tu navegador (almacenamiento local e IndexedDB). No los recibimos ni los vemos. Si borrás los datos del navegador se pierden: hacé copias de seguridad desde la página de inicio."],
 ["Estadísticas anónimas","Usamos GoatCounter, un servicio de estadísticas pensado para respetar la privacidad: sin cookies y sin identificarte. Mide visitas y eventos de uso (páginas vistas, país, tipo de navegador o dispositivo, tamaño de pantalla, sitio de origen). Según el propio servicio no guarda tu dirección IP. Nunca incluye tus tiempos ni tus datos de Square-Q. Solo se activa después de que aceptás."],
 ["Salas VS y sincronización entre dispositivos","Usan servidores MQTT públicos de terceros (broker.emqx.io, broker.hivemq.com, test.mosquitto.org y mqtt.eclipseprojects.io) solo como intermediarios. Lo que pasa por ellos va cifrado de punta a punta con una clave que sale del código de la sala o de la sincronización y que solo conocen los participantes: esos servidores no pueden leerlo, pero, como cualquier servidor, ven tu dirección IP y que te conectaste. La conexión no es directa entre dispositivos, así que los usuarios no ven la IP de los demás. El nombre que elegís en una sala lo ven los demás participantes. Compartí los códigos solo con tus dispositivos o personas de confianza. Al sincronizar, tus datos se copian al dispositivo que elegís y se unen con los de él; nosotros no guardamos nada."],
 ["Otros servicios que intervienen","La librería de conexión (MQTT.js) se descarga de jsDelivr cuando usás salas VS o sincronización. El proveedor donde está alojada la página puede registrar datos técnicos de acceso (como tu IP), igual que cualquier sitio web. Bluetooth y micrófono (Stackmat) los procesa tu navegador en tu dispositivo: no se graba ni se envía nada."],
+["Consulta de rankings de la WCA","Si escribís tu WCA ID y tocás «Traer mis rankings», tu navegador le envía ese ID directamente a la World Cube Association (worldcubeassociation.org) para traer tus datos públicos. Como en cualquier conexión, la WCA ve tu dirección IP. La consulta se hace solo cuando tocás el botón."],
+["Cámara y videos","Si activás la cámara del timer, se graba solo imagen (sin sonido). Los videos quedan guardados en tu dispositivo, no se suben a ningún lado y podés borrarlos cuando quieras; solo salen de ahí si vos los descargás o compartís."],
 ["Reportes de errores por mail","Si nos escribís por mail para reportar un problema, el servicio de correo nos da acceso a tu dirección de email y a los datos públicos de tu cuenta de correo (por ejemplo el nombre y la foto que tengas visibles), además de lo que escribas o adjuntes en el mensaje. Nada más que eso: no tenemos acceso a tus datos de Square-Q ni a tu cuenta. Sin aceptar esta política no se muestra el mail de contacto."],
 ["Tu control","Podés exportar, cargar o borrar todos tus datos desde la propia página. Como no tenemos tus datos, no podemos recuperarlos ni borrarlos por vos."],
 ["Menores y uso","La página no pide datos personales ni cuentas. Si sos menor de edad, usala con permiso de un adulto responsable. Se ofrece «tal cual», sin garantías; cuidar tus datos (copias de seguridad) es responsabilidad tuya."],
 ["Cambios y tu aceptación","Si esta política cambia, te la vamos a pedir de nuevo. Tu aceptación (versión y fecha) se guarda solo en tu navegador, para no volver a preguntarte."]],
 ok:"Acepto y continuar",no:"No acepto",close:"Cerrar",wd:"Retirar mi aceptación",acc:"Ya aceptaste esta política."},
-en:{t:"Privacy policy",upd:"Last updated: 2026-12-17",sum:"Square-Q has no accounts and doesn't keep your data on its own servers. Everything you enter stays in your browser. If you don't accept it, VS rooms, sync and bug reports by email stay blocked; the rest of the site keeps working.",
+en:{t:"Privacy policy",upd:"Last updated: 2026-12-28",sum:"Square-Q has no accounts and doesn't keep your data on its own servers. Everything you enter stays in your browser. If you don't accept it, VS rooms, sync and bug reports by email stay blocked; the rest of the site keeps working.",
 s:[["What is stored and where","Your times, categories, algorithms, settings and profiles are stored only in your browser (local storage and IndexedDB). We don't receive or see them. If you clear your browser data they are lost: make backups from the home page."],
 ["Anonymous statistics","We use GoatCounter, a privacy-friendly analytics service: no cookies and no identification. It measures visits and usage events (pages viewed, country, browser or device type, screen size, referring site). According to the service itself it doesn't store your IP address. It never includes your times or your Square-Q data. It only turns on after you accept."],
 ["VS rooms and device sync","They use third-party public MQTT servers (broker.emqx.io, broker.hivemq.com, test.mosquitto.org and mqtt.eclipseprojects.io) only as relays. Whatever goes through them is end-to-end encrypted with a key derived from the room or sync code, known only to the participants: those servers can't read it, but, like any server, they see your IP address and that you connected. The connection is not direct between devices, so users don't see each other's IP. The name you choose in a room is seen by the other participants. Share codes only with your own devices or people you trust. When syncing, your data is copied to the device you choose and merged with theirs; we store nothing."],
 ["Other services involved","The connection library (MQTT.js) is downloaded from jsDelivr when you use VS rooms or sync. The provider hosting the page may log technical access data (such as your IP), like any website. Bluetooth and the microphone (Stackmat) are handled by your browser on your device: nothing is recorded or sent."],
+["WCA rankings lookup","If you enter your WCA ID and press the button that fetches your rankings, your browser sends that ID directly to the World Cube Association (worldcubeassociation.org) to get your public data. As with any connection, the WCA sees your IP address. The lookup only happens when you press the button."],
+["Camera and videos","If you turn on the timer camera, only video is recorded (no sound). Videos are stored on your device, are not uploaded anywhere and you can delete them at any time; they only leave it if you download or share them."],
 ["Bug reports by email","If you email us to report a problem, your email service gives us access to your email address and the public information of your email account (for example the name and photo you have visible), plus whatever you write or attach in the message. Nothing more than that: we have no access to your Square-Q data or your account. Without accepting this policy the contact email is not shown."],
 ["Your control","You can export, load or delete all your data from the page itself. Since we don't have your data, we can't recover or delete it for you."],
 ["Minors and use","The site asks for no personal data or accounts. If you are a minor, use it with a responsible adult's permission. It is provided \"as is\", without warranties; looking after your data (backups) is your responsibility."],
 ["Changes and your acceptance","If this policy changes, we will ask you again. Your acceptance (version and date) is stored only in your browser, so we don't ask again."]],
 ok:"I accept and continue",no:"I don't accept",close:"Close",wd:"Withdraw my acceptance",acc:"You have accepted this policy."},
-pt:{t:"Política de privacidade",upd:"Última atualização: 17/12/2026",sum:"O Square-Q não tem contas nem guarda seus dados em servidores próprios. Tudo o que você insere fica no seu navegador. Se você não aceitar, as salas VS, a sincronização e o envio de relatórios por e-mail ficam bloqueados; o resto do site continua funcionando.",
+pt:{t:"Política de privacidade",upd:"Última atualização: 28/12/2026",sum:"O Square-Q não tem contas nem guarda seus dados em servidores próprios. Tudo o que você insere fica no seu navegador. Se você não aceitar, as salas VS, a sincronização e o envio de relatórios por e-mail ficam bloqueados; o resto do site continua funcionando.",
 s:[["O que é guardado e onde","Seus tempos, categorias, algoritmos, ajustes e perfis ficam só no seu navegador (armazenamento local e IndexedDB). Nós não os recebemos nem vemos. Se você apagar os dados do navegador eles se perdem: faça cópias de segurança na página inicial."],
 ["Estatísticas anônimas","Usamos o GoatCounter, um serviço de estatísticas que respeita a privacidade: sem cookies e sem identificar você. Mede visitas e eventos de uso (páginas vistas, país, tipo de navegador ou dispositivo, tamanho da tela, site de origem). Segundo o próprio serviço, não guarda seu endereço IP. Nunca inclui seus tempos nem seus dados do Square-Q. Só é ativado depois que você aceita."],
 ["Salas VS e sincronização entre dispositivos","Usam servidores MQTT públicos de terceiros (broker.emqx.io, broker.hivemq.com, test.mosquitto.org e mqtt.eclipseprojects.io) apenas como intermediários. O que passa por eles vai criptografado de ponta a ponta com uma chave derivada do código da sala ou da sincronização, que só os participantes conhecem: esses servidores não conseguem ler, mas, como qualquer servidor, veem seu endereço IP e que você se conectou. A conexão não é direta entre dispositivos, então os usuários não veem o IP uns dos outros. O nome que você escolhe em uma sala é visto pelos outros participantes. Compartilhe códigos só com seus dispositivos ou pessoas de confiança. Ao sincronizar, seus dados são copiados para o dispositivo que você escolher e unidos aos dele; nós não guardamos nada."],
 ["Outros serviços envolvidos","A biblioteca de conexão (MQTT.js) é baixada do jsDelivr quando você usa salas VS ou sincronização. O provedor onde o site está hospedado pode registrar dados técnicos de acesso (como seu IP), como qualquer site. Bluetooth e microfone (Stackmat) são processados pelo seu navegador no seu dispositivo: nada é gravado nem enviado."],
+["Consulta de rankings da WCA","Se você digitar seu WCA ID e tocar no botão para buscar seus rankings, seu navegador envia esse ID diretamente à World Cube Association (worldcubeassociation.org) para obter seus dados públicos. Como em qualquer conexão, a WCA vê seu endereço IP. A consulta só é feita quando você toca no botão."],
+["Câmera e vídeos","Se você ativar a câmera do timer, grava-se apenas imagem (sem som). Os vídeos ficam no seu dispositivo, não são enviados a lugar nenhum e você pode apagá-los quando quiser; só saem dali se você os baixar ou compartilhar."],
 ["Relatórios de erros por e-mail","Se você nos escrever por e-mail para relatar um problema, o serviço de e-mail nos dá acesso ao seu endereço de e-mail e às informações públicas da sua conta de e-mail (por exemplo o nome e a foto que estiverem visíveis), além do que você escrever ou anexar na mensagem. Nada além disso: não temos acesso aos seus dados do Square-Q nem à sua conta. Sem aceitar esta política o e-mail de contato não é mostrado."],
 ["Seu controle","Você pode exportar, carregar ou apagar todos os seus dados no próprio site. Como não temos seus dados, não podemos recuperá-los nem apagá-los por você."],
 ["Menores e uso","O site não pede dados pessoais nem contas. Se você é menor de idade, use com permissão de um adulto responsável. É oferecido «como está», sem garantias; cuidar dos seus dados (cópias de segurança) é responsabilidade sua."],
@@ -614,6 +620,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
   .tmsidelist{display:flex;flex-direction:column;gap:4px}.tmsidelist button{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;font-variant-numeric:tabular-nums}
   #rmPrev{max-height:none;margin:0;padding:0;align-self:stretch;display:flex;justify-content:center}
   #rmCmtBox{padding:0 12px 6px}#rmCmtBox textarea{width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:64px}
+  #tmCat details.panel:not(.mobcol)>summary{cursor:pointer;list-style:none}#tmCat details.panel:not(.mobcol)>summary::-webkit-details-marker{display:none}#tmCat details.panel:not(.mobcol)>summary::after{content:" ▾";float:right;color:var(--muted)}#tmCat details.panel:not(.mobcol)[open]>summary::after{content:" ▴"}
   .mobcol>summary{cursor:pointer;list-style:none}.mobcol>summary::-webkit-details-marker{display:none}.mobcol>summary h3{display:inline}
   @media(min-width:761px){.mobcol>summary{pointer-events:none;cursor:default}}
   @media(max-width:760px){
@@ -1031,6 +1038,8 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
       <div class="row"><button class="main" id="tmSaveCat">Crear</button><button id="tmCancel">Cancelar</button></div>
     </section>
     <section class="panel" id="tmWk" style="margin-top:14px"></section>
+    <button type="button" id="tmSetB" style="width:100%;margin-top:10px">⚙ Ajustes del timer</button>
+    <div id="tmSet" class="tmov hidden"><style>#tmSetBox input[type=checkbox],#tmSetBox input[type=radio]{width:auto;margin:0 8px 0 0;vertical-align:middle}#tmSetBox select{max-width:100%}</style><div class="tmbox" id="tmSetBox" role="dialog" aria-modal="true" aria-labelledby="tmSetT"><h3 id="tmSetT" style="margin:0">Ajustes del timer</h3><div class="meta">Valen para todas las categorías.</div><div id="tmSetX"></div><fieldset class="tmdisp"><legend class="meta">Mientras resolvés (elegí una opción)</legend><label><input type="radio" name="tmDisp" value="full"> Ocultar todo menos el tiempo</label><label><input type="radio" name="tmDisp" value="sec"> Ocultar todo y mostrar solo los segundos</label><label><input type="radio" name="tmDisp" value="hide"> Ocultar todo y mostrar solo «Resolviendo…»</label><label><input type="radio" name="tmDisp" value="show"> No ocultar nada</label></fieldset><div class="row" style="margin-top:8px"><label><input type="checkbox" id="tmNc"> Mostrar un cuadradito con el color de cross (neutral) junto a la mezcla</label></div><div class="row" style="margin-top:8px"><label>Inspección <select id="tmInspLen"><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option><option value="30">30 s</option></select></label></div><div style="margin-top:8px"><div class="meta">Pitidos durante la inspección (segundo en que suenan)</div><div class="row" id="tmBeeps" style="margin-top:4px;gap:6px"></div><div class="row" style="margin-top:6px"><input id="tmBeepN" type="number" min="1" max="59" placeholder="8" style="width:80px"><button class="small" id="tmBeepAdd">Agregar pitido</button></div></div><button type="button" class="main" id="tmSetOk" style="margin-top:10px">Listo</button></div></div>
   </div>
   <div id="tmCat" class="hidden">
     <a href="#timer" data-go="timer" class="fmckeep" style="font-size:.9rem;color:var(--muted)">← Categorías</a>
@@ -1065,7 +1074,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
       <div class="row" style="margin-top:8px"><button class="small hidden" id="tmClrRst">Restaurar colores</button></div>
     </details>
     <div id="tmPend"></div>
-    <details class="panel" id="tmCfg"><summary>Ajustes del timer</summary><fieldset class="tmdisp"><legend class="meta">Mientras resolvés (elegí una opción)</legend><label><input type="radio" name="tmDisp" value="full"> Ocultar todo menos el tiempo</label><label><input type="radio" name="tmDisp" value="sec"> Ocultar todo y mostrar solo los segundos</label><label><input type="radio" name="tmDisp" value="hide"> Ocultar todo y mostrar solo «Resolviendo…»</label><label><input type="radio" name="tmDisp" value="show"> No ocultar nada</label></fieldset><div class="row" style="margin-top:8px"><label><input type="checkbox" id="tmNc"> Mostrar un cuadradito con el color de cross (neutral) junto a la mezcla</label></div><div style="margin-top:10px"><div class="meta"><b>Etiquetas</b> · las creás vos; elegí la activa dentro del timer</div><div id="tmTagMgr"></div></div><div class="row" style="margin-top:8px"><label>Inspección <select id="tmInspLen"><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option><option value="30">30 s</option></select></label></div><div style="margin-top:8px"><div class="meta">Pitidos durante la inspección (segundo en que suenan)</div><div class="row" id="tmBeeps" style="margin-top:4px;gap:6px"></div><div class="row" style="margin-top:6px"><input id="tmBeepN" type="number" min="1" max="59" placeholder="8" style="width:80px"><button class="small" id="tmBeepAdd">Agregar pitido</button></div></div></details>
+    <details class="panel" id="tmCfg"><summary>Etiquetas, descanso y mis mezclas</summary><div style="margin-top:10px"><div class="meta"><b>Etiquetas</b> · las creás vos; elegí la activa dentro del timer</div><div id="tmTagMgr"></div></div></details>
     <section class="panel hidden" id="tmOtherBox">
       <div class="row"><button class="small" data-preset="mo,3">mo3</button><button class="small" data-preset="ao,12">ao12</button><button class="small" data-preset="ao,50">ao50</button><button class="small" data-preset="ao,100">ao100</button></div>
       <div class="row" style="margin-top:8px"><select id="tmKind"><option value="ao">ao (sin mejor ni peor)</option><option value="mo">mo (media de todos)</option></select> <input id="tmN" type="number" min="2" max="1000" value="42" style="width:90px"><button class="main" id="tmGo">Empezar</button></div>
@@ -10422,10 +10431,22 @@ function extras() { ["xCfg", "xBld"].forEach(i => { const e = $(i); if (e) e.rem
   ri.type = "number"; ri.min = "0"; ri.inputMode = "numeric"; ri.value = dset().restN || 0; ri.style.cssText = "width:6em;margin-left:8px;padding:6px"; ri.onchange = () => { dset().restN = Math.max(0, parseInt(ri.value) || 0); save(); }; rl.append(ri);
   const ta = document.createElement("textarea"), b = el("button", "main", "{play} " + T3("Abrir timer con mi lista", "Open timer with my list", "Abrir timer com minha lista")); ta.rows = 4; ta.style.width = "100%"; ta.value = dset().myList || "";
   ta.placeholder = T3("Tus mezclas, una por línea", "Your scrambles, one per line", "Suas mezclas, uma por linha"); ta.oninput = () => { dset().myList = ta.value; save(); }; icz(b); b.type = "button"; b.onclick = () => { const L = ta.value.split("\n").map(x => x.trim()).filter(Boolean); if (L.length) runList(c, L); else ta.focus(); };
-  const il = el("label", "meta", T3("Cómo empieza la inspección ", "How inspection starts ", "Como começa a inspeção ")), is = choose([["cst", T3("Espacio o toque (como csTimer)", "Space or tap (like csTimer)", "Espaço ou toque (como csTimer)")], ["btn", T3("Tocando el cuadro de inspección (recomendado para Stackmat)", "Tapping the inspection box (recommended for Stackmat)", "Tocando o quadro de inspeção (recomendado para Stackmat)")]]);
-  is.value = cstMode() ? "cst" : "btn"; is.style.maxWidth = "100%"; is.onchange = () => { dset().inspMode = is.value; save(); }; il.append(is); box.append(il);
   box.append(rl, el("div", "meta", T3("Mis mezclas", "My scrambles", "Meus embaralhamentos")), ta, b); cfg.append(box);
   const m = /^(333|444|555|333m)bf/.exec(compsOf(c)[0] || "") || (/bld|blind|ciegas|vendad/i.test(c.name) && [0, (/[45]/.exec(c.name) || ["3"])[0].repeat(3)]); if (m) { const k = el("button", "", "{letter} " + T3("Mis letras", "My letters", "Minhas letras")); k.id = "xBld"; k.type = "button"; k.onclick = () => letters(+m[1][0]); k.className = "main"; k.style.margin = "8px 0"; const host = $("tmCat"); icz(k); host.insertBefore(k, host.children[1] || null); } }
+function drawSet() {
+  const box = $("tmSetX"); box.innerHTML = "";
+  const tl = el("label"), tc = document.createElement("input"); tc.type = "checkbox"; tc.id = "tmTap"; tc.checked = !!dset().tapStart; tc.onchange = () => { dset().tapStart = tc.checked; save(); };
+  tl.style.cssText = "display:block;margin:8px 0"; tl.append(tc, " " + T3("Empezar con un toque, sin mantener apretado (no se usa con Stackmat)", "Start with a single tap, no holding (not used with Stackmat)", "Começar com um toque, sem segurar (não se usa com Stackmat)"));
+  const il = el("label", "meta", T3("Cómo empieza la inspección ", "How inspection starts ", "Como começa a inspeção ")), is = choose([["cst", T3("Espacio o toque (como csTimer)", "Space or tap (like csTimer)", "Espaço ou toque (como csTimer)")], ["btn", T3("Tocando el cuadro de inspección (recomendado para Stackmat)", "Tapping the inspection box (recommended for Stackmat)", "Tocando o quadro de inspeção (recomendado para Stackmat)")]]);
+  is.value = cstMode() ? "cst" : "btn"; is.style.maxWidth = "100%"; is.onchange = () => { dset().inspMode = is.value; save(); }; il.append(is); box.append(tl, il);
+  const r = document.querySelector('input[name="tmDisp"][value="' + dispMode() + '"]'); if (r) r.checked = true;
+  $("tmNc").checked = !!(D.set && D.set.nc); $("tmInspLen").value = String(inspLen()); drawBeeps();
+}
+$("tmSetB").onclick = () => { $("tmSetB").blur(); drawSet(); $("tmSet").classList.remove("hidden"); };
+$("tmSetOk").onclick = () => $("tmSet").classList.add("hidden");
+$("tmSet").onclick = e => { if (e.target === $("tmSet")) $("tmSet").classList.add("hidden"); };
+addEventListener("keydown", e => { if (e.code === "Escape") $("tmSet").classList.add("hidden"); });
+addEventListener("hashchange", () => $("tmSet").classList.add("hidden"));
 const rc0 = renderCat; renderCat = function () { rc0.apply(this, arguments); extras(); };
 /* 21 y 29: avisos de descanso */
 const f1 = finish; finish = function (ms, manual) { f1(ms, manual); if (R.practice || manual) return; const n = +dset().restN; R.cnt = (R.cnt || 0) + 1;
@@ -10690,7 +10711,7 @@ const cstMode = () => !(D.set && D.set.inspMode === "btn");
 { const d0 = down, u0 = up, b0 = boxIdle; let arm = false;
   down = function (now) { if (R.open && R.inspOn && cstMode() && !R.iOn && R.phase !== "running") { if (now >= R.cool && !(R.rec && !$("rmRes").classList.contains("hidden"))) arm = true; return; } d0(now); };
   up = function (now) { if (arm) { arm = false; inspStart(); return; } u0(now); };
-  boxIdle = function () { b0(); if (cstMode()) $("rmIbox").textContent = LG3("Inspección: apretá espacio o tocá la pantalla", "Inspection: press space or tap the screen", "Inspeção: aperte espaço ou toque na tela"); };
+  boxIdle = function () { b0(); $("rmIbox").classList.toggle("hint", cstMode()); if (cstMode()) $("rmIbox").textContent = LG3("Inspección: apretá espacio o tocá la pantalla", "Inspection: press space or tap the screen", "Inspeção: aperte espaço ou toque na tela"); };
   addEventListener("pointercancel", () => { arm = false; if (R.open && R.down) { R.down = false; R.ready = false; clearTimeout(R.hT); showLast(); } });
   $("tmRun").addEventListener("contextmenu", e => { if (R.down || arm) e.preventDefault(); });
   const st = document.createElement("style"); st.textContent = "#tmRun:has(#rmTime.hold){background-image:linear-gradient(rgba(229,72,77,.28),rgba(229,72,77,.28))}#tmRun:has(#rmTime.ready){background-image:linear-gradient(rgba(48,164,108,.34),rgba(48,164,108,.34))}#rmTime{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}"; document.head.append(st); }
@@ -10737,7 +10758,7 @@ function offerUndo(sn) {
 function toast2(text, label, fn) {
   const d = el("div", "tmtoast", ""), tr = x => window.sqTr ? window.sqTr(x) : x; d.appendChild(el("span", null, tr(text)));
   const b = el("button", "small main", tr(label)); b.style.marginLeft = "10px"; b.onclick = () => { fn(); d.remove(); }; d.appendChild(b);
-  if (R.open) { const bar = document.querySelector("#tmRun .tmbot"); d.style.bottom = ((bar ? bar.offsetHeight : 56) + 16) + "px"; }   /* dentro del timer, por encima de la barra de botones para no taparla */
+  if (R.open) { const bar = document.querySelector("#rmFoot"); d.style.bottom = ((bar ? bar.offsetHeight : 56) + 16) + "px"; }   /* dentro del timer, por encima de la barra de botones para no taparla */
   document.body.appendChild(d); setTimeout(() => d.remove(), 5000);
 }
 /* papelera: el solve vuelve en su lugar por fecha y los promedios que lo incluían se vuelven a formar (aunque otros solves del mismo promedio estén también en la papelera) */
@@ -11679,10 +11700,13 @@ $("rmInsp").onclick = () => { R.inspOn = !R.inspOn; D.set.insp = R.inspOn; save(
 $("rmIbox").onclick = inspStart;
 
 /* ---- Entrada: toque, teclado ---- */
+/* inicio con un toque (sin mantener): con un stackmat conectado (cable o Bluetooth) no se aplica */
+const tapStart = () => !!(D.set && D.set.tapStart) && !SM.on && !/^(timer|qiyi|learn)$/.test(BT.kind);
 function down(now) {
   if (!R.open) return;
   if (R.phase === "running") { finish(now - R.t0); return; }
   if (now < R.cool || (R.rec && !$("rmRes").classList.contains("hidden"))) return;
+  if (tapStart()) { R.down = true; R.ready = true; clearTimeout(R.hT); setTime("0.00", "ready"); return; }
   R.down = true; R.ready = false; setTime("0.00", "hold"); clearTimeout(R.hT);
   R.hT = setTimeout(() => { R.ready = true; $("rmTime").className = "tmtime ready"; }, 300);
 }
@@ -11691,32 +11715,68 @@ function up(now) {
   if (R.ready) startSolve(now); else showLast();
   R.ready = false;
 }
-/* en celular la imagen de la mezcla va debajo de la mezcla (antes quedaba al fondo, aplastada) */
+/* Pantalla del timer limpia: mezcla, imagen y tiempo. Todos los demás controles viven en el panel «Menú». */
 const mqPhone = window.matchMedia("(max-width:760px)");
-function placePrev() {
-  const prev = $("rmPrev"), mid = document.querySelector("#tmRun .tmmid"), side = document.querySelector("#tmRun .tmside"); if (!prev || !mid || !side) return;
-  if (mqPhone.matches) { if (prev.parentNode !== mid) mid.insertBefore(prev, $("rmIbox")); } else if (prev.parentNode !== side) side.insertBefore(prev, side.firstChild);
+const runSheet = el("div", "hidden"), sheetBox = el("div"), menuB = el("button"), foot = el("div");
+runSheet.id = "rmSheet"; sheetBox.id = "rmSheetBox"; menuB.id = "rmMenuB"; menuB.type = "button"; foot.id = "rmFoot";
+menuB.setAttribute("aria-expanded", "false"); menuB.setAttribute("aria-controls", "rmSheet");
+const menuLabel = () => { const p = $("rmProg").textContent; menuB.textContent = "☰ " + LG3("Menú", "Menu", "Menu") + (p ? " · " + p : ""); };
+function runMenu(on) {
+  runSheet.classList.toggle("hidden", !on); menuB.setAttribute("aria-expanded", String(!!on));
+  if (!on) closeRunMenus("");
 }
-if (mqPhone.addEventListener) mqPhone.addEventListener("change", placePrev); else if (mqPhone.addListener) mqPhone.addListener(placePrev);
-placePrev();
-/* celular: cámara y stackmat van dentro de «Opciones», y lo secundario de abajo detrás de «⋯» */
-const botMore = el("button", "sqm-only", "⋯"); botMore.type = "button"; botMore.id = "rmBotMore"; botMore.setAttribute("aria-label", LG3("Más acciones", "More actions", "Mais ações")); botMore.setAttribute("aria-expanded", "false");
-$("rmNextS").parentNode.append(botMore);
-botMore.onclick = () => { botMore.blur(); const o = botMore.parentNode.classList.toggle("open"); botMore.setAttribute("aria-expanded", String(o)); botMore.setAttribute("aria-label", LG3("Más acciones", "More actions", "Mais ações")); };
-function placeTools() {
-  const tools = [$("rmStack").parentNode, $("rmCam")].filter(Boolean);
-  tools.forEach(n => { if (mqPhone.matches) $("rmMore").append(n); else $("rmMoreB").before(n); });
+window.sqRunMenu = runMenu;
+{
+  const run = $("tmRun"), mid = run.querySelector(".tmmid"), side = run.querySelector(".tmside"), shut = el("button", "small", "✕");
+  shut.type = "button"; shut.id = "rmShut"; shut.setAttribute("aria-label", "OK"); shut.onclick = () => runMenu(false);
+  mid.insertBefore($("rmPrev"), $("rmIbox"));
+  sheetBox.append(shut, run.querySelector(".tmtop"), run.querySelector(".tmbot"), $("rmCmtBox"), $("rmRec"), $("rmSrc"), side);
+  runSheet.append(sheetBox); foot.append(menuB); run.append(foot, runSheet);
+  menuB.onclick = () => { menuB.blur(); if (R.phase === "running" || performance.now() < R.cool) return; menuLabel(); runMenu(true); };
+  runSheet.addEventListener("click", e => {
+    if (e.target === runSheet) { runMenu(false); return; }
+    const b = e.target.closest("button"); if (b && /^rm(PrevS|NextS|2|Dnf|Del|Add|Share|Cam|Peek|HideScr)$/.test(b.id)) runMenu(false);
+  });
+  new MutationObserver(menuLabel).observe($("rmProg"), { childList: true, characterData: true, subtree: true });
+  new MutationObserver(menuLabel).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  menuLabel();
+  const s2 = startSolve, c2 = closeRun;
+  startSolve = function (now, fs) { runMenu(false); s2(now, fs); };
+  closeRun = function () { c2(); if (!R.open) runMenu(false); };
+  const st = document.createElement("style");
+  st.textContent = `#tmRun .tmbody{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);overflow:hidden}
+#tmRun .tmmid{padding-top:34px}#tmRun .tmmoreb,#tmRun .tmtop>span[style]{display:none}
+#rmFoot{display:flex;justify-content:center;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+#rmMenuB{min-width:min(100%,260px);min-height:48px;font-weight:700}
+.tmrun.tmfocus #rmFoot{visibility:hidden}
+#rmSheet{position:absolute;inset:0;z-index:35;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
+#rmSheet.hidden{display:none}
+#rmSheetBox{position:relative;width:min(640px,100%);max-height:88%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px 16px 0 0;padding:8px 0 calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px}
+#rmSheetBox>*{flex-shrink:0}
+#rmSheet .tmtop{padding-right:56px}
+#rmShut{position:absolute;right:10px;top:10px}
+#tmRun #rmSheet .tmmore{display:flex;align-items:flex-start;flex:1 1 100%;flex-wrap:wrap;gap:6px}
+#tmRun #rmSheet .stkwrap{display:inline-block}
+#tmRun #rmSheet .stkmenu{position:static;margin-top:4px;max-height:none}
+#rmSheet .tmbot{background:transparent;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#rmSheet #rmRec{position:static;padding:0 12px}#rmSheet #rmSrc{padding:0 12px}
+#rmSheet .tmside{border:0;overflow:visible;min-height:auto;max-height:none}
+#tmRun .tmmid #rmPrev{align-self:center;flex:none}
+#tmRun .tmibox.hint{display:none}
+@media (min-width:761px){#tmRun .tmmid #rmPrev svg{width:min(70vw,360px);height:auto;max-height:28vh}}`;
+  document.head.append(st);
 }
-if (mqPhone.addEventListener) mqPhone.addEventListener("change", placeTools); else if (mqPhone.addListener) mqPhone.addListener(placeTools);
-setTimeout(placeTools, 0);
+/* cámara y stackmat van junto al resto de las opciones */
+setTimeout(() => [$("rmStack").parentNode, $("rmCam")].filter(Boolean).forEach(n => $("rmMore").append(n)), 0);
 /* tocar la imagen de la mezcla la agranda o achica (sin arrancar el timer) */
 $("rmPrev").addEventListener("click", e => { if (mqPhone.matches && !e.target.closest("button")) $("rmPrev").classList.toggle("big"); });
 const pad = $("tmRun");
-pad.addEventListener("pointerdown", e => { if (mqPhone.matches && R.phase !== "running" && e.target.closest("#rmPrev")) return; if (e.target.closest("button,a,input,select,textarea,.tmside,#rmRes,#rmCmtBox,.stkmenu")) { if (R.phase === "running") { e.preventDefault(); down(performance.now()); } return; } e.preventDefault(); down(performance.now()); });
+pad.addEventListener("pointerdown", e => { if (R.phase !== "running" && e.target.closest("#rmPrev,#rmSheet,#rmFoot")) return; if (e.target.closest("button,a,input,select,textarea,.tmside,#rmRes,#rmCmtBox,.stkmenu")) { if (R.phase === "running") { e.preventDefault(); down(performance.now()); } return; } e.preventDefault(); down(performance.now()); });
 addEventListener("pointerup", () => { if (R.open) up(performance.now()); });
 addEventListener("keydown", e => {
   if (!R.open || e.repeat) return;
   if (!$("tmDlg").classList.contains("hidden")) { if (e.code === "Escape") $("tmDlg").classList.add("hidden"); return; }   /* con un cuadro abierto, las teclas no activan el timer */
+  if (!runSheet.classList.contains("hidden")) { if (e.code === "Escape") runMenu(false); return; }
   if (e.code === "Escape") { closeRun(); return; }
   if (e.target.closest && e.target.closest("input,textarea,select")) return;
   if (R.phase === "running") { e.preventDefault(); down(performance.now()); return; }
@@ -13393,7 +13453,7 @@ if (window.sqToday) window.sqToday.render();
       }, "square-q.png");
     });
   };
-  var utm = 0; function undoToast(text, fn) { var d = $("sqUndo"); if (!d) { d = document.createElement("div"); d.id = "sqUndo"; d.setAttribute("role", "status"); d.style.cssText = "position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:600;display:flex;gap:12px;align-items:center;padding:10px 16px;max-width:92vw;background:var(--panel,#222);color:var(--fg,#fff);border:1px solid var(--line,#444);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.4)"; document.body.appendChild(d); } d.innerHTML = ""; var sp = document.createElement("span"); sp.textContent = text; var b = document.createElement("button"); b.className = "small main"; b.textContent = t("undoT"); b.onclick = function () { clearTimeout(utm); d.style.display = "none"; fn(); }; d.append(sp, b); d.style.display = "flex"; clearTimeout(utm); utm = setTimeout(function () { d.style.display = "none"; }, 6000); }
+  var utm = 0; function undoToast(text, fn) { var d = $("sqUndo"); if (!d) { d = document.createElement("div"); d.id = "sqUndo"; d.setAttribute("role", "status"); d.style.cssText = "position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:600;display:flex;gap:12px;align-items:center;padding:10px 16px;max-width:92vw;background:var(--panel,#222);color:var(--ink,#fff);border:1px solid var(--line,#444);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.4)"; document.body.appendChild(d); } d.innerHTML = ""; var sp = document.createElement("span"); sp.textContent = text; var b = document.createElement("button"); b.className = "small main"; b.textContent = t("undoT"); b.onclick = function () { clearTimeout(utm); d.style.display = "none"; fn(); }; d.append(sp, b); d.style.display = "flex"; clearTimeout(utm); utm = setTimeout(function () { d.style.display = "none"; }, 6000); }
   var mt = { run: false, t0: 0, raf: 0 };
   function timerPanel() { return '<div class="panel" style="margin-top:14px"><b>' + esc(t("mtime")) + '</b><div class="meta">' + esc(t("mTs")) + '</div><div class="mdisp" id="tDisp">0.00</div><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="main" id="tGo">' + esc(t("start")) + '</button><label class="meta">' + esc(t("moves")) + ' <input id="tMv" type="number" min="0" max="999" style="width:80px"></label></div><div id="tSum" style="margin-top:8px"></div><div id="tList" style="margin-top:8px"></div></div>'; }
   function regTrash() { if (!window.sqTrash || !window.sqTrash.reg) return;
@@ -13696,11 +13756,12 @@ if (window.sqToday) window.sqToday.render();
     { m: ["Elegí 3x3.", "Pick 3x3.", "Escolha 3x3."], sel: '#tmCats a.tmtile[href="#timer/333"]', aw: "timer/333", go: "timer" },
     { m: ["Tocá Single para hacer una solve.", "Tap Single to do a solve.", "Toque em Single para fazer uma solve."], sel: "#tmSingle", aw: "runOpen", go: "timer/333" },
     { m: ["Esta es tu mezcla: aplicala en tu cubo.", "This is your scramble: apply it to your cube.", "Este é seu embaralhamento: aplique no seu cubo."], sel: "#rmScr", run: 1 },
-    { m: ["Inspección: 15 s para mirar el cubo (se configura en la categoría).", "Inspection: 15 s to look at the cube (set it in the category).", "Inspeção: 15 s para olhar o cubo (configure na categoria)."], sel: "#rmInsp", run: 1 },
+    { m: ["Con este botón abrís el menú: ahí están todas las opciones y tus tiempos.", "This button opens the menu: all the options and your times are there.", "Este botão abre o menu: ali estão todas as opções e seus tempos."], sel: "#rmMenuB", run: 1 },
+    { m: ["Inspección: 15 s para mirar el cubo (se configura en la categoría).", "Inspection: 15 s to look at the cube (set it in the category).", "Inspeção: 15 s para olhar o cubo (configure na categoria)."], sel: "#rmInsp", run: 1, menu: 1 },
     { m: ["Mantené apretado (o Espacio) hasta que se ponga verde, soltá y resolvé. Tocá otra vez para frenar.", "Hold (or Space) until it turns green, release and solve. Tap again to stop.", "Segure (ou Espaço) até ficar verde, solte e resolva. Toque de novo para parar."], sel: "#rmTime", aw: "solved", run: 1, skip: 1 },
-    { m: ["Acá corregís la solve: +2, DNF o borrar.", "Fix the solve here: +2, DNF or delete.", "Corrija a solve aqui: +2, DNF ou apagar."], sel: "#rm2", par: 1, run: 1 },
-    { m: ["Tus últimas solves y promedios.", "Your latest solves and averages.", "Suas últimas solves e médias."], sel: "#rmSide", run: 1 },
-    { m: ["Tocá Salir para volver.", "Tap Exit to go back.", "Toque em Sair para voltar."], sel: "#rmExit", aw: "runDone", run: 1, skip: 1 },
+    { m: ["Acá corregís la solve: +2, DNF o borrar.", "Fix the solve here: +2, DNF or delete.", "Corrija a solve aqui: +2, DNF ou apagar."], sel: "#rm2", par: 1, run: 1, menu: 1 },
+    { m: ["Tus últimas solves y promedios.", "Your latest solves and averages.", "Suas últimas solves e médias."], sel: "#rmSide", run: 1, menu: 1 },
+    { m: ["Tocá Salir para volver.", "Tap Exit to go back.", "Toque em Sair para voltar."], sel: "#rmExit", aw: "runDone", run: 1, skip: 1, menu: 1 },
     { m: ["Acá ves tus estadísticas: PB, mo3, ao5, ao12 y más.", "Here are your stats: PB, mo3, ao5, ao12 and more.", "Aqui estão suas estatísticas: PB, mo3, ao5, ao12 e mais."], sel: "#tmStats", go: "timer/333", opt: 1 },
     { m: ["Acá queda tu listado de solves: tocá una para ver mezcla, +2, DNF, comentario y compartir.", "Your solve list is down here: tap one to see scramble, +2, DNF, comment and share.", "Sua lista de solves fica aqui: toque numa para ver embaralhamento, +2, DNF, comentário e compartilhar."], sel: "#tmList", go: "timer/333" },
     { m: ["Misión 2: al Entrenador.", "Mission 2: to the Trainer.", "Missão 2: ao Treinador."], sel: '.sqgrid a[data-go="dojo"]', aw: "dojo", go: "home" },
@@ -13721,7 +13782,7 @@ if (window.sqToday) window.sqToday.render();
   ];
   var BT = { next: ["Siguiente", "Next", "Próximo"], skip: ["Saltar tutorial", "Skip tutorial", "Pular tutorial"], go: ["¡Empezar!", "Let's go!", "Vamos!"], txt: ["Ver solo texto", "Text help only", "Só texto"], done: ["¡Listo!", "Done!", "Pronto!"], hint: ["Hacelo vos: tocá lo resaltado", "Your turn: use the highlighted item", "Sua vez: use o item destacado"], sk: ["Saltar este paso", "Skip this step", "Pular este passo"] };
   var bt = function (k) { return BT[k][IX()]; };
-  var st = document.createElement("style"); st.textContent = "#sqTour{position:fixed;inset:0;z-index:99999;pointer-events:none}#sqTour .pn{position:fixed;background:rgba(0,0,0,.68);pointer-events:auto}#sqTour .hole{position:fixed;border-radius:12px;border:2px solid var(--accent,#a78bfa);pointer-events:none}#sqTour .tip{position:fixed;left:12px;right:12px;max-width:380px;margin:0 auto;background:var(--panel,#222);color:var(--fg,#fff);border:1px solid var(--line,#444);border-radius:14px;padding:12px 14px;pointer-events:auto;box-shadow:0 8px 30px rgba(0,0,0,.4)}#sqTour .dots{height:6px;border-radius:3px;background:var(--line,#555);margin:8px 0;overflow:hidden}#sqTour .dots i{display:block;height:100%;background:var(--accent,#a78bfa)}@media(prefers-reduced-motion:no-preference){#sqTour .hole{animation:sqp 1.4s infinite}@keyframes sqp{50%{border-color:#fff}}}";
+  var st = document.createElement("style"); st.textContent = "#sqTour{position:fixed;inset:0;z-index:99999;pointer-events:none}#sqTour .pn{position:fixed;background:rgba(0,0,0,.68);pointer-events:auto}#sqTour .hole{position:fixed;border-radius:12px;border:2px solid var(--accent,#a78bfa);pointer-events:none}#sqTour .tip{position:fixed;left:12px;right:12px;max-width:380px;margin:0 auto;background:var(--panel,#222);color:var(--ink,#fff);border:1px solid var(--line,#444);border-radius:14px;padding:12px 14px;pointer-events:auto;box-shadow:0 8px 30px rgba(0,0,0,.4)}#sqTour .dots{height:6px;border-radius:3px;background:var(--line,#555);margin:8px 0;overflow:hidden}#sqTour .dots i{display:block;height:100%;background:var(--accent,#a78bfa)}@media(prefers-reduced-motion:no-preference){#sqTour .hole{animation:sqp 1.4s infinite}@keyframes sqp{50%{border-color:#fff}}}";
   document.head.appendChild(st);
   var tour = { i: 0, ov: null, poll: 0, wt: 0, pl: 0, base: 0, el: null }, noMove = function (e) { if (tour.ov && !e.target.closest("#sqTour .tip") && !(tour.el && tour.el.contains(e.target))) e.preventDefault(); };
   function lock(on) { document.documentElement.style.overflow = on ? "hidden" : ""; document[on ? "addEventListener" : "removeEventListener"]("touchmove", noMove, { passive: false }); document[on ? "addEventListener" : "removeEventListener"]("wheel", noMove, { passive: false }); }
@@ -13738,7 +13799,7 @@ if (window.sqToday) window.sqToday.render();
   }
   var curRoute = function () { return (window.sqView || "home") + (window.sqSub ? "/" + window.sqSub : ""); };
   function step(i) {
-    tour.i = i; var S = TS[i]; if (!S) { tourEnd(true); return; } clearInterval(tour.poll); clearInterval(tour.wt); tour.base = len(); lock(false);
+    tour.i = i; var S = TS[i]; if (!S) { tourEnd(true); return; } if (window.sqRunMenu) window.sqRunMenu(!!S.menu); clearInterval(tour.poll); clearInterval(tour.wt); tour.base = len(); lock(false);
     if (S.go && !(S.run && AW.runOpen()) && curRoute() !== S.go) go(S.go);
     if (!S.run && AW.runOpen() && S.go && !document.querySelector(S.sel || "body")) { var x = $("rmExit"); if (x) x.click(); }
     var tries = 0; tour.poll = setInterval(function () { var el = S.sel ? document.querySelector(S.sel) : null; if (el && S.par) el = el.parentElement; var vis = seen(el); if (vis || !S.sel || ++tries > (S.opt ? 6 : 14)) { clearInterval(tour.poll); if (!vis && S.opt) { step(i + 1); return; } draw(S, i, vis ? el : null); } }, 150);
@@ -13769,7 +13830,7 @@ if (window.sqToday) window.sqToday.render();
 const $ = id => document.getElementById(id);
 const lg = () => { try { const l = localStorage.getItem("squareq_lang"); return l === "en" || l === "pt" ? l : "es"; } catch (e) { return "es"; } };
 const PL = (es, en, pt) => { const l = lg(); return l === "en" ? en : l === "pt" ? pt : es; };
-const KEYS = ["squareq_timer_v1", "practicador_algs_v1", "squareq_split_v1", "squareq_trash_v1", "squareq_tools_v1", "squareq_learn_v2", "squareq_today_v1", "squareq_medals_v1", "squareq_vshist_v1", "squareq_reinf_pct", "squareq_nodup"];
+const KEYS = ["squareq_timer_v1", "practicador_algs_v1", "squareq_split_v1", "squareq_trash_v1", "squareq_tools_v1", "squareq_learn_v2", "squareq_today_v1", "squareq_medals_v1", "squareq_vshist_v1", "squareq_reinf_pct", "squareq_nodup", "squareq_extra_v1"];
 const BROKERS = ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt", "wss://test.mosquitto.org:8081", "wss://mqtt.eclipseprojects.io:443/mqtt"];
 const AL = "0123456789ABCDEFGHJKMNPQRSTVWXYZ", enc = new TextEncoder(), dec = new TextDecoder(), CODE_TTL = 5 * 60 * 1000, CH = 24000;
 const hex = b => [...b].map(x => x.toString(16).padStart(2, "0")).join("");
@@ -14064,7 +14125,7 @@ lnk();setInterval(lnk,1500);
   .sqlang > button#profBtn { width:34px; height:34px; }
 
   /* botones que despliegan secciones */
-  button.sqfold { display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; margin:0 0 8px; min-height:42px; text-align:left; font-weight:600; background:var(--panel); }
+  button.sqfold { display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; margin:10px 0 8px; min-height:42px; text-align:left; font-weight:600; background:var(--panel); }
   button.sqfold::after { content:"▾"; color:var(--muted); }
   button.sqfold[aria-expanded="true"]::after { content:"▴"; }
   body:not(.session) button.sqfold + .sqclosed, button.sqfold + .sqclosed { display:none !important; }
@@ -14117,16 +14178,6 @@ lnk();setInterval(lnk,1500);
   .tmibox { font-size:.82rem; padding:8px 10px; min-height:0; }
   .tmbot { flex-wrap:wrap; gap:6px; padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px)); }
   .tmbot button { min-width:44px; min-height:42px; padding:6px 12px; }
-  .tmbot #rmPrevS, .tmbot #rmNextS { font-size:0; }
-  .tmbot #rmPrevS::before { content:"◀"; font-size:1rem; }
-  .tmbot #rmNextS::before { content:"▶"; font-size:1rem; }
-  .tmbot #rmNextS { order:2; }
-  .tmbot #rmBotMore { display:inline-block; order:1; }
-  .tmbot #rm2, .tmbot #rmDnf { order:0; }
-  .tmbot #rmPrevS { order:-1; }
-  .tmbot #rmCm, .tmbot #rmAdd, .tmbot #rmDel, .tmbot #rmShare { display:none; order:3; }
-  .tmbot.open #rmCm, .tmbot.open #rmAdd:not(.hidden), .tmbot.open #rmDel, .tmbot.open #rmShare:not(.hidden) { display:inline-block; }
-
   /* entrenador y demás imágenes */
   .pic { max-height:150px; margin-top:6px; }
   .autoimg { max-width:170px; }
@@ -14162,6 +14213,76 @@ lnk();setInterval(lnk,1500);
     more.onclick = function () { more.blur(); more.setAttribute("aria-expanded", String(csv.parentNode.classList.toggle("open"))); }; }
   function label() { var t = L[(document.documentElement.lang || "es").slice(0, 2)] || L.es; made.forEach(function (m) { if (m[0].textContent !== t[m[1]]) m[0].textContent = t[m[1]]; }); }
   label(); new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
+</script>
+<!-- ===== Celular: pantallas limpias con «☰ Menú» (sala VS y ronda del entrenador) ===== -->
+<style>
+.sqs-btn { display:block; width:100%; min-height:48px; margin:10px 0 0; font-weight:700; }
+.sqs { position:fixed; inset:0; z-index:250; display:flex; align-items:flex-end; background:rgba(0,0,0,.55); }
+.sqs.hidden, .sqs-btn.hidden { display:none; }
+.sqs-box { width:100%; max-height:86vh; max-height:86dvh; overflow:auto; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:16px 16px 0 0; padding:10px 12px calc(14px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; gap:8px; }
+.sqs-box > * { flex-shrink:0; }
+.sqs-x { align-self:flex-end; }
+@media (max-width:760px) {
+  body.sqs-vs #xDuel, body.sqs-vs #vsRoom ~ *, body.sqs-vs #viewVs > a, body.sqs-vs #viewVs [data-go="home"] { display:none !important; }
+  body.session #viewDojo .mascotrow, body.session #viewDojo .keys { display:none; }
+}
+</style>
+<script>
+(function () {
+  var mq = window.matchMedia("(max-width:760px)");
+  var T = { es: "Menú", en: "Menu", pt: "Menu" };
+  function $(s) { return document.querySelector(s); }
+  function word() { return "☰ " + (T[(document.documentElement.lang || "es").slice(0, 2)] || "Menú"); }
+  /* o = {host, anchor, nodes:()=>[…], on:()=>bool, close: selector de botones que cierran el menú, opened:()} */
+  function fold(o) {
+    var host = $(o.host), anchor = host && host.querySelector(o.anchor); if (!anchor) return null;
+    var btn = document.createElement("button"), sheet = document.createElement("div"), box = document.createElement("div"), x = document.createElement("button"), moved = [], api = { badge: 0 };
+    btn.type = x.type = "button"; btn.className = "sqs-btn hidden"; sheet.className = "sqs hidden"; box.className = "sqs-box"; x.className = "small sqs-x"; x.textContent = "✕";
+    x.setAttribute("aria-label", "OK"); btn.setAttribute("aria-expanded", "false");
+    box.append(x); sheet.append(box); anchor.after(btn); host.append(sheet);
+    api.label = function () { var s = word() + (api.badge ? " · 💬 " + api.badge : ""); if (btn.textContent !== s) btn.textContent = s; };
+    api.show = function (v) { sheet.classList.toggle("hidden", !v); btn.setAttribute("aria-expanded", String(!!v)); if (v) { api.badge = 0; api.label(); if (o.opened) o.opened(); } };
+    api.isOpen = function () { return !sheet.classList.contains("hidden"); };
+    api.sync = function () {
+      var on = mq.matches && o.on();
+      if (on && !moved.length) { o.nodes().forEach(function (n) { if (!n) return; var mark = document.createComment("sqs"); n.before(mark); box.append(n); moved.push([n, mark]); }); btn.classList.remove("hidden"); if (o.entered) o.entered(); }
+      else if (!on && moved.length) { moved.forEach(function (m) { m[1].replaceWith(m[0]); }); moved = []; btn.classList.add("hidden"); api.show(false); api.badge = 0; }
+      api.label();
+    };
+    btn.onclick = function () { btn.blur(); api.show(true); };
+    x.onclick = function () { api.show(false); };
+    sheet.addEventListener("click", function (e) { if (e.target === sheet) api.show(false); else if (e.target.closest && e.target.closest(o.close)) api.show(false); });
+    addEventListener("keydown", function (e) { if (e.code === "Escape") api.show(false); });
+    mq.addEventListener("change", api.sync);
+    new MutationObserver(api.label).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    return api;
+  }
+
+  /* sala VS: queda la mezcla, la imagen, el tiempo y los botones de la ronda */
+  var room = $("#vsRoom"), vs = room && fold({
+    host: "#vsRoom", anchor: "#vsMain", close: "#vsLeave, #vsAway, .sqk-open",
+    on: function () { return !room.classList.contains("hidden"); },
+    nodes: function () { return [].filter.call(room.children, function (n) { return n.id !== "vsMain" && !n.matches(".sqs, .sqs-btn"); }); }
+  });
+  if (vs) {
+    var chat = $("#vsChat"), seen = 0, was = false;
+    var roomState = function () { document.body.classList.toggle("sqs-vs", !room.classList.contains("hidden")); vs.sync(); var on = mq.matches && !room.classList.contains("hidden"); if (on && !was) { seen = chat.children.length; vs.show(true); /* al entrar, el link de la sala queda a la vista */ } was = on; };
+    new MutationObserver(roomState).observe(room, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(function () { var n = chat.children.length; if (n > seen && !vs.isOpen()) { vs.badge += n - seen; vs.label(); } seen = n; }).observe(chat, { childList: true });
+    /* si empieza la inspección con el menú abierto, se cierra solo */
+    var lock = $("#vsChatLock"), locked = false;
+    new MutationObserver(function () { var l = !lock.classList.contains("hidden"); if (l && !locked) vs.show(false); locked = l; }).observe(lock, { attributes: true, attributeFilter: ["class"] });
+    roomState();
+  }
+
+  /* ronda del entrenador: quedan la mezcla, los tiempos y «Me equivoqué» / «Siguiente» */
+  var dj = fold({
+    host: "#viewDojo .stage", anchor: ".actions", close: ".peek button, #fix, #copyScr",
+    on: function () { return document.body.classList.contains("session"); },
+    nodes: function () { var s = $("#viewDojo .stage"); return [s.querySelector(".peek"), s.querySelector(".tools"), $("#copyScr"), $("#metroBtn") && $("#metroBtn").parentNode, s.querySelector(".reinfcfg")]; }
+  });
+  if (dj) { new MutationObserver(dj.sync).observe(document.body, { attributes: true, attributeFilter: ["class"] }); dj.sync(); }
 })();
 </script>
 <!-- ===== Apariencia de los timers: un solo ajuste (squareq_look) para todos ===== -->
@@ -14244,7 +14365,7 @@ lnk();setInterval(lnk,1500);
   function $(s) { return document.querySelector(s); }
   function mount() {
     var x;
-    if ((x = $("#tmCfg"))) put("sqkCfg", function (b) { b.style.marginTop = "10px"; x.append(b); });
+    if ((x = $("#tmSetOk"))) put("sqkCfg", function (b) { b.style.marginTop = "10px"; x.before(b); });
     if ((x = $("#rmMore"))) put("sqkRun", function (b) { x.append(b); });
     if ((x = $("#splitApp"))) put("sqkSplit", function (b) { x.before(b); b.style.cssText = "display:block;margin:8px 0"; });
     if ((x = $("#vsMain"))) put("sqkVs", function (b) { x.before(b); b.style.cssText = "display:block;margin:0 0 8px"; });
