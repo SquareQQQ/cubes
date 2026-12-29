@@ -1482,8 +1482,10 @@ const CATS = {
     inv: text => expand(parseSeq(text)).reverse().map(t => /[+-]$/.test(t) ? t.slice(0, -1) + (t.endsWith("+") ? "-" : "+") : t).join(" "),
     help: "Pines arriba: UR DR DL UL (uno), U R D L (dos), ALL (todos). Después el giro: número de 0 a 6 y signo, por ejemplo UR3+ o DL2-. y2 da vuelta el reloj. Inverso: se invierte el orden y + pasa a -." },
   "fto": { name: "FTO (Face-Turning Octahedron)", short: "FTO",
-    valid: t => /^(?:(?:BL|BR|[UDFBLR])w?|bl|br|[udfblr]|[MNES])'?$/.test(t) || /^[xyz](?:2'|2|3'|3|')?$/.test(t),
-    help: "Caras: U D F B L R BL BR (120° horario; ' = antihorario; no existe el 2). Capas internas/anchas: minúsculas u d f b l r bl br, o con w (BRw). Capas del medio: M N E S. Rotaciones: x y z. OJO: BL y BR son UNA cara cada una; si querés B y después L, escribilos con espacio (B L)." },
+    /* caras (también Bl/Br), anchas (w), capa media (s), rotaciones (o), giros de vértice (t), triggers S y H */
+    valid: t => /^(?:(?:BL|BR|Bl|Br|[UDFBLR])[wsot]?|bl|br|[udfblr])2?'?$/.test(t) || /^[MNESH]'?$/.test(t) || /^[xyz](?:2'|2|3'|3|')?$/.test(t),
+    inv: text => expand(parseSeq(text)).reverse().map(invMega).join(" "),
+    help: "Caras: U D F B L R BL BR (también Bl Br), 120° horario; ' = antihorario; 2 = dos veces. Anchas: Rw o minúsculas (r). Capa del medio: Rs. Rotaciones del puzzle: Uo Fo Ro Lo (o x y z). Giros de vértice: Rt Lt Ft (90°). Triggers: S = R' L R L' (sledge) y H = R B' R' B (hedge). OJO: BL y BR son UNA cara cada una; si querés B y después L, escribilos con espacio (B L)." },
   "generic": { name: "Otra / sin validar", short: "", help: "No se valida nada. El inverso invierte el orden y cambia ' en cada giro (R2 queda igual)." },
 };
 CATS["444"].help = CATS["555"].help = CATS["666"].help = CATS["777"].help =
@@ -1512,7 +1514,6 @@ function hintFor(t, catId) {
   if (catId !== "sq1" && /^\(?-?\d+\s*,\s*-?\d+\)?$/.test(t)) return "eso parece notación de Square-1";
   if (catId === "sq1" && /[A-Za-z]/.test(t)) return "en Square-1 se usan números (x,y) y «/», no letras";
   if (catId === "pyra" && /2$/.test(t)) return "en Pyraminx no hay giros dobles";
-  if (catId === "fto" && /2$/.test(t) && !/^[xyz]/.test(t)) return "en FTO los giros de cara son de 120°: no existe el 2";
   if (/^\[/.test(t) || /,$/.test(t)) return "los conmutadores [A, B] no se interpretan: escribí la secuencia completa";
   return "";
 }
@@ -3012,7 +3013,7 @@ try { if (localStorage.getItem("squareq_pc_open") === "1") pcOpen(true); } catch
 ["Oficial: U R L B (120°, ' = antihorario). También se usan F y minúsculas (notación extendida) y rotaciones x y z. No hay giros dobles.","Official: U R L B (120°, ' = counterclockwise). F and lowercase (extended notation) and rotations x y z are also used. No double turns."],
 ["Solo números y barras, nada de letras: (x,y)/ . x = giros de 30° de la capa de arriba, y = capa de abajo (positivo = horario, negativo = antihorario, de -5 a 6). La barra / es el giro de 180° de la mitad derecha. Inverso: se invierte el orden y se cambia el signo de cada número.","Only numbers and slashes, no letters: (x,y)/ . x = 30° turns of the top layer, y = bottom layer (positive = clockwise, negative = counterclockwise, from -5 to 6). The slash / is the 180° turn of the right half. Inverse: reverse the order and flip the sign of each number."],
 ["Pines arriba: UR DR DL UL (uno), U R D L (dos), ALL (todos). Después el giro: número de 0 a 6 y signo, por ejemplo UR3+ o DL2-. y2 da vuelta el reloj. Inverso: se invierte el orden y + pasa a -.","Pins up: UR DR DL UL (one), U R D L (two), ALL (all). Then the turn: a number from 0 to 6 and a sign, e.g. UR3+ or DL2-. y2 flips the clock. Inverse: reverse the order and + becomes -."],
-["Caras: U D F B L R BL BR (120° horario; ' = antihorario; no existe el 2). Capas internas/anchas: minúsculas u d f b l r bl br, o con w (BRw). Capas del medio: M N E S. Rotaciones: x y z. OJO: BL y BR son UNA cara cada una; si querés B y después L, escribilos con espacio (B L).","Faces: U D F B L R BL BR (120° clockwise; ' = counterclockwise; there is no 2). Inner/wide layers: lowercase u d f b l r bl br, or with w (BRw). Middle layers: M N E S. Rotations: x y z. NOTE: BL and BR are ONE face each; if you want B and then L, write them with a space (B L)."],
+["Caras: U D F B L R BL BR (también Bl Br), 120° horario; ' = antihorario; 2 = dos veces. Anchas: Rw o minúsculas (r). Capa del medio: Rs. Rotaciones del puzzle: Uo Fo Ro Lo (o x y z). Giros de vértice: Rt Lt Ft (90°). Triggers: S = R' L R L' (sledge) y H = R B' R' B (hedge). OJO: BL y BR son UNA cara cada una; si querés B y después L, escribilos con espacio (B L).","Faces: U D F B L R BL BR (also Bl Br), 120° clockwise; ' = counterclockwise; 2 = twice. Wide: Rw or lowercase (r). Middle slice: Rs. Puzzle rotations: Uo Fo Ro Lo (or x y z). Vertex turns: Rt Lt Ft (90°). Triggers: S = R' L R L' (sledge) and H = R B' R' B (hedge). NOTE: BL and BR are ONE face each; if you want B and then L, write them with a space (B L).","Faces: U D F B L R BL BR (também Bl Br), 120° horário; ' = anti-horário; 2 = duas vezes. Largas: Rw ou minúsculas (r). Camada do meio: Rs. Rotações do puzzle: Uo Fo Ro Lo (ou x y z). Giros de vértice: Rt Lt Ft (90°). Triggers: S = R' L R L' (sledge) e H = R B' R' B (hedge). ATENÇÃO: BL e BR são UMA face cada; se quiser B e depois L, escreva com espaço (B L)."],
 ["No se valida nada. El inverso invierte el orden y cambia ' en cada giro (R2 queda igual).","Nothing is validated. The inverse reverses the order and flips ' on each move (R2 stays the same)."],
 ["eso parece notación de Square-1","that looks like Square-1 notation"],["en Square-1 se usan números (x,y) y «/», no letras","Square-1 uses numbers (x,y) and “/”, not letters"],
 ["en Pyraminx no hay giros dobles","Pyraminx has no double turns"],["en FTO los giros de cara son de 120°: no existe el 2","in FTO face turns are 120°: there is no 2"],
@@ -14338,6 +14339,18 @@ lnk();setInterval(lnk,1500);
   });
   if (dj) { new MutationObserver(dj.sync).observe(document.body, { attributes: true, attributeFilter: ["class"] }); dj.sync(); }
 })();
+</script>
+<!-- ===== Cabecera: un solo menú abierto a la vez (idioma, letra, perfil) ===== -->
+<script>
+/* en fase de captura: corre antes que cada botón, aunque ese botón frene la propagación del click */
+document.addEventListener("click", function (e) {
+  [].forEach.call(document.querySelectorAll(".sqlang"), function (box) {
+    if (box.contains(e.target)) return;
+    var menu = box.querySelector(".sqmenu"), btn = box.querySelector(":scope > button");
+    if (menu) menu.classList.add("hidden");
+    if (btn && btn.hasAttribute("aria-expanded")) btn.setAttribute("aria-expanded", "false");
+  });
+}, true);
 </script>
 <!-- ===== Apariencia de los timers: un solo ajuste (squareq_look) para todos ===== -->
 <style>
