@@ -779,6 +779,16 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
   #viewLearn button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
   #viewLearn select,#viewLearn input[type=text],#viewLearn input:not([type]){max-width:100%}
 </style>
+<style>
+.pcwarn{display:flex;gap:12px;align-items:flex-start;margin:10px 0;padding:14px 16px;border:3px solid #c62828;border-radius:10px;background:#ffd600;color:#1a1200;text-align:left;animation:pcwarn 1.6s ease-in-out 4}
+.pcwarn-i{font-size:28px;line-height:1.1}
+.pcwarn strong{display:block;font-size:1.15em;font-weight:800}
+.pcwarn p{margin:4px 0 0;color:inherit;line-height:1.4}
+.pcwarn>div{display:none}
+html[lang^="es"] .pcwarn>div[lang="es"],html[lang^="en"] .pcwarn>div[lang="en"],html[lang^="pt"] .pcwarn>div[lang="pt"]{display:block}
+@keyframes pcwarn{50%{box-shadow:0 0 0 7px rgba(198,40,40,.4)}}
+@media (prefers-reduced-motion:reduce){.pcwarn{animation:none}}
+</style>
 </head>
 <body>
 <button class="sqskip" type="button" onclick="var m=document.querySelector('main:not(.hidden)');if(m){m.setAttribute('tabindex','-1');m.focus();}">Saltar al contenido</button>
@@ -821,6 +831,7 @@ var BIG = /^(practicador_algs_v1|squareq_timer_v1|squareq_split_v1|squareq_trash
   <!-- CARPETAS PRE-CARGADAS -->
   <section class="panel home pcg" id="pcg">
     <h2 style="margin:0"><button id="pcTog" class="pctog" aria-expanded="false" aria-controls="pcWrap"><span id="pcAr">▸</span> ⭐ Carpetas pre-cargadas <span id="pcCount"></span></button></h2>
+    <div class="pcwarn" role="note"><span class="pcwarn-i" aria-hidden="true">🚧</span><div lang="es"><strong>Métodos en reparación</strong><p>Muchos métodos están siendo <b>reparados</b> y los que aparecen visibles por ahora no son muy buenos. Disculpen las molestias.</p></div><div lang="en"><strong>Methods under repair</strong><p>Many methods are being <b>repaired</b>, and the ones currently visible are not very good. Sorry for the inconvenience.</p></div><div lang="pt"><strong>Métodos em reparo</strong><p>Muitos métodos estão sendo <b>consertados</b> e os que aparecem visíveis no momento não são muito bons. Desculpem o transtorno.</p></div></div>
     <div id="pcWrap" class="hidden" style="margin-top:6px">
     <div class="meta" style="margin:0 0 6px">Carpetas armadas y revisadas, listas para sumar a las tuyas. Se agregan como copia: tus tiempos y errores arrancan en cero.</div>
     <div id="pcBody"></div>
@@ -13041,7 +13052,7 @@ function library(R) {
   [["pre", "crPre"], ["file", "crFile"], ["empty", "crEmpty"]].concat(hid.length ? [["tr", "crTr"]] : []).forEach(([k, lb]) => { const b = btn(u(lb), () => { ui.add = ui.add === k ? "" : k; render(); }, "small"); b.setAttribute("aria-pressed", String(ui.add === k)); tabs.append(b); });
   p.append(tabs);
   if (ui.add === "pre") {
-    const pre = D().pre(); p.append(el("div", "meta", u("preHint")));
+    const pre = D().pre(); p.append(el("div", "meta", u("preHint"))); { const w = document.querySelector("#pcg .pcwarn"); if (w) p.append(w.cloneNode(true)); }
     if (pre === null) p.append(el("div", "meta", u("preNone"))); else if (!pre.length) p.append(el("div", "meta", u("preEmpty")));
     else pre.forEach(z => { const row = el("div", "lr-tag"), have = fs.some(x => x.name.toLowerCase() === z.name.toLowerCase()), n = el("span", "grow", `${z.name} · ${u("casesN")(z.cases.length)}`), b = btn(have ? u("have") : u("add"), async () => { const w = await ask(z.name); window.sqGo("learn/" + addMethod(z, w, false)); }, "small"); b.disabled = have; row.append(n, b); p.append(row); });
   } else if (ui.add === "file") {
