@@ -12,6 +12,9 @@ concurrency:
   group: mezclas-tnoodle
   cancel-in-progress: false
 
+env:
+  TNOODLE_LIB: v0.20.2   # versión de la librería oficial (thewca/tnoodle-lib). Para actualizar, cambiá solo esto
+
 jobs:
   scrambles:
     runs-on: ubuntu-latest
@@ -24,100 +27,91 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Bajar TNoodle CLI
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Compilar TNoodle oficial
         run: |
-          mkdir -p tnoodle && cd tnoodle
-          for r in SpeedcuberOSS/tnoodle-cli jhale1805/tnoodle-cli; do
-            gh release download --repo "$r" --pattern 'tnoodle-cli-*.jar' && break || true
-          done
-          ls -la
-          ls tnoodle-cli-*.jar >/dev/null 2>&1 || { echo "::error::No se pudo bajar TNoodle CLI"; exit 1; }
+          T="$RUNNER_TEMP/tn"
+          git clone --depth 1 --branch "$TNOODLE_LIB" https://github.com/thewca/tnoodle-lib.git "$T/lib"
+          mkdir -p "$T/stub/org/slf4j" "$T/stub/org/timepedia/exporter/client" "$T/classes"
+
+          # reemplazos mínimos de dos dependencias que no hacen falta para generar (registro de mensajes y exportación web)
+          cat > "$T/stub/org/slf4j/Logger.java" <<'J'
+          package org.slf4j;
+          public interface Logger { default void info(String m, Object... a) {} default void debug(String m, Object... a) {} }
+          J
+          cat > "$T/stub/org/slf4j/LoggerFactory.java" <<'J'
+          package org.slf4j;
+          public class LoggerFactory { public static Logger getLogger(Class<?> c) { return new Logger() {}; } }
+          J
+          P="$T/stub/org/timepedia/exporter/client"
+          echo 'package org.timepedia.exporter.client; public @interface Export { String value() default ""; }' > "$P/Export.java"
+          echo 'package org.timepedia.exporter.client; public @interface ExportClosure {}' > "$P/ExportClosure.java"
+          echo 'package org.timepedia.exporter.client; public @interface NoExport {}' > "$P/NoExport.java"
+          echo 'package org.timepedia.exporter.client; public interface Exportable {}' > "$P/Exportable.java"
+
+          cat > "$T/Gen.java" <<'J'
+          import org.worldcubeassociation.tnoodle.scrambles.Puzzle;
+          import org.worldcubeassociation.tnoodle.scrambles.PuzzleRegistry;
+          import java.nio.charset.StandardCharsets;
+          import java.nio.file.*;
+
+          /* uso: Gen PUZZLE CANTIDAD ARCHIVO  ->  array JSON de mezclas */
+          public class Gen {
+              public static void main(String[] args) throws Exception {
+                  Puzzle p = PuzzleRegistry.valueOf(args[0]).getScrambler();
+                  int n = Integer.parseInt(args[1]);
+                  StringBuilder out = new StringBuilder("[");
+                  for (int i = 0; i < n; i++) {
+                      String s = p.generateScramble().trim();
+                      if (s.isEmpty()) throw new IllegalStateException("mezcla vacia");
+                      out.append(i == 0 ? "\"" : ", \"")
+                         .append(s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\r", "").replace("\n", "\\n"))
+                         .append('"');
+                  }
+                  Files.write(Paths.get(args[2]), out.append(']').toString().getBytes(StandardCharsets.UTF_8));
+                  System.exit(0);
+              }
+          }
+          J
+
+          SRC=$(find "$T"/lib/{min2phase,threephase,sq12phase,fto3phase,svglite,scrambles}/src/main/java "$T/stub" -name '*.java')
+          javac -encoding utf-8 -nowarn -d "$T/classes" $SRC "$T/Gen.java"
 
       - name: Generar mezclas
         run: |
           set +e   # un puzzle que falle no debe frenar a los demás
-          JAR=$(ls tnoodle/tnoodle-cli-*.jar | grep -v sources | head -n1)
-          echo "Usando $JAR"
           mkdir -p scrambles
           : > "$RUNNER_TEMP/fallos.txt"
 
-          # nombres de puzzles que acepta esta versión del CLI (queda en el log para diagnosticar)
-          PUZ=$(java -jar "$JAR" puzzles 2>&1)
-          echo "---- puzzles disponibles ----"; echo "$PUZ"; echo "-----------------------------"
-          # si el CLI nombra al megaminx de otra forma, se detecta solo
-          EXTRA_MINX=$(echo "$PUZ" | grep -ioE '[a-z0-9_-]*(mega|minx)[a-z0-9_-]*' | tr 'A-Z' 'a-z' | sort -u | tr '\n' ' ')
-
-          # Valida y normaliza: deja SIEMPRE un array JSON de strings (las mezclas de Megaminx van con saltos de línea adentro)
-          cat > "$RUNNER_TEMP/validar.py" <<'PY'
-          import json, sys
-          f, n = sys.argv[1], int(sys.argv[2])
-          raw = open(f, encoding="utf-8", errors="replace").read()
-          try:
-              d = json.loads(raw)
-          except Exception:
-              d = None
-          def pick(x):
-              if isinstance(x, str):
-                  return x
-              if isinstance(x, dict):
-                  for k in ("scrambleString", "scramble", "s", "text"):
-                      if isinstance(x.get(k), str):
-                          return x[k]
-              return None
-          if isinstance(d, dict):
-              for k in ("scrambles", "data", "items"):
-                  if isinstance(d.get(k), list):
-                      d = d[k]
-                      break
-          if isinstance(d, list):
-              items = [pick(x) for x in d]
-          else:
-              raw = raw.replace("\r", "")
-              blocks = [b.strip() for b in raw.split("\n\n") if b.strip()]
-              items = blocks if len(blocks) > 1 else [l.strip() for l in raw.split("\n") if l.strip()]
-          items = [i.strip() for i in items if i and i.strip()]
-          if len(items) < max(1, n // 2):
-              print("   pocas mezclas válidas:", len(items), "de", n)
-              sys.exit(1)
-          json.dump(items, open(f, "w", encoding="utf-8"), ensure_ascii=False)
-          print("   ", len(items), "mezclas válidas")
-          PY
-
+          # gen ARCHIVO NOMBRE_EN_TNOODLE CANTIDAD ; reintenta porque a veces un puzzle se queda colgado
           gen() {
-            local pool=$1 n=$2 p; shift 2
-            local tmp="scrambles/$pool.tmp" err="scrambles/$pool.err"
-            for p in "$@"; do
+            local pool=$1 p=$2 n=$3 i tmp="scrambles/$1.tmp"
+            for i in 1 2 3; do
               rm -f "$tmp"
-              echo "== $pool: probando puzzle=$p ($n mezclas)"
-              if timeout 25m java -jar "$JAR" scramble --puzzle "$p" --count "$n" --output "$tmp" >"$err" 2>&1 && [ -s "$tmp" ]; then
-                if python3 "$RUNNER_TEMP/validar.py" "$tmp" "$n"; then
-                  mv "$tmp" "scrambles/$pool.json"; rm -f "$err"
-                  echo "OK    $pool (puzzle=$p, $n mezclas)"; echo "- OK $pool (\`$p\`)" >> "$GITHUB_STEP_SUMMARY"
-                  return 0
-                fi
-              else
-                echo "   no funcionó con '$p': $(tail -n 3 "$err" | tr '\n' ' ' | cut -c1-300)"
+              echo "== $pool: intento $i ($n mezclas)"
+              if timeout 15m java -cp "$RUNNER_TEMP/tn/classes" Gen "$p" "$n" "$tmp" && [ -s "$tmp" ]; then
+                mv "$tmp" "scrambles/$pool.json"
+                echo "OK    $pool"; echo "- OK $pool" >> "$GITHUB_STEP_SUMMARY"
+                return 0
               fi
+              echo "   falló o tardó más de 15 minutos"
             done
-            echo "FALLO $pool (probé: $*)"; echo "- FALLO $pool (probé: $*)" >> "$GITHUB_STEP_SUMMARY"
+            echo "FALLO $pool"; echo "- FALLO $pool" >> "$GITHUB_STEP_SUMMARY"
             echo "$pool" >> "$RUNNER_TEMP/fallos.txt"
-            rm -f "$tmp" "$err"; return 1
+            rm -f "$tmp"
           }
 
-          gen 333   1000 three 333
-          gen 222   1000 two 222
-          gen 444   1000 four 444
-          gen 555   1000 five 555
-          gen 666   1000 six 666
-          gen 777   1000 seven 777
-          gen pyra  1000 pyra pyram pyraminx
-          gen skewb 1000 skewb
-          gen sq1   1000 sq1 squareone square1
-          gen clock 1000 clock
-          gen minx  1000 mega minx megaminx $EXTRA_MINX
-          rm -f scrambles/*.tmp scrambles/*.err
+          gen 333   THREE 1000
+          gen 222   TWO   1000
+          gen 444   FOUR  1000
+          gen 555   FIVE  1000
+          gen 666   SIX   1000
+          gen 777   SEVEN 1000
+          gen pyra  PYRA  1000
+          gen skewb SKEWB 1000
+          gen sq1   SQ1   1000
+          gen clock CLOCK 1000
+          gen minx  MEGA  1000
+          gen fto   FTO   1000
           ls -la scrambles
           exit 0
 
