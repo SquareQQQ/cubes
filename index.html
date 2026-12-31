@@ -98,7 +98,7 @@ function show(o){
 window.sqPrivOk=ok;
 window.sqPrivGate=function(cb){if(rec()){if(ok())loadGC(0);cb();return}show({first:1,onDone:cb})};
 window.sqPrivShow=function(){if(!document.getElementById("sqPriv"))show({})};
-window.sqPrivNeed=function(after){if(ok()){if(after)after();return true}if(!document.getElementById("sqPriv"))show({onAccept:after});return false};
+window.sqPrivNeed=function(after){if(ok())return true;if(!document.getElementById("sqPriv"))show({onAccept:after});return false};
 if(ok())loadGC(0);
 })();</script>
 <script>
@@ -10351,6 +10351,7 @@ async function camOn() {
   CAM.vid.srcObject = CAM.st; CAM.vid.play().catch(() => {}); $("rmCam").setAttribute("aria-pressed", "true");
 }
 function camPanel() {
+  const old = $("camPanel"); if (old) old.remove();
   const p = el("div"); p.id = "camPanel"; p.setAttribute("role", "dialog");
   const box = el("div"), slot = el("div"), lab = el("label", "meta", camT("Guardar solo si tarda hasta (segundos, vacío = todas)", "Keep only if up to (seconds, empty = all)", "Guardar só se levar até (segundos, vazio = todas)")), inp = document.createElement("input"), row = el("div", "row"), msg = el("div", "meta");
   inp.type = "number"; inp.min = "0"; inp.step = "0.1"; inp.inputMode = "decimal"; inp.value = camMax() || ""; inp.onchange = () => { dset().camMax = Math.max(0, +inp.value || 0); save(); };
@@ -11832,16 +11833,39 @@ window.sqRunMenu = runMenu;
   const a3 = afterEdit; afterEdit = function () { a3.apply(this, arguments); sync(); };   /* también tras «Deshacer» */
   const st = document.createElement("style"); st.textContent = "#rmQuick{justify-content:center;gap:12px;margin:0;flex:none}#rmQuick.hidden{display:none}#tmRun.wk #rmQX{display:none}@media (min-width:761px){#rmQuick{display:none}}#rmQuick button{min-width:56px;min-height:40px;font-weight:700}"; document.head.append(st);
 }
+/* cancelar una solve (o la inspección) que arrancó sin querer: no se guarda nada y queda la misma mezcla */
+function cancelSolve() {
+  if (!R.open || R.weekly || (R.phase !== "running" && !R.iOn)) return;
+  if (R.phase === "running" && R.fromStack) SM.skip = true;   /* el Stackmat sigue corriendo: no volver a arrancar hasta que se reinicie */
+  cancelAnimationFrame(R.raf); if (R.iOn) inspStop(); camStop(); BT.run = false; BT.mv = []; clearTimeout(BT.pend && BT.pend.t); BT.pend = null;
+  clearTimeout(R.hT); R.phase = "idle"; R.down = false; R.ready = false; R.pen = 0; R.dnf = false; R.cool = performance.now() + 450;
+  $("tmRun").classList.remove("tmfocus"); showLast(); cmtSync();
+  $("rmMsg").textContent = LG3("Solve cancelada: seguís con la misma mezcla.", "Solve cancelled: same scramble.", "Solve cancelada: mesmo embaralhamento.");
+  $("rmCancel").classList.add("hidden");
+}
+{
+  const b = el("button", "small hidden"); b.id = "rmCancel"; b.type = "button";
+  const label = () => { b.textContent = "✕ " + LG3("Cancelar", "Cancel", "Cancelar"); };
+  const sync = () => { label(); b.classList.toggle("hidden", !(R.open && !R.weekly && (R.phase === "running" || R.iOn))); };
+  b.onclick = () => { b.blur(); cancelSolve(); };
+  $("tmRun").querySelector(".tmmid").append(b);
+  const s4 = startSolve, f4 = finish, i4 = inspStart, c4 = closeRun;
+  startSolve = function (now, fs) { s4(now, fs); sync(); };
+  finish = function (ms, manual) { f4(ms, manual); sync(); };
+  inspStart = function () { i4(); sync(); };
+  closeRun = function () { c4(); sync(); };
+  const st = document.createElement("style"); st.textContent = "#tmRun .tmmid{position:relative}#rmCancel{position:absolute;right:10px;bottom:10px;z-index:30;min-height:36px;opacity:.55}#rmCancel:hover,#rmCancel:focus-visible{opacity:1}#rmCancel.hidden{display:none}"; document.head.append(st);
+}
 /* tocar la imagen de la mezcla la agranda o achica (sin arrancar el timer) */
 $("rmPrev").addEventListener("click", e => { if (mqPhone.matches && !e.target.closest("button")) $("rmPrev").classList.toggle("big"); });
 const pad = $("tmRun");
-pad.addEventListener("pointerdown", e => { if (R.phase !== "running" && e.target.closest("#rmPrev,#rmSheet,#rmFoot")) return; if (e.target.closest("button,a,input,select,textarea,.tmside,#rmRes,#rmCmtBox,.stkmenu")) { if (R.phase === "running") { e.preventDefault(); down(performance.now()); } return; } e.preventDefault(); down(performance.now()); });
+pad.addEventListener("pointerdown", e => { if (e.target.closest("#rmCancel")) return; if (R.phase !== "running" && e.target.closest("#rmPrev,#rmSheet,#rmFoot")) return; if (e.target.closest("button,a,input,select,textarea,.tmside,#rmRes,#rmCmtBox,.stkmenu")) { if (R.phase === "running") { e.preventDefault(); down(performance.now()); } return; } e.preventDefault(); down(performance.now()); });
 addEventListener("pointerup", () => { if (R.open) up(performance.now()); });
 addEventListener("keydown", e => {
   if (!R.open || e.repeat) return;
   if (!$("tmDlg").classList.contains("hidden")) { if (e.code === "Escape") $("tmDlg").classList.add("hidden"); return; }   /* con un cuadro abierto, las teclas no activan el timer */
   if (!runSheet.classList.contains("hidden")) { if (e.code === "Escape") runMenu(false); return; }
-  if (e.code === "Escape") { closeRun(); return; }
+  if (e.code === "Escape") { if (!R.weekly && (R.phase === "running" || R.iOn)) cancelSolve(); else closeRun(); return; }
   if (e.target.closest && e.target.closest("input,textarea,select")) return;
   if (R.phase === "running") { e.preventDefault(); down(performance.now()); return; }
   if ((e.code === "ArrowLeft" || e.code === "ArrowRight") && R.scrs && R.scrs.length > 1) { e.preventDefault(); showPart((R.si + (e.code === "ArrowRight" ? 1 : -1) + R.scrs.length) % R.scrs.length); return; }
@@ -11883,6 +11907,7 @@ function stPkt(p) {
   stkSay("Stackmat: Ok · " + fmt(p.ms));
   if (!R.open || !$("tmDlg").classList.contains("hidden") || (R.rec && !$("rmRes").classList.contains("hidden"))) return;
   const now = performance.now();
+  if (SM.skip) { if (p.ms === 0) SM.skip = false; return; }
   if (R.phase === "idle" && now > R.cool) {
     if (p.st === " " || (moving && p.ms < 3000 && p.st !== "S")) { startSolve(now, true); setTime(fmt(p.ms), "run"); }
     else if (p.st === "A") setTime("0.00", "ready");
