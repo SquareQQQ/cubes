@@ -2984,7 +2984,7 @@ try { if (localStorage.getItem("squareq_pc_open") === "1") pcOpen(true); } catch
 ["Más recientes","Newest first","Mais recentes"],["Más rápidos primero","Fastest first","Mais rápidos primeiro"],["Más lentos primero","Slowest first","Mais lentos primeiro"],["Más antiguos","Oldest first","Mais antigos"],
 ["Borrar categoría","Delete category","Apagar categoria"],["¿Seguro? Se borran sus tiempos","Sure? Its times will be deleted","Tem certeza? Os tempos serão apagados"],["✕ Salir","✕ Exit","✕ Sair"],["Inspección: sí","Inspection: on","Inspeção: sim"],["Inspección: no","Inspection: off","Inspeção: não"],
 ["Borrar último","Delete last","Apagar último"],["Reiniciar","Restart","Reiniciar"],["No hay solves en este rango.","No solves in this range.","Não há solves neste intervalo."],
-["⏱ Tiempo de inspección · tocá para iniciar","⏱ Inspection time · tap to start","⏱ Tempo de inspeção · toque para iniciar"],
+["Tiempo de inspección · tocá para iniciar","Inspection time · tap to start","Tempo de inspeção · toque para iniciar"],
 ["Tocá «Inspección» para la cuenta de 15 s, o mantené apretado y soltá para empezar directo","Tap “Inspection” for the 15 s countdown, or hold and release to start right away","Toque em «Inspeção» para a contagem de 15 s, ou segure e solte para começar direto"],
 ["Mantené apretado y soltá para empezar","Hold and release to start","Segure e solte para começar"],["Mezcla de TNoodle","TNoodle scramble","Embaralhamento do TNoodle"],
 ["Mezcla generada en el navegador (falta el pool de TNoodle)","Scramble generated in the browser (TNoodle pool missing)","Embaralhamento gerado no navegador (falta o pool do TNoodle)"],
@@ -10332,9 +10332,10 @@ function restoreTag(d) {
 }
 window.sqTrash.reg("tag", it => restoreTag(it.data) ? { ok: true } : { ok: false, why: "exists" });
 /* Iconos: un texto que empieza con {nombre} se muestra con ese dibujo */
-const ICOP = { camera: "M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7", flip: "M4 12a8 8 0 0 1 14-5M18 3v4h-4M20 12a8 8 0 0 1-14 5M6 21v-4h4", download: "M12 3v12m-5-5 5 5 5-5M4 21h16", share: "M12 15V3m-5 5 5-5 5 5M5 12v9h14v-9",
+const ICOP = { hand: "M7 13V6.5a1.5 1.5 0 0 1 3 0V11V4a1.5 1.5 0 0 1 3 0v7V5a1.5 1.5 0 0 1 3 0v7V8a1.5 1.5 0 0 1 3 0v7c0 4-2.8 7-6.5 7S7 20.5 5.5 17.5l-2-4a1.5 1.5 0 0 1 2.5-1.6L7 13.5", camera: "M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7", flip: "M4 12a8 8 0 0 1 14-5M18 3v4h-4M20 12a8 8 0 0 1-14 5M6 21v-4h4", download: "M12 3v12m-5-5 5 5 5-5M4 21h16", share: "M12 15V3m-5 5 5-5 5 5M5 12v9h14v-9",
   square: "M4 4h16v16H4z", phone: "M7 2h10v20H7zM11 18h2", copy: "M9 9h11v11H9zM5 15H4V4h11v1", letter: "M5 20 12 4l7 16M8 14h8", play: "M7 4v16l13-8z", video: "M3 6h12v12H3zM15 10l6-3v10l-6-3z", chart: "M4 20h17M7 20v-7M12 20V5M17 20v-10", trash: "M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14", headset: "M4 15v-3a8 8 0 0 1 16 0v3M4 14h4v6H4zM16 14h4v6h-4z",
   mic: "M9 3h6v10H9zM5 11a7 7 0 0 0 14 0M12 18v3", timer: "M12 6a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 14V9M9 2h6", cube: "M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10", learn: "M9 3h6M10 3v6l-6 11h16L14 9V3" };
+window.sqIco = k => icoSvg(k);
 const icoSvg = k => `<svg viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.2em;margin-right:6px"><path d="${ICOP[k]}"/></svg>`;
 function icz(n) { const m = /^\{(\w+)\} ?/.exec(n.textContent); if (m) { n.textContent = n.textContent.slice(m[0].length); n.insertAdjacentHTML("afterbegin", icoSvg(m[1])); } return n; }
 /* ---- Cámara: graba la solve (con mezcla y tiempo) y la guarda solo en este dispositivo ---- */
@@ -10463,7 +10464,11 @@ function drawSet() {
   const tl = el("label"), tc = document.createElement("input"); tc.type = "checkbox"; tc.id = "tmTap"; tc.checked = !!dset().tapStart; tc.onchange = () => { dset().tapStart = tc.checked; save(); };
   tl.style.cssText = "display:block;margin:8px 0"; tl.append(tc, " " + T3("Empezar con un toque, sin mantener apretado (no se usa con Stackmat)", "Start with a single tap, no holding (not used with Stackmat)", "Começar com um toque, sem segurar (não se usa com Stackmat)"));
   const il = el("label", "meta", T3("Cómo empieza la inspección ", "How inspection starts ", "Como começa a inspeção ")), is = choose([["cst", T3("Espacio o toque (como csTimer)", "Space or tap (like csTimer)", "Espaço ou toque (como csTimer)")], ["btn", T3("Tocando el cuadro de inspección (recomendado para Stackmat)", "Tapping the inspection box (recommended for Stackmat)", "Tocando o quadro de inspeção (recomendado para Stackmat)")]]);
-  is.value = cstMode() ? "cst" : "btn"; is.style.maxWidth = "100%"; is.onchange = () => { dset().inspMode = is.value; save(); }; il.append(is); box.append(tl, il);
+  is.value = D.set && D.set.inspMode === "btn" ? "btn" : "cst"; is.style.maxWidth = "100%"; is.onchange = () => { dset().inspMode = is.value; save(); }; il.append(is); box.append(tl, il);
+  if (padsScreen.matches) {
+    const pl = el("label"), pc = document.createElement("input"); pc.type = "checkbox"; pc.id = "tmPads2"; pc.checked = !!dset().pads2; pc.onchange = () => { dset().pads2 = pc.checked; save(); };
+    pl.style.cssText = "display:block;margin:8px 0"; pl.append(pc, " " + T3("Modo 2 pads: apretá los dos botones a la vez, como en un timer físico (no se usa con Stackmat)", "2-pad mode: press both buttons at once, like a physical timer (not used with Stackmat)", "Modo 2 pads: aperte os dois botões ao mesmo tempo, como num timer físico (não se usa com Stackmat)")); box.append(pl);
+  }
   const r = document.querySelector('input[name="tmDisp"][value="' + dispMode() + '"]'); if (r) r.checked = true;
   $("tmNc").checked = !!(D.set && D.set.nc); $("tmInspLen").value = String(inspLen()); drawBeeps();
 }
@@ -10684,7 +10689,7 @@ function duel() { const d = dlg(T3("Duelo local", "Local duel", "Duelo local")),
     pad.onpointerup = () => { if (!armed) return; armed = false; t0 = performance.now(); const tick = () => { if (!t0 || !d.p.isConnected) return; pad.textContent = ((performance.now() - t0) / 1000).toFixed(2); requestAnimationFrame(tick); }; tick(); }; wrap.append(pad); });
   const scr = el("code", "", String(window.sqCore.fallbackScramble("333"))), mid = el("div"); let turned = false;
   scr.style.cssText = "display:block;text-align:center;font-size:1.05rem;padding:4px 0";
-  const turn = btnE("⇅ " + T3("Girar mezcla", "Flip scramble", "Virar embaralhamento"), () => { turned = !turned; scr.style.transform = turned ? "rotate(180deg)" : ""; turn.setAttribute("aria-pressed", String(turned)); }, "small");
+  const turn = btnE("{flip} " + T3("Girar mezcla", "Flip scramble", "Virar embaralhamento"), () => { turned = !turned; scr.style.transform = turned ? "rotate(180deg)" : ""; turn.setAttribute("aria-pressed", String(turned)); }, "small");
   turn.setAttribute("aria-pressed", "false"); turn.style.alignSelf = "center"; mid.style.cssText = "display:flex;flex-direction:column;gap:6px"; mid.append(scr, turn); wrap.insertBefore(mid, wrap.children[1]); d.b.append(wrap); wrap.querySelectorAll(":scope > button").forEach(p => p.classList.add("sqk-pad")); { const lk = el("button", "small sqk-open"); lk.type = "button"; d.b.append(lk); } d.add(T3("Nueva mezcla", "New scramble", "Novo embaralhamento"), () => { scr.textContent = String(window.sqCore.fallbackScramble("333")); }); d.end(); }
 /* accesos */
 const addX4 = () => {
@@ -10732,7 +10737,7 @@ const fs0 = fmcScramble; fmcScramble = function () { const o = String(D.fmcMine 
 new MutationObserver(() => { appCards(); fmcBox(); }).observe(document.body, { childList: true, subtree: true }); setTimeout(() => { appCards(); fmcBox(); favRow(); const k = jget("squareq_start", ""); if (k && !location.hash.replace("#", "")) openTool(k); }, 600);
 const xl5 = window.sqExtraLang; window.sqExtraLang = () => { const k = APP && APP.key; closeApp(); xl5(); setTimeout(() => { appCards(); fmcBox(); favRow(); if (k) openApp(k); }, 100); };
 /* ---- Inicio de la inspección estilo csTimer y color fijo mientras se mantiene apretado ---- */
-const cstMode = () => !(D.set && D.set.inspMode === "btn");
+const cstMode = () => { if (D.set && D.set.inspMode === "btn") return false; try { return !padsOn(); } catch (e) { return true; } };   /* con 2 pads la inspección va con su botón */
 { const d0 = down, u0 = up, b0 = boxIdle; let arm = false;
   down = function (now) { if (R.open && R.inspOn && cstMode() && !R.iOn && R.phase !== "running") { if (now >= R.cool && !(R.rec && !$("rmRes").classList.contains("hidden"))) arm = true; return; } d0(now); };
   up = function (now) { if (arm) { arm = false; inspStart(); return; } u0(now); };
@@ -11621,7 +11626,7 @@ $("rmPeekBox").onclick = e => { const b = e.target.closest("button"); if (!b) re
 $("rmPeek").onclick = e => { R.peek = !R.peek; e.currentTarget.blur(); updPeek(); };
 const updProg = () => { $("rmAdd").classList.toggle("hidden", !(R.mode !== "avg" || R.sess.length < R.n)); $("rmProg").textContent = R.mode === "avg" ? `${R.sess.length}/${R.n}` : R.practice ? `${R.sess.length} ${LG3("de práctica", "practice", "de prática")}` : `${solvesOf(R.cat.id).length} solves`; if (R.sess.length !== R.n - 1) { R.peek = false; R.target = null; } updPeek(); };
 function tick() { if (R.phase === "running") { setTime(fmt(Math.floor(performance.now() - R.t0)), "run"); R.raf = requestAnimationFrame(tick); } }
-function boxIdle() { const b = $("rmIbox"); b.className = "tmibox"; b.textContent = "⏱ Tiempo de inspección · tocá para iniciar"; b.classList.toggle("hidden", !R.inspOn); }
+function boxIdle() { const b = $("rmIbox"); b.className = "tmibox"; b.innerHTML = icoSvg("timer") + " <span>Tiempo de inspección · tocá para iniciar</span>"; b.classList.toggle("hidden", !R.inspOn); }
 const inspLen = () => { const v = D.set && +D.set.inspLen; return v >= 5 && v <= 60 ? v : 15; };
 function inspStart() {
   if (!R.open || !R.inspOn || R.iOn || R.phase === "running") return; R.iOn = true; R.i0 = performance.now(); R.beeped = 0; R.bp = {};
@@ -11726,6 +11731,10 @@ $("rmIbox").onclick = () => inspStart();
 
 /* ---- Entrada: toque, teclado ---- */
 /* inicio con un toque (sin mantener): con un stackmat conectado (cable o Bluetooth) no se aplica */
+const padsScreen = window.matchMedia("(max-width:760px), (pointer:coarse) and (max-height:520px)");
+/* SM y BT van acá arriba: tapStart y padsOn los usan apenas carga la página */
+const SM = { on: false, ctx: null, stream: null, proc: null, bits: [], bytes: [], lvl: 0, last: 0, g: 0, peak: .05, pol: null, lastPkt: 0, prevSt: "", prevMs: null, same: 0 };
+const BT = { kind: "", name: "", conn: null, fl: null, run: false, mv: [], lastMv: 0, pend: null, rs: 0, busy: false };
 const tapStart = () => !!(D.set && D.set.tapStart) && !SM.on && !/^(timer|qiyi|learn)$/.test(BT.kind);
 function down(now) {
   if (!R.open || document.getElementById("sqPriv")) return;
@@ -11859,8 +11868,41 @@ function cancelSolve() {
 /* tocar la imagen de la mezcla la agranda o achica (sin arrancar el timer) */
 $("rmPrev").addEventListener("click", e => { if (mqPhone.matches && !e.target.closest("button")) $("rmPrev").classList.toggle("big"); });
 const pad = $("tmRun");
-pad.addEventListener("pointerdown", e => { if (e.target.closest("#rmCancel")) return; if (R.phase !== "running" && e.target.closest("#rmPrev,#rmSheet,#rmFoot")) return; if (e.target.closest("button,a,input,select,textarea,.tmside,#rmRes,#rmCmtBox,.stkmenu")) { if (R.phase === "running") { e.preventDefault(); down(performance.now()); } return; } e.preventDefault(); down(performance.now()); });
-addEventListener("pointerup", () => { if (R.open) up(performance.now()); });
+/* ---- modo 2 pads (solo celular): hay que apoyar las dos manos para preparar y para frenar ---- */
+const padsBox = el("div", "hidden"), padHeld = [new Set(), new Set()];
+const padsOn = () => padsScreen.matches && !!(D.set && D.set.pads2) && !SM.on && !/^(timer|qiyi|learn)$/.test(BT.kind);
+const padsBoth = () => padHeld[0].size > 0 && padHeld[1].size > 0;
+const padsPaint = () => [...padsBox.children].forEach((b, i) => b.classList.toggle("on", padHeld[i].size > 0));
+const padsSync = () => { const off = !padsOn(); if (padsBox.classList.contains("hidden") !== off) { padsBox.classList.toggle("hidden", off); if (R.open && !R.iOn) boxIdle(); } if (off || pad.classList.contains("hidden")) { padHeld.forEach(x => x.clear()); padsPaint(); } };
+padsBox.id = "rmPads";
+[0, 1].forEach(i => {
+  const b = el("div", "rmpad"); b.innerHTML = icoSvg("hand"); b.setAttribute("aria-label", "Pad " + (i + 1));
+  b.addEventListener("pointerdown", e => {
+    e.preventDefault(); e.stopPropagation(); const was = padsBoth(); padHeld[i].add(e.pointerId); padsPaint();
+    if (was || !padsBoth()) return;
+    if (R.phase === "running" && performance.now() - R.t0 < 300) return;
+    down(performance.now());
+  });
+  /* soltar cualquiera de las dos manos arranca (de eso se encarga el pointerup general) */
+  const lift = e => { padHeld[i].delete(e.pointerId); padsPaint(); };
+  b.addEventListener("pointerup", lift); b.addEventListener("lostpointercapture", lift);
+  b.addEventListener("pointercancel", e => { lift(e); if (R.down) { R.down = false; R.ready = false; clearTimeout(R.hT); showLast(); } });
+  b.addEventListener("contextmenu", e => e.preventDefault());
+  padsBox.append(b);
+});
+{
+  const st = document.createElement("style");
+  st.textContent = "#tmRun:has(#rmPads:not(.hidden)) #rmIbox{align-self:center;flex:none;min-width:min(86vw,320px);min-height:58px;border-style:solid;border-color:var(--accent);color:var(--ink)}#tmRun:has(#rmPads:not(.hidden)) #rmIbox.hidden{display:none}#rmPads{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;flex:none;height:clamp(96px,24vh,200px)}#rmPads.hidden{display:none}#rmPads .rmpad{flex:0 1 44%;display:flex;align-items:center;justify-content:center;font-size:2rem;border:2px solid var(--line);border-radius:18px;background:rgba(127,127,127,.14);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#rmPads .rmpad svg{width:52px;height:52px;stroke-width:1.5;opacity:.65;pointer-events:none}#rmPads .rmpad:first-child svg{transform:scaleX(-1)}#rmPads .rmpad.on svg{opacity:1}#rmPads .rmpad.on{border-color:#30a46c;background:rgba(48,164,108,.35)}";
+  document.head.append(st);
+  pad.insertBefore(padsBox, $("rmFoot"));
+  const mo = new MutationObserver(padsSync);
+  mo.observe(pad, { attributes: true, attributeFilter: ["class"] }); mo.observe($("rmStk"), { childList: true, characterData: true, subtree: true }); mo.observe($("rmStack"), { attributes: true });
+  padsScreen.addEventListener("change", padsSync); $("tmSetOk").addEventListener("click", padsSync); padsSync();
+}
+pad.addEventListener("pointerdown", e => { if (e.target.closest("#rmCancel")) return; padsSync();
+  /* con 2 pads, tocar el resto de la pantalla no prepara ni frena (los botones siguen andando) */
+  if (padsOn()) { if (R.phase === "running" || !e.target.closest("button,a,input,select,textarea")) { if (!e.target.closest("#rmPrev,#rmSheet,#rmFoot,.tmmid,.tmside") || R.phase === "running") e.preventDefault(); } return; } if (R.phase !== "running" && e.target.closest("#rmPrev,#rmSheet,#rmFoot")) return; if (e.target.closest("button,a,input,select,textarea,.tmside,#rmRes,#rmCmtBox,.stkmenu")) { if (R.phase === "running") { e.preventDefault(); down(performance.now()); } return; } e.preventDefault(); down(performance.now()); });
+addEventListener("pointerup", e => { if (!R.open || (padsOn() && !(e.target.closest && e.target.closest("#rmPads")))) return; up(performance.now()); });
 addEventListener("keydown", e => {
   if (!R.open || e.repeat) return;
   if (!$("tmDlg").classList.contains("hidden")) { if (e.code === "Escape") $("tmDlg").classList.add("hidden"); return; }   /* con un cuadro abierto, las teclas no activan el timer */
@@ -11874,7 +11916,6 @@ addEventListener("keydown", e => {
 addEventListener("keyup", e => { if (R.open && e.code === "Space") { if (e.target.closest && e.target.closest("input,textarea,select")) return; e.preventDefault(); up(performance.now()); } });
 
 /* ---- Stackmat (entrada de audio) ---- */
-const SM = { on: false, ctx: null, stream: null, proc: null, bits: [], bytes: [], lvl: 0, last: 0, g: 0, peak: .05, pol: null, lastPkt: 0, prevSt: "", prevMs: null, same: 0 };
 const stkSay = t => { const e = $("rmStk"); if (e && e.textContent !== t) e.textContent = t; };
 async function stackOn() {
   try {
@@ -11953,7 +11994,6 @@ function cubeFromScramble(s) {
 }
 
 /* ---- Bluetooth: timer GAN y cubo inteligente (GAN / MoYu AI 2023) ---- */
-const BT = { kind: "", name: "", conn: null, fl: null, run: false, mv: [], lastMv: 0, pend: null, rs: 0, busy: false };
 function stkMark() { const b = $("rmStack"); if (b) b.setAttribute("aria-pressed", String(!!(SM.on || BT.kind || (D.set && D.set.mk)))); }
 const btTr = t => t;   /* los estados se traducen solos (observador del DOM); el prompt usa sqTr */
 const btOk = () => R.open && $("tmDlg").classList.contains("hidden") && !(R.rec && !$("rmRes").classList.contains("hidden"));
@@ -12546,7 +12586,7 @@ const L = () => window.sqLangNow || "es";
 const t = (k, ...a) => { const v = (VT[L()] || VT.es)[k]; const w = v === undefined ? VT.es[k] : v; return typeof w === "function" ? w(...a) : w; };
 
 /* ---------- estado ---------- */
-let code, topic, key, cli, goT, lastChat = 0, inRoom = false, peek = false, my = null, mqttP = null, renderKey = "", statusS = { k: "st_conn" }, timers = [];
+let code, topic, key, cli, goT, lastChat = 0, inRoom = false, peek = false, my = null, mqttP = null, renderKey = "", oldApp = false, statusS = { k: "st_conn" }, timers = [];
 const me = { id: rid(), name: "", host: false }, peers = new Map(), chat = [];
 const st = { r: 1, ph: "scr", t: [], p: [] };
 let cfg = { pz: "333", pv: 0, md: "pts" };
@@ -12601,6 +12641,7 @@ async function onMsg(p) {
     peers.set(m.id, { n: nm, r, ph: PH.includes(d.ph) ? d.ph : "scr", t: num(d.t), p: num(d.p), ab: !!d.ab, seen: Date.now() }); seenMax.add(m.id);
     if (isNew) sys("joined", nm);
     const dpv = Number.isFinite(+d.pv) && +d.pv > 0 && +d.pv < 4e12 ? Math.floor(+d.pv) : 0;   /* Date.now() no entra en 32 bits: con «| 0» la mitad de las veces quedaba negativo y los invitados se quedaban en 3x3 */
+    if (dpv && d.pz && !core().POOLS[d.pz]) oldApp = true;
     if (dpv > cfg.pv && core().POOLS[d.pz]) { cfg = { pz: d.pz, pv: dpv, md: d.md === "elim" ? "elim" : "pts" }; applyCfgUi(); ensurePool(); }
     if (st.ph === "scr" && r > st.r) { st.r = r; bcast(); }
     if (st.ph === "rdy") maybeGo();
@@ -12619,7 +12660,8 @@ const live = () => [...peers.entries()].filter(([, p]) => Date.now() - p.seen < 
 
 /* ---------- flujo de la ronda ---------- */
 function setPh(ph) { st.ph = ph; bcast(); upd(); }
-function ready() { if (st.ph !== "scr") return; setPh("rdy"); maybeGo(); }
+const waitCfg = () => !me.host && !cfg.pv;   /* invitado que todavía no recibió la categoría de la sala */
+function ready() { if (st.ph !== "scr" || waitCfg()) return; setPh("rdy"); maybeGo(); }
 const everyone = () => [{ id: me.id, n: me.name, t: st.t, r: st.r, ab: absent, me: 1 }, ...[...peers.entries()].map(([id, p]) => ({ id, ...p }))];
 function elimRecalc() {
   if (cfg.md !== "elim") { elim = { by: new Map(), win: null }; return; }
@@ -12677,9 +12719,9 @@ function vsStkMark() { const S = window.sqStackmat; $("vsStack").setAttribute("a
 function vsStkMenu(open) { const m = $("vsStkMenu"); m.classList.toggle("hidden", !open); $("vsStack").setAttribute("aria-expanded", String(open)); if (open) vsStkDraw(); }
 function vsStkDraw() {
   const S = window.sqStackmat, m = $("vsStkMenu"); m.innerHTML = ""; if (!S) return;
-  const items = [{ id: "cable", icon: "🎙", label: "Stackmat (cable)", on: () => S.isOn }, { id: "timer", icon: "⏱", label: "Stackmat con Bluetooth", on: () => S.btKind === "timer" }, { id: "qiyi", icon: "⏱", label: "Timer QiYi con Bluetooth", on: () => S.btKind === "qiyi" }];
-  if (cfg.pz === "333") items.push({ id: "cube", icon: "🧊", label: "Cubo con Bluetooth", on: () => S.btKind === "cube" });
-  items.forEach(it => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitem"); const lb = document.createElement("span"); lb.textContent = it.label; b.append(document.createTextNode((it.on() ? "✓ " : "") + it.icon + " "), lb);
+  const items = [{ id: "cable", icon: "mic", label: "Stackmat (cable)", on: () => S.isOn }, { id: "timer", icon: "timer", label: "Stackmat con Bluetooth", on: () => S.btKind === "timer" }, { id: "qiyi", icon: "timer", label: "Timer QiYi con Bluetooth", on: () => S.btKind === "qiyi" }];
+  if (cfg.pz === "333") items.push({ id: "cube", icon: "cube", label: "Cubo con Bluetooth", on: () => S.btKind === "cube" });
+  items.forEach(it => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitem"); const lb = document.createElement("span"); lb.textContent = it.label; b.append(document.createTextNode(it.on() ? "✓ " : "")); b.insertAdjacentHTML("beforeend", window.sqIco(it.icon) + " "); b.append(lb);
     b.onclick = async () => {
       vsStkMenu(false); const was = it.on(); S.off(); $("vsStk").textContent = ""; $("vsStk").style.color = ""; vsStkMark(); if (was) return;
       if (it.id === "cable") { $("vsStk").textContent = t("stackWait"); const ok = await S.on(onPack); if (!ok) { $("vsStk").textContent = t("stackErr"); return; } vsStkMark(); sm.last = performance.now(); return; }
@@ -12694,8 +12736,9 @@ document.addEventListener("click", e => { const m = $("vsStkMenu"); if (m && !m.
 /* ---------- pantalla ---------- */
 function upd() {
   if (!inRoom) return; syncChat(); elimRecalc(); const m = $("vsMain"), scrShown = st.ph === "scr" || st.ph === "rdy" || peek, meOut = isOut(me.id), over = cfg.md === "elim" && !!elim.win;
-  const mine = st.t[st.r - 1], k = [meOut, over, elim.win, absent, cfg.md, st.ph, st.r, peek, cfg.pz, mine, st.p[st.r - 1], st.ph === "rdy" ? missing().join() : "", st.ph === "done" ? allDone() : "", L(), !!core().getPool(cfg.pz)].join("|");
+  const mine = st.t[st.r - 1], k = [meOut, over, elim.win, absent, cfg.md, st.ph, st.r, peek, cfg.pz, mine, st.p[st.r - 1], st.ph === "rdy" ? missing().join() : "", st.ph === "done" ? allDone() : "", L(), !!core().getPool(cfg.pz), waitCfg(), oldApp].join("|");
   if (k === renderKey) return; renderKey = k; cancelAnimationFrame(raf); m.replaceChildren();
+  if (waitCfg()) { const w = oldApp ? { es: "Esta sala usa una categoría que tu versión no tiene. Recargá la página para actualizar.", en: "This room uses a category your version does not have. Reload the page to update.", pt: "Esta sala usa uma categoria que a sua versão não tem. Recarregue a página para atualizar." } : { es: "Esperando la categoría de la sala… Si tarda, pedile a quien la creó que tenga la página abierta.", en: "Waiting for the room's category… If it takes long, ask the creator to keep the page open.", pt: "Esperando a categoria da sala… Se demorar, peça a quem a criou que mantenha a página aberta." }; m.append(h("div", w[L()] || w.es, "meta")); return; }
   m.append(h("div", t("round", st.r) + " · " + (core().POOLNAME[cfg.pz] || cfg.pz), "meta"));
   if (absent) m.append(h("div", t("absentNote"), "meta"));
   if (over) { const wn = everyone().find(p => p.id === elim.win); m.append(h("div", elim.win === me.id ? t("elimWinMe") : t("elimWin", wn ? wn.n : "?"), "tmtime")); return; }
@@ -12809,11 +12852,11 @@ async function join(c, host) {
   me.name = nm; me.host = !!host; try { localStorage.setItem("sqrace_name", nm); localStorage.setItem("sqrace_pz", $("vsPz").value); } catch (e) {}
   msg.textContent = t("preparing"); code = c; await derive(code);
   cfg = host ? { pz: $("vsPz").value, pv: Date.now(), md: $("vsMd").value === "elim" ? "elim" : "pts" } : { pz: "333", pv: 0, md: "pts" }; absent = false; elim = { by: new Map(), win: null }; seenMax = new Set([me.id]); lastRank = []; ended = false; histSaved = false; prevLive = new Set(); lostSet = new Set();
-  peers.clear(); chat.length = 0; replyTo = null; unread = 0; $("vsChatIn").value = ""; Object.assign(st, { r: 1, ph: "scr", t: [], p: [] }); my = null; peek = false; renderKey = ""; inRoom = true; msg.textContent = "";
+  peers.clear(); chat.length = 0; replyTo = null; unread = 0; $("vsChatIn").value = ""; Object.assign(st, { r: 1, ph: "scr", t: [], p: [] }); my = null; peek = false; renderKey = ""; inRoom = true; oldApp = false; msg.textContent = "";
   try { location.hash = "vs/" + code; } catch (e) {}
   $("vsHome").classList.add("hidden"); $("vsRoom").classList.remove("hidden"); $("vsLink").value = location.origin + location.pathname + "#vs/" + code; $("vsCodeTxt").textContent = t("code", fmtCode(code));
   applyCfgUi(); renderChat(); ensurePool(); upd(); updPlayers(); connect();
-  timers.push(setInterval(bcast, 4000), setInterval(() => { sessionTick(); updPlayers(); drawStatus(); applyCfgUi(); if (window.sqStackmat && window.sqStackmat.isOn && performance.now() - sm.last > 3000) $("vsStk").textContent = t("stackNo"); }, 2500));
+  timers.push(setInterval(bcast, 4000), setInterval(() => { if (waitCfg()) send("hi"); }, 1500), setInterval(() => { sessionTick(); updPlayers(); drawStatus(); applyCfgUi(); if (window.sqStackmat && window.sqStackmat.isOn && performance.now() - sm.last > 3000) $("vsStk").textContent = t("stackNo"); }, 2500));
 }
 const MK = "squareq_medals_v1", HK = "squareq_vshist_v1";
 const jget = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return Array.isArray(v) ? v : d; } catch (e) { return d; } };
@@ -14390,7 +14433,7 @@ document.addEventListener("click", function (e) {
 </script>
 <!-- ===== Apariencia de los timers: un solo ajuste (squareq_look) para todos ===== -->
 <style>
-.sqk-open::before { content:"🎨 "; }
+.sqk-open::before { content:""; display:inline-block; width:1.15em; height:1.15em; margin-right:.4em; vertical-align:-.2em; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18c1.7 0 2.2-1.2 1.6-2.3-.7-1.4.2-2.7 1.9-2.7H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 11h.01M9.5 7.5h.01M14 7.5h.01M17 11h.01'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18c1.7 0 2.2-1.2 1.6-2.3-.7-1.4.2-2.7 1.9-2.7H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 11h.01M9.5 7.5h.01M14 7.5h.01M17 11h.01'/%3E%3C/svg%3E") center/contain no-repeat; }
 #sqkDlg { width:min(92vw,420px); max-height:90vh; overflow:auto; border:1px solid var(--line); border-radius:16px; background:var(--panel); color:var(--ink); padding:16px; }
 #sqkDlg::backdrop { background:rgba(0,0,0,.55); }
 #sqkDlg h3 { margin:0 0 10px; }
