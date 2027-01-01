@@ -1130,7 +1130,7 @@ html[lang^="es"] .pcwarn>div[lang="es"],html[lang^="en"] .pcwarn>div[lang="en"],
     <div class="panel">
       <label for="vsNm" data-v="yourName"></label><input id="vsNm" class="full" maxlength="16" autocomplete="off">
       <label for="vsPz" data-v="puzzle"></label><select id="vsPz"></select>
-      <label for="vsMd" data-v="mode"></label><select id="vsMd"><option value="pts" data-v="mdPts"></option><option value="elim" data-v="mdElim"></option></select>
+      <label for="vsMd" data-v="mode"></label><select id="vsMd"><option value="pts" data-v="mdPts"></option><option value="elim" data-v="mdElim"></option><option value="tor" data-v="mdTor"></option><option value="duel" data-v="mdDuel"></option></select>
       <div class="row"><button class="main" id="vsCreate" data-v="create"></button></div>
       <label for="vsCd" data-v="orJoin"></label>
       <div class="row" style="margin-top:0"><input id="vsCd" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" style="flex:1"><button id="vsJoin" data-v="join"></button></div>
@@ -1144,7 +1144,7 @@ html[lang^="es"] .pcwarn>div[lang="es"],html[lang^="en"] .pcwarn>div[lang="en"],
       <label for="vsLink" data-v="link"></label>
       <div class="row" style="margin-top:0"><input id="vsLink" class="full" readonly style="flex:1"><button class="small" id="vsCopy" data-v="copy"></button></div>
       <div class="meta" id="vsCodeTxt" style="margin-top:6px"></div>
-      <div class="row"><span class="meta" data-v="mixes"></span><select id="vsPzR"></select><span class="meta" data-v="mode"></span><select id="vsMdR"><option value="pts" data-v="mdPts"></option><option value="elim" data-v="mdElim"></option></select><span class="meta" id="vsHostNote"></span><button class="small" id="vsAway" type="button" data-v="absentBtn"></button></div>
+      <div class="row"><span class="meta" data-v="mixes"></span><select id="vsPzR"></select><span class="meta" data-v="mode"></span><select id="vsMdR"><option value="pts" data-v="mdPts"></option><option value="elim" data-v="mdElim"></option><option value="tor" data-v="mdTor"></option></select><span class="meta" id="vsHostNote"></span><button class="small" id="vsAway" type="button" data-v="absentBtn"></button></div>
       <div class="row"><span class="stkwrap"><button class="small" id="vsStack" aria-haspopup="menu" aria-expanded="false" aria-pressed="false"></button><div id="vsStkMenu" class="stkmenu hidden" role="menu" style="left:0;right:auto"></div></span><span class="meta" id="vsStk"></span></div>
     </div>
     <div class="panel" id="vsMain"></div>
@@ -9744,7 +9744,7 @@ function cubeSvg(N, scr, cell, rot) {
     if (f === "U") { c = (x + M) / 2; r = (z + M) / 2; } else if (f === "D") { c = (x + M) / 2; r = (M - z) / 2; }
     else if (f === "F") { c = (x + M) / 2; r = (M - y) / 2; } else if (f === "B") { c = (M - x) / 2; r = (M - y) / 2; }
     else if (f === "R") { c = (M - z) / 2; r = (M - y) / 2; } else { c = (z + M) / 2; r = (M - y) / 2; }
-    o.push(`<rect x="${(off[f][0] * N + c) * cell + off[f][0] * 3}" y="${(off[f][1] * N + r) * cell + off[f][1] * 3}" width="${cell - 1}" height="${cell - 1}" rx="2" data-c="${k.c}" fill="${(SCH && SCH[k.c]) || CLR[k.c]}"/>`);
+    o.push(`<rect x="${(off[f][0] * N + c) * cell + off[f][0] * 3}" y="${(off[f][1] * N + r) * cell + off[f][1] * 3}" width="${cell - 1}" height="${cell - 1}" rx="2" data-c="${k.c}" fill="${(SCH && SCH[k.c]) || CLR[k.c]}" stroke="#1b1f22" stroke-width="${cell < 10 ? .6 : .8}"/>`);
   });
   return `<svg viewBox="0 0 ${4 * N * cell + 9} ${3 * N * cell + 6}" width="${4 * N * cell + 9}" height="${3 * N * cell + 6}" style="max-width:100%;height:auto">${o.join("")}</svg>`;
 }
@@ -10210,7 +10210,7 @@ function renderChartCmp(S, from, box, m) {
   const dat = sh.map(x => ({ x, pts: x.idx.map(i => [i - from, eff(S[i]) === Infinity ? null : eff(S[i]), S[i]]), ln: x.idx.map((i, j) => { if (j + 1 < lm) return null; const a = avgOf(x.idx.slice(j - lm + 1, j + 1).map(q => S[q]), lkind); return a === Infinity ? null : a; }) }));
   const sum = $("tmChSum"); sum.innerHTML = "";
   sh.forEach(x => { const L = x.idx.map(i => S[i]), v = L.map(eff).filter(q => q < Infinity), me = v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; let t = `${L.length} solves · ${LG3("promedio", "mean", "média")} ${me === null ? "—" : fmt(me)} · ${LG3("mejor", "best", "melhor")} ${v.length ? fmt(Math.min.apply(null, v)) : "—"}`; if (L.length >= 5) { const b = windowsBest(L, "ao", 5); if (b) t += ` · ${LG3("mejor", "best", "melhor")} ao5 ${fmt(b.ms)}`; } const d = document.createElement("div"), nm = document.createElement("b"); nm.style.color = x.col; nm.textContent = x.name; d.append(nm, ": " + t); sum.append(d); });
-  if (isT && !D.tags.length) { const d = document.createElement("div"); d.textContent = LG3("Todavía no creaste etiquetas: se crean dentro del timer o en «Ajustes del timer».", "You haven't created tags yet: create them inside the timer or in “Timer settings”.", "Você ainda não criou etiquetas: crie dentro do timer ou em «Ajustes do timer»."); sum.append(d); }
+  if (isT && !D.tags.length) { const d = document.createElement("div"); d.textContent = LG3("Todavía no creaste etiquetas: se crean dentro del timer o en cada categoría.", "You haven't created tags yet: create them inside the timer or in “Timer settings”.", "Você ainda não criou etiquetas: crie dentro do timer ou em «Ajustes do timer»."); sum.append(d); }
   const all = []; dat.forEach(d => { d.pts.forEach(p => { if (p[1] !== null) all.push(p[1]); }); d.ln.forEach(v => { if (v !== null) all.push(v); }); });
   if (!all.length) { box.innerHTML = `<div class="meta">—</div>`; return; }
   all.sort((a, b) => a - b); const lo = all[0], hi = Math.max(all[Math.floor((all.length - 1) * .97)], lo + 1), W = 640, H = 240, P = { l: 46, r: 10, t: 10, b: 22 };
@@ -10421,7 +10421,7 @@ const agoTx = (S, s) => { const n = S.length - 1 - S.indexOf(s); return " · " +
 let APP = null;
 function dlg(title, page) { if (page && APP) { const B = APP.body; B.innerHTML = ""; return { p: B, b: B, x: null, add(t, f) { const k = el("button", "", t); k.type = "button"; k.onclick = () => f(k); B.append(icz(k)); return k; }, end() {} }; } const p = document.createElement("dialog"), b = el("div"), x = el("button", "", T3("Cerrar", "Close", "Fechar")); p.className = "sqdlg"; x.type = "button"; x.onclick = () => p.remove(); p.oncancel = () => p.remove(); b.append(el("b", "", title)); p.append(b);
   ["pointerdown", "pointerup", "keydown", "keyup", "touchstart", "touchend", "click"].forEach(n => p.addEventListener(n, e => e.stopPropagation()));
-  b.style.color = getComputedStyle(document.body).color; document.body.append(p); p.showModal(); return { p, b, x, add(t, f) { const k = el("button", "", t); k.type = "button"; k.onclick = () => f(k); b.append(icz(k)); return k; }, end() { b.append(x); } }; }
+  b.style.color = "var(--ink)"; document.body.append(p); p.showModal(); return { p, b, x, add(t, f) { const k = el("button", "", t); k.type = "button"; k.onclick = () => f(k); b.append(icz(k)); return k; }, end() { b.append(x); } }; }
 const copyTx = (t, k) => navigator.clipboard && navigator.clipboard.writeText(t).then(() => { k.textContent = "✓"; }, () => {});
 /* 1 y 6: opciones al compartir + link de reto */
 { const share0 = window.sqShareTime; if (share0) window.sqShareTime = (title, big, sub, badge, extra, o) => {
@@ -10683,6 +10683,7 @@ function guide() { live(T3("Glosario y notación", "Glossary and notation", "Glo
   const G = [["R L U D F B", "Girar esa cara en sentido horario, mirándola", "Turn that face clockwise, looking at it", "Girar essa face no sentido horário, olhando para ela"], ["' (prima)", "Sentido antihorario", "Counterclockwise", "Sentido anti-horário"], ["2", "Media vuelta", "Half turn", "Meia volta"], ["Rw / r", "Dos capas juntas", "Two layers together", "Duas camadas juntas"], ["M E S", "Capas del medio (M como L, E como D, S como F)", "Middle slices (M like L, E like D, S like F)", "Camadas do meio (M como L, E como D, S como F)"], ["x y z", "Rotar el cubo entero (como R, U, F)", "Rotate the whole cube (like R, U, F)", "Girar o cubo inteiro (como R, U, F)"], ["Megaminx ++ --", "Dos quintos de vuelta en cada sentido", "Two fifths of a turn each way", "Dois quintos de volta em cada sentido"], ["Square-1 (x,y) /", "Giro de arriba y abajo; / corta por la mitad", "Top and bottom turns; / slices", "Giro de cima e de baixo; / corta ao meio"], ["CFOP", "Cross, F2L, OLL y PLL", "Cross, F2L, OLL and PLL", "Cross, F2L, OLL e PLL"], ["F2L", "Dos primeras capas", "First two layers", "Duas primeiras camadas"], ["OLL", "Orientar la última capa", "Orient the last layer", "Orientar a última camada"], ["PLL", "Permutar la última capa", "Permute the last layer", "Permutar a última camada"], ["AUF", "Ajuste final de la capa de arriba", "Final top layer adjustment", "Ajuste final da camada de cima"], ["Lookahead", "Mirar las próximas piezas mientras girás", "Tracking next pieces while turning", "Olhar as próximas peças enquanto gira"], ["TPS", "Giros por segundo", "Turns per second", "Giros por segundo"], ["ao5", "Promedio de 5 sin el mejor ni el peor", "Average of 5 without best and worst", "Média de 5 sem o melhor e o pior"], ["DNF / +2", "Intento no válido / penalización de 2 s", "Invalid attempt / 2 s penalty", "Tentativa inválida / penalidade de 2 s"], ["Lockup / Pop", "El cubo se traba / salta una pieza", "Cube jams / a piece pops out", "O cubo trava / uma peça salta"]];
   const show = () => { list.innerHTML = ""; G.filter(g => g.join(" ").toLowerCase().includes(q.value.toLowerCase())).forEach(g => { const r = el("div"); r.style.margin = "6px 0"; r.append(el("b", "", g[0]), el("div", "meta", T3(g[1], g[2], g[3]))); list.append(r); }); }; q.oninput = show; B.append(q, list); show(); }); }
 /* VS local: dos timers en el mismo celu */
+window.sqDuel = () => duel();
 function duel() { const d = dlg(T3("Duelo local", "Local duel", "Duelo local")), wrap = el("div"); wrap.style.cssText = "display:flex;flex-direction:column;gap:8px";
   [true, false].forEach(flip => { let t0 = 0, armed = false; const pad = el("button", "", T3("Tocá y soltá para arrancar", "Tap and release to start", "Toque e solte para começar")); pad.type = "button"; pad.style.cssText = `height:30vh;font:bold 1.8rem monospace;touch-action:none;user-select:none;white-space:normal;${flip ? "transform:rotate(180deg)" : ""}`;
     pad.onpointerdown = e => { e.preventDefault(); if (t0) { pad.textContent = ((performance.now() - t0) / 1000).toFixed(2); t0 = 0; } else armed = true; };
@@ -10690,11 +10691,11 @@ function duel() { const d = dlg(T3("Duelo local", "Local duel", "Duelo local")),
   const scr = el("code", "", String(window.sqCore.fallbackScramble("333"))), mid = el("div"); let turned = false;
   scr.style.cssText = "display:block;text-align:center;font-size:1.05rem;padding:4px 0";
   const turn = btnE("{flip} " + T3("Girar mezcla", "Flip scramble", "Virar embaralhamento"), () => { turned = !turned; scr.style.transform = turned ? "rotate(180deg)" : ""; turn.setAttribute("aria-pressed", String(turned)); }, "small");
-  turn.setAttribute("aria-pressed", "false"); turn.style.alignSelf = "center"; mid.style.cssText = "display:flex;flex-direction:column;gap:6px"; mid.append(scr, turn); wrap.insertBefore(mid, wrap.children[1]); d.b.append(wrap); wrap.querySelectorAll(":scope > button").forEach(p => p.classList.add("sqk-pad")); { const lk = el("button", "small sqk-open"); lk.type = "button"; d.b.append(lk); } d.add(T3("Nueva mezcla", "New scramble", "Novo embaralhamento"), () => { scr.textContent = String(window.sqCore.fallbackScramble("333")); }); d.end(); }
+  turn.setAttribute("aria-pressed", "false"); turn.style.alignSelf = "center"; mid.style.cssText = "display:flex;flex-direction:column;gap:6px"; mid.append(scr, turn); wrap.insertBefore(mid, wrap.children[1]); d.b.append(wrap); wrap.querySelectorAll(":scope > button").forEach(p => p.classList.add("sqk-pad")); d.add(T3("Nueva mezcla", "New scramble", "Novo embaralhamento"), () => { scr.textContent = String(window.sqCore.fallbackScramble("333")); }); d.end(); }
 /* accesos */
 const addX4 = () => {
   if ($("kT") && !$("xShelf")) { const b = btnE("{cube} " + T3("Avisos, repuestos y deseos", "Reminders, spares and wishlist", "Lembretes, peças e desejos"), shelf, "x3"); b.id = "xShelf"; const m = $("kT").closest("#viewTools") || $("kT").parentNode.parentNode; m.prepend(b); }
-  const v = $("viewVs") || $("viewVS"); if (v && v.childElementCount && !$("xDuel")) { const b = btnE("{timer} " + T3("Duelo local (un solo celu)", "Local duel (one phone)", "Duelo local (um celular)"), duel, "x3"); b.id = "xDuel"; v.prepend(b); }
+ 
   document.querySelectorAll("[data-cd]:not([data-x4])").forEach(b => { b.dataset.x4 = 1; const c = findComp(b.dataset.cd); if (!c || !c.date || daysTo(c.date) < 0) return; b.before(btnE("Checklist", () => checklist(c), "small x3"), btnE("{share} " + T3("Cuenta regresiva", "Countdown", "Contagem regressiva"), () => countdown(c), "small x3")); }); };
 new MutationObserver(addX4).observe(document.body, { childList: true, subtree: true }); setTimeout(addX4, 0);
 const xl4 = window.sqExtraLang; window.sqExtraLang = () => { document.querySelectorAll("[data-x4]").forEach(b => delete b.dataset.x4); xl4(); addX4(); };
@@ -10708,8 +10709,8 @@ function openApp(k) { closeApp(); const a = APPS.find(x => x[0] === k), v = $("v
   m.id = "xPage"; m.className = v.className.replace("hidden", ""); m.append(back, h, body); APP = { el: m, body, key: k, hid: true }; v.classList.add("hidden"); v.after(m); a[3](); scrollTo(0, 0); }
 addEventListener("hashchange", closeApp);
 document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-go]")) closeApp(); }, true);
-const appCards = () => { const ref = document.querySelector('.tbtn[data-n="diary"]'); if (!ref || ref.parentNode.querySelector("[data-app]")) return;
-  APPS.forEach(a => { const c = ref.cloneNode(true); c.removeAttribute("data-n"); c.dataset.app = a[0]; c.classList.add("x3"); const svg = c.querySelector("svg"); if (svg) { svg.setAttribute("viewBox", "0 0 24 24"); svg.innerHTML = `<path d="${ICOP[a[1]]}"/>`; } c.querySelector("span").textContent = a[2](); c.onclick = e => { e.preventDefault(); e.stopPropagation(); openApp(a[0]); }; ref.parentNode.append(c); }); };
+const appCards = () => { const ref = document.querySelector('.tbtn[data-n="diary"]'); if (!ref || document.querySelector("#viewTools .tbtn[data-app]")) return;
+  APPS.forEach(a => { const c = ref.cloneNode(true); c.removeAttribute("data-n"); c.dataset.app = a[0]; c.classList.add("x3"); const svg = c.querySelector("svg"); if (svg) { svg.setAttribute("viewBox", "0 0 24 24"); svg.innerHTML = `<path d="${ICOP[a[1]]}"/>`; } c.querySelector("span").textContent = a[2](); c.onclick = e => { e.preventDefault(); e.stopPropagation(); openApp(a[0]); }; (document.querySelector(`#viewTools [data-has~="${a[0]}"]`) || ref.parentNode).append(c); }); };
 /* galería de patrones: animación 3D y vista 2D */
 const PATS = [[["Damero", "Checkerboard", "Xadrez"], "R2 L2 U2 D2 F2 B2"], [["Seis puntos", "Six dots", "Seis pontos"], "U D' R L' F B' U D'"], [["Cubo en cubo", "Cube in cube", "Cubo no cubo"], "F L F U' R U F2 L2 U' L' B D' B' L2 U"], [["Cubo en cubo en cubo", "Cube in cube in cube", "Cubo no cubo no cubo"], "U' L' U' F' R2 B' R F U B2 U B' L U' F U R F'"], [["Superflip", "Superflip", "Superflip"], "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2"], [["Anaconda", "Anaconda", "Anaconda"], "L U B' U' R L' B R' F B' D R D' F'"], [["Pitón", "Python", "Píton"], "F2 R' B' U R' L F' L F' B D' R B L2"]];
 function patterns() { live(T3("Patrones", "Patterns", "Padrões"), B => { const sel = choose(PATS.map((p, i) => [i, T3(...p[0])])), host = el("div"), alg = el("code"), flat = el("div");
@@ -10726,11 +10727,53 @@ const MAIN = ["timer", "learn", "dojo", "vs"], mainCard = k => document.querySel
 const TOOLS = () => MAIN.filter(mainCard).map(k => [k, mainCard(k).querySelector("b").textContent.trim()]).concat([["calc", T3("Calculadora", "Calculator", "Calculadora")], ["split", "Split"], ["metro", T3("Metrónomo", "Metronome", "Metrônomo")], ["comp", T3("Competencias", "Competitions", "Competições")], ["cubes", T3("Mis cubos", "My cubes", "Meus cubos")], ["diary", T3("Diario", "Diary", "Diário")], ["goals", T3("Metas", "Goals", "Metas")]], APPS.map(a => [a[0], a[2]()]));
 function openTool(k) { closeApp(); if (MAIN.includes(k)) { const c = mainCard(k); if (c) c.click(); return; } location.hash = "#tools"; let n = 0; const go = () => { const b = APPS.some(a => a[0] === k) ? $("viewTools") && !$("viewTools").classList.contains("hidden") && document.querySelector(`[data-app="${k}"]`) : document.querySelector(`.tbtn[data-n="${k}"]`); if (b) b.click(); else if (++n < 30) setTimeout(go, 100); }; setTimeout(go, 50); }
 function favRow() { const old = $("xFav"), home = $("viewHome"); if (old) old.remove(); const fav = jget("squareq_fav", []); if (!home || !fav.length) return; const r = el("div", "row"); r.id = "xFav"; r.style.margin = "8px 0"; TOOLS().filter(t => fav.includes(t[0])).forEach(t => r.append(btnE(t[1], () => openTool(t[0])))); home.prepend(r); }
-settings = function () { const d = dlg(T3("Configuración", "Settings", "Configurações")), [l, i] = num(T3("Velocidad de la voz", "Voice speed", "Velocidade da voz"), "range", ""); i.min = .5; i.max = 1.6; i.step = .1; i.value = rate(); i.onchange = () => { jset("squareq_voice", +i.value); speak("R U R' U'"); };
+settings = function () {
+  if (document.querySelector("dialog.sqcfg")) return;
+  const d = dlg(T3("Configuración", "Settings", "Configurações")); d.p.classList.add("sqcfg");
+  const wrap = el("div", "cfgwrap"), nav = el("div", "cfgnav"), gen = el("div", "cfgpane"), tim = el("div", "cfgpane");
+  const sec = (title, ...nodes) => { const x = el("section", "cfgsec"); x.append(el("h3", "", title), ...nodes); gen.append(x); return x; };
+  /* 1. Personalización: colores de la app, de los timers y de las imágenes */
+  const dots = el("div", "cfgdots"), paintDots = () => { dots.innerHTML = ""; document.querySelectorAll("#themeBar .sw:not(#pepBtn)").forEach((o, n) => { const b = el("button", "sw"); b.type = "button"; b.title = o.title; b.setAttribute("aria-label", o.getAttribute("aria-label")); b.style.cssText = o.style.cssText; b.setAttribute("aria-pressed", o.getAttribute("aria-pressed")); b.onclick = () => { document.querySelectorAll("#themeBar .sw:not(#pepBtn)")[n].click(); paintDots(); }; dots.append(b); }); }; paintDots();
+  const lk = el("button", "small sqk-open"); lk.type = "button";
   const f = jget("squareq_frame", {}), st = choose([["", T3("Sin marco", "No frame", "Sem moldura")], ["solid", T3("Marco simple", "Solid frame", "Moldura simples")], ["double", T3("Marco doble", "Double frame", "Moldura dupla")], ["corners", T3("Esquinas", "Corners", "Cantos")]]), col = field(T3("Color del marco", "Frame color", "Cor da moldura"), "color", f.c || "#3cc24a"); col.style.cssText = "width:60px;height:36px"; st.value = f.s || ""; st.onchange = col.oninput = () => jset("squareq_frame", { s: st.value, c: col.value });
-  d.b.append(l, el("b", "", T3("Marco de las imágenes", "Image frame", "Moldura das imagens")), st, col, el("b", "", T3("Accesos directos en el inicio", "Home shortcuts", "Atalhos no início")));
-  const fav = jget("squareq_fav", []); TOOLS().forEach(([k, n]) => { const lab = el("label"), c = document.createElement("input"); c.type = "checkbox"; c.checked = fav.includes(k); c.onchange = () => { const L = jget("squareq_fav", []).filter(x => x !== k); if (c.checked) L.push(k); jset("squareq_fav", L); favRow(); }; lab.append(c, " " + n); d.b.append(lab); });
-  const start = choose([["", T3("Inicio", "Home", "Início")]].concat(TOOLS())); start.value = jget("squareq_start", ""); start.onchange = () => jset("squareq_start", start.value); { const lk = el("button", "small sqk-open"); lk.type = "button"; d.b.append(lk); } d.b.append(el("b", "", T3("Al abrir la app, ir a", "When the app opens, go to", "Ao abrir o app, ir para")), start); d.end(); };
+  sec(T3("Personalización", "Appearance", "Personalização"), el("b", "", T3("Colores de la app", "App colors", "Cores do app")), dots, el("b", "", T3("Marco de las imágenes", "Image frame", "Moldura das imagens")), st, col);
+  /* 2. Inicio */
+  const start = choose([["", T3("Inicio", "Home", "Início")]].concat(TOOLS())); start.value = jget("squareq_start", ""); start.onchange = () => jset("squareq_start", start.value);
+  sec(T3("Al abrir la app, ir a", "When the app opens, go to", "Ao abrir o app, ir para"), start);
+  /* 3. Sonido */
+  const [l, i] = num(T3("Velocidad de la voz", "Voice speed", "Velocidade da voz"), "range", ""); i.min = .5; i.max = 1.6; i.step = .1; i.value = rate(); i.onchange = () => { jset("squareq_voice", +i.value); speak("R U R' U'"); };
+  sec(T3("Sonido", "Sound", "Som"), l);
+  /* 4. Accesos directos: lo menos urgente, al final */
+  const favs = el("div", "cfgfav"), fav = jget("squareq_fav", []); TOOLS().forEach(([k, n]) => { const lab = el("label"), c = document.createElement("input"); c.type = "checkbox"; c.checked = fav.includes(k); c.onchange = () => { const L = jget("squareq_fav", []).filter(x => x !== k); if (c.checked) L.push(k); jset("squareq_fav", L); favRow(); }; lab.append(c, " " + n); favs.append(lab); });
+  sec(T3("Accesos directos en el inicio", "Home shortcuts", "Atalhos no início"), favs);
+  /* ajustes de cada app: se muda acá el cuadro de ajustes del timer y vuelve a su lugar al cerrar */
+  const box = $("tmSetBox"), home = $("tmSet"); drawSet(); const look = el("section", "cfgsec"); look.append(el("b", "", T3("Fondo y letra de los timers", "Timer background and text", "Fundo e letra dos timers")), lk); tim.append(box, look);
+  const tabs = [[T3("General", "General", "Geral"), gen], ["Timer", tim]];
+  tabs.forEach(([n, pane], k) => { const b = el("button", "", n); b.type = "button"; b.onclick = () => { tabs.forEach(([, q], z) => { q.classList.toggle("off", z !== k); nav.children[z].setAttribute("aria-pressed", String(z === k)); }); d.b.scrollTop = 0; }; nav.append(b); pane.classList.toggle("off", k > 0); b.setAttribute("aria-pressed", String(!k)); });
+  wrap.append(nav, gen, tim); d.b.append(wrap); d.end();
+  { const head = el("div", "cfghead"); d.x.className = "cfgx"; d.x.setAttribute("aria-label", d.x.textContent); d.x.title = d.x.textContent; d.x.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; head.append(d.b.firstElementChild, d.x); d.b.prepend(head); }
+  let back = false; const restore = () => { if (back) return; back = true; mo.disconnect(); home.append(box); $("tmSetOk").click(); };
+  const mo = new MutationObserver(() => { if (!d.p.isConnected) restore(); }); mo.observe(document.body, { childList: true });
+};
+{ const st = document.createElement("style"); st.textContent = ".tourwin{font-size:clamp(1.6rem,6vw,2.6rem)!important}.tourpod{display:inline-block;text-align:left;margin:8px auto;font-size:1.1rem;line-height:1.8}"; document.head.append(st); }
+{ const st = document.createElement("style"); st.textContent = `#tmSetB,.sqk-fixed{display:none!important}
+#themeBar .sw:not(#pepBtn),#themeName{display:none}
+dialog.sqcfg{overflow:hidden}dialog.sqcfg>div{width:min(780px,94vw);box-sizing:border-box;padding-top:0;max-height:90vh;max-height:90dvh}
+.cfghead{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 8px;background:var(--panel);border-bottom:1px solid var(--line)}
+.cfgx{min-width:0;min-height:0;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;flex:none}
+.cfgwrap{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
+.cfgnav{display:flex;flex-direction:column;gap:6px;position:sticky;top:70px;grid-row:span 2;border-right:1px solid var(--line);padding-right:12px;align-self:stretch}
+.cfgnav button{text-align:left}.cfgnav button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
+.cfgpane{grid-column:2;display:flex;flex-direction:column;min-width:0}.cfgpane.off{display:none}
+.cfgsec{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}.cfgsec:first-child{border-top:0;padding-top:0}
+.cfgsec h3{margin:0;font-size:1.05rem}
+.cfgdots{display:flex;flex-wrap:wrap;gap:8px}.cfgdots .sw{border-radius:50%;padding:0;min-height:0}.cfgdots .sw[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.cfgsec .sqk-open{align-self:flex-start}
+.cfgfav{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:4px 12px}.cfgfav input{width:auto;margin-right:6px}
+.sqcfg #tmSetBox{position:static;width:auto;max-width:none;max-height:none;overflow:visible;margin:0;padding:0;border:0;box-shadow:none;background:transparent;color:inherit}
+.sqcfg #tmSetOk{display:none}
+.sqcfg #tmSetBox,.sqcfg fieldset{min-width:0}.cfgpane label{max-width:100%}
+@media(max-width:760px){.cfgwrap{display:flex;flex-direction:column;align-items:stretch;gap:0}.cfgnav{display:none}.cfgpane.off{display:flex}.cfgpane+.cfgpane{border-top:3px solid var(--line);margin-top:6px;padding-top:12px}}`; document.head.append(st); }
 /* FMC: tus propias mezclas */
 function fmcBox() { const s = $("fmcStart"); if (!s || $("xFmc")) return; const box = el("div", "x3"); box.id = "xFmc"; const [l, i] = num(T3("Tus mezclas para FMC, una por línea (vacío = al azar)", "Your FMC scrambles, one per line (empty = random)", "Seus embaralhamentos de FMC, um por linha (vazio = aleatório)"), "area", D.fmcMine || ""); i.rows = 3; i.style.width = "100%"; i.oninput = () => { D.fmcMine = i.value; D.fmcNext = 0; save(); }; box.append(l); s.after(box); }
 const fs0 = fmcScramble; fmcScramble = function () { const o = String(D.fmcMine || "").split("\n").map(x => x.trim()).filter(Boolean); if (!o.length) return fs0(); const k = (D.fmcNext || 0) % o.length; D.fmcNext = k + 1; return o[k]; };
@@ -12539,7 +12582,7 @@ const ft = (x, p) => x === -1 ? "DNF" : core().fmt(x) + (p ? "+" : "");
 
 /* ---------- textos (es / en / pt) ---------- */
 const VT = {
-  es: { mode: "Modalidad", mdPts: "Puntos", mdElim: "Eliminación", sortBy: "Ordenar por", sPts: "Puntos", sSingle: "Mejor single", sAvg: "Promedio", colBest: "Single", stIn: "En carrera", stOut: r => "Eliminado/a en R" + r, stWin: "🏆 Ganador/a", stAway: "Ausente", elimMe: r => "Quedaste eliminado/a en la ronda " + r + ". Podés seguir mirando y chateando.", elimWinMe: "¡Ganaste la eliminación! 🏆", elimWin: n => "Ganó la eliminación: " + n + " 🏆", absentBtn: "Ausente", backBtn: "Volver", absentNote: "Estás ausente: nadie te espera. Tocá Volver cuando quieras.", lost: n => n + " perdió la conexión", back: n => n + " volvió", medal: r => "¡Medalla de " + (r === 1 ? "oro" : r === 2 ? "plata" : "bronce") + "! 🏅", title: "VS timer", sub: "Competí en vivo con amigos: mismas mezclas, salida a la vez, puntos y chat.", yourName: "Tu nombre", puzzle: "Tipo de mezcla", create: "Crear sala", orJoin: "…o unite con un código o link", join: "Unirme",
+  es: { mode: "Modalidad", mdPts: "Puntos", mdElim: "Eliminación", mdTor: "Torneo (Ao5)", mdDuel: "Duelo local (un solo celu)", duelStart: "Empezar duelo", rankNoteTor: "Torneo: cada fase son 5 tiempos y cuenta el promedio Ao5. Pasa la mitad mejor; cuando quedan 4 o menos se juega la final. Con 2 jugadores es un 1 vs 1 directo. Esperá a que estén todos antes de la primera mezcla.", tPhase: n => "Fase " + n, tFinal: "Final", tSolve: n => "tiempo " + n + " de 5", tWin: n => "Campeón/a del torneo: " + n, tWinMe: "¡Ganaste el torneo!", tSpect: "El torneo ya empezó sin vos: podés mirar y chatear.", tOut: r => "Quedaste afuera en la fase " + r + ". Podés seguir mirando y chateando.", tStOut: r => "Afuera (fase " + r + ")", tStWin: "Campeón/a", tFin: "Finalista", tIn: "En carrera", tSpec: "Mirando", tPlayers: n => "Jugadores en la sala: " + n, sortBy: "Ordenar por", sPts: "Puntos", sSingle: "Mejor single", sAvg: "Promedio", colBest: "Single", stIn: "En carrera", stOut: r => "Eliminado/a en R" + r, stWin: "🏆 Ganador/a", stAway: "Ausente", elimMe: r => "Quedaste eliminado/a en la ronda " + r + ". Podés seguir mirando y chateando.", elimWinMe: "¡Ganaste la eliminación! 🏆", elimWin: n => "Ganó la eliminación: " + n + " 🏆", absentBtn: "Ausente", backBtn: "Volver", absentNote: "Estás ausente: nadie te espera. Tocá Volver cuando quieras.", lost: n => n + " perdió la conexión", back: n => n + " volvió", medal: r => "¡Medalla de " + (r === 1 ? "oro" : r === 2 ? "plata" : "bronce") + "! 🏅", title: "VS timer", sub: "Competí en vivo con amigos: mismas mezclas, salida a la vez, puntos y chat.", yourName: "Tu nombre", puzzle: "Tipo de mezcla", create: "Crear sala", orJoin: "…o unite con un código o link", join: "Unirme",
     note: "Los mensajes viajan cifrados en tu navegador a través de un broker público de terceros. El broker ve tu IP (como cualquier página web) pero no el contenido. Tus amigos no ven tu IP. Cualquiera que tenga el código o link puede entrar a la sala, así que no lo compartas con desconocidos.",
     nameNeeded: "Poné tu nombre.", noCrypto: "Este navegador no permite el cifrado (se necesita https).", preparing: "Preparando sala…", badCode: "El código tiene 16 letras y números.",
     leave: "Salir", link: "Link de la sala (pasáselo a tus amigos)", copy: "Copiar", copied: "¡Copiado!", code: c => "Código: " + c, mixes: "Mezclas:", hostOnly: "(las elige quien creó la sala, antes de empezar la ronda)",
@@ -12553,7 +12596,7 @@ const VT = {
     rankNote: "En cada ronda: 1.º lugar = tantos puntos como jugadores, 2.º = uno menos, y así. DNF = 0 puntos. Solo cuentan las rondas que todos terminaron.",
     rankNoteElim: "Eliminación: en cada ronda queda afuera quien hace el peor tiempo (un DNF o no terminar cuenta como el peor). Si empatan en el peor tiempo, sale quien tenga el peor promedio hasta ese momento; si el empate sigue, nadie sale esa ronda. Gana quien queda último en carrera.",
     chat: "Chat", send: "Enviar", msgPh: "Escribí un mensaje…", chatLocked: "Chat cerrado durante la ronda. Se abre de nuevo en la próxima mezcla (lo que tengas escrito queda guardado).", chatNew: n => n === 1 ? "1 mensaje nuevo" : n + " mensajes nuevos", reply: "Responder", replyingTo: "Respondiendo a", cancel: "Cancelar", joined: n => n + " se unió a la sala", left: n => n + " salió de la sala", typing: a => a.join(", ") + (a.length > 1 ? " están escribiendo…" : " está escribiendo…") },
-  en: { mode: "Mode", mdPts: "Points", mdElim: "Elimination", sortBy: "Sort by", sPts: "Points", sSingle: "Best single", sAvg: "Average", colBest: "Single", stIn: "Still in", stOut: r => "Out in R" + r, stWin: "🏆 Winner", stAway: "Away", elimMe: r => "You were eliminated in round " + r + ". You can keep watching and chatting.", elimWinMe: "You won the elimination! 🏆", elimWin: n => n + " won the elimination 🏆", absentBtn: "Away", backBtn: "I'm back", absentNote: "You are away: nobody waits for you. Tap I'm back whenever you like.", lost: n => n + " lost connection", back: n => n + " is back", medal: r => (r === 1 ? "Gold" : r === 2 ? "Silver" : "Bronze") + " medal! 🏅", title: "VS timer", sub: "Race live with friends: same scrambles, simultaneous start, points and chat.", yourName: "Your name", puzzle: "Scramble type", create: "Create room", orJoin: "…or join with a code or link", join: "Join",
+  en: { mode: "Mode", mdPts: "Points", mdElim: "Elimination", mdTor: "Tournament (Ao5)", mdDuel: "Local duel (one phone)", duelStart: "Start duel", rankNoteTor: "Tournament: each stage is 5 solves ranked by Ao5. The better half advances; when 4 or fewer remain they play the final. With 2 players it is a straight 1 vs 1. Wait for everyone before the first scramble.", tPhase: n => "Stage " + n, tFinal: "Final", tSolve: n => "solve " + n + " of 5", tWin: n => "Tournament champion: " + n, tWinMe: "You won the tournament!", tSpect: "The tournament started without you: you can watch and chat.", tOut: r => "You went out in stage " + r + ". You can keep watching and chatting.", tStOut: r => "Out (stage " + r + ")", tStWin: "Champion", tFin: "Finalist", tIn: "Still in", tSpec: "Watching", tPlayers: n => "Players in the room: " + n, sortBy: "Sort by", sPts: "Points", sSingle: "Best single", sAvg: "Average", colBest: "Single", stIn: "Still in", stOut: r => "Out in R" + r, stWin: "🏆 Winner", stAway: "Away", elimMe: r => "You were eliminated in round " + r + ". You can keep watching and chatting.", elimWinMe: "You won the elimination! 🏆", elimWin: n => n + " won the elimination 🏆", absentBtn: "Away", backBtn: "I'm back", absentNote: "You are away: nobody waits for you. Tap I'm back whenever you like.", lost: n => n + " lost connection", back: n => n + " is back", medal: r => (r === 1 ? "Gold" : r === 2 ? "Silver" : "Bronze") + " medal! 🏅", title: "VS timer", sub: "Race live with friends: same scrambles, simultaneous start, points and chat.", yourName: "Your name", puzzle: "Scramble type", create: "Create room", orJoin: "…or join with a code or link", join: "Join",
     note: "Messages travel encrypted in your browser through a third-party public broker. The broker sees your IP (like any website) but not the content. Your friends don't see your IP. Anyone with the code or link can enter the room, so don't share it with strangers.",
     nameNeeded: "Enter your name.", noCrypto: "This browser doesn't allow encryption (https is required).", preparing: "Preparing room…", badCode: "The code has 16 letters and numbers.",
     leave: "Leave", link: "Room link (send it to your friends)", copy: "Copy", copied: "Copied!", code: c => "Code: " + c, mixes: "Scrambles:", hostOnly: "(chosen by the room creator, before the round starts)",
@@ -12567,7 +12610,7 @@ const VT = {
     rankNote: "Each round: 1st place = as many points as players, 2nd = one less, and so on. DNF = 0 points. Only rounds everyone finished count.",
     rankNoteElim: "Elimination: each round, whoever sets the slowest time is out (a DNF or not finishing counts as the slowest). If the slowest time is tied, the player with the worst average so far goes out; if it is still tied, nobody goes out that round. The last player still in wins.",
     chat: "Chat", send: "Send", msgPh: "Type a message…", chatLocked: "Chat closed during the round. It opens again at the next scramble (whatever you typed is kept).", chatNew: n => n === 1 ? "1 new message" : n + " new messages", reply: "Reply", replyingTo: "Replying to", cancel: "Cancel", joined: n => n + " joined the room", left: n => n + " left the room", typing: a => a.join(", ") + (a.length > 1 ? " are typing…" : " is typing…") },
-  pt: { mode: "Modalidade", mdPts: "Pontos", mdElim: "Eliminação", sortBy: "Ordenar por", sPts: "Pontos", sSingle: "Melhor single", sAvg: "Média", colBest: "Single", stIn: "Na disputa", stOut: r => "Eliminado/a na R" + r, stWin: "🏆 Vencedor/a", stAway: "Ausente", elimMe: r => "Você foi eliminado/a na rodada " + r + ". Pode continuar assistindo e conversando.", elimWinMe: "Você venceu a eliminação! 🏆", elimWin: n => n + " venceu a eliminação 🏆", absentBtn: "Ausente", backBtn: "Voltei", absentNote: "Você está ausente: ninguém espera por você. Toque em Voltei quando quiser.", lost: n => n + " perdeu a conexão", back: n => n + " voltou", medal: r => "Medalha de " + (r === 1 ? "ouro" : r === 2 ? "prata" : "bronze") + "! 🏅", title: "VS timer", sub: "Compita ao vivo com amigos: mesmos embaralhamentos, largada ao mesmo tempo, pontos e chat.", yourName: "Seu nome", puzzle: "Tipo de embaralhamento", create: "Criar sala", orJoin: "…ou entre com um código ou link", join: "Entrar",
+  pt: { mode: "Modalidade", mdPts: "Pontos", mdElim: "Eliminação", mdTor: "Torneio (Ao5)", mdDuel: "Duelo local (um celular)", duelStart: "Começar duelo", rankNoteTor: "Torneio: cada fase tem 5 tempos e vale a média Ao5. Passa a melhor metade; quando restam 4 ou menos joga-se a final. Com 2 jogadores é um 1 contra 1 direto. Espere todos antes do primeiro embaralhamento.", tPhase: n => "Fase " + n, tFinal: "Final", tSolve: n => "tempo " + n + " de 5", tWin: n => "Campeão/ã do torneio: " + n, tWinMe: "Você venceu o torneio!", tSpect: "O torneio começou sem você: pode assistir e conversar.", tOut: r => "Você saiu na fase " + r + ". Pode continuar assistindo e conversando.", tStOut: r => "Fora (fase " + r + ")", tStWin: "Campeão/ã", tFin: "Finalista", tIn: "Na disputa", tSpec: "Assistindo", tPlayers: n => "Jogadores na sala: " + n, sortBy: "Ordenar por", sPts: "Pontos", sSingle: "Melhor single", sAvg: "Média", colBest: "Single", stIn: "Na disputa", stOut: r => "Eliminado/a na R" + r, stWin: "🏆 Vencedor/a", stAway: "Ausente", elimMe: r => "Você foi eliminado/a na rodada " + r + ". Pode continuar assistindo e conversando.", elimWinMe: "Você venceu a eliminação! 🏆", elimWin: n => n + " venceu a eliminação 🏆", absentBtn: "Ausente", backBtn: "Voltei", absentNote: "Você está ausente: ninguém espera por você. Toque em Voltei quando quiser.", lost: n => n + " perdeu a conexão", back: n => n + " voltou", medal: r => "Medalha de " + (r === 1 ? "ouro" : r === 2 ? "prata" : "bronze") + "! 🏅", title: "VS timer", sub: "Compita ao vivo com amigos: mesmos embaralhamentos, largada ao mesmo tempo, pontos e chat.", yourName: "Seu nome", puzzle: "Tipo de embaralhamento", create: "Criar sala", orJoin: "…ou entre com um código ou link", join: "Entrar",
     note: "As mensagens viajam criptografadas no seu navegador por meio de um broker público de terceiros. O broker vê seu IP (como qualquer site), mas não o conteúdo. Seus amigos não veem seu IP. Qualquer pessoa com o código ou link pode entrar na sala, então não compartilhe com desconhecidos.",
     nameNeeded: "Digite seu nome.", noCrypto: "Este navegador não permite criptografia (é necessário https).", preparing: "Preparando sala…", badCode: "O código tem 16 letras e números.",
     leave: "Sair", link: "Link da sala (envie para seus amigos)", copy: "Copiar", copied: "Copiado!", code: c => "Código: " + c, mixes: "Embaralhamentos:", hostOnly: "(escolhidos por quem criou a sala, antes de começar a rodada)",
@@ -12591,6 +12634,7 @@ const me = { id: rid(), name: "", host: false }, peers = new Map(), chat = [];
 const st = { r: 1, ph: "scr", t: [], p: [] };
 let cfg = { pz: "333", pv: 0, md: "pts" };
 let absent = false, elim = { by: new Map(), win: null }, seenMax = new Set(), lastRank = [], ended = false, histSaved = false, prevLive = new Set(), lostSet = new Set();
+const MD = v => v === "elim" || v === "tor" ? v : "pts"; let tour = null; const gone = new Map();
 const tm = { start: 0, plus: 0, dnf: false, fromStack: false }, ins = { t0: 0, beeped: 0 }, hold = { on: false, ready: false, t: null }, sm = { prevMs: null, same: 0, last: 0, st: "" };
 let raf = 0;
 
@@ -12642,11 +12686,11 @@ async function onMsg(p) {
     if (isNew) sys("joined", nm);
     const dpv = Number.isFinite(+d.pv) && +d.pv > 0 && +d.pv < 4e12 ? Math.floor(+d.pv) : 0;   /* Date.now() no entra en 32 bits: con «| 0» la mitad de las veces quedaba negativo y los invitados se quedaban en 3x3 */
     if (dpv && d.pz && !core().POOLS[d.pz]) oldApp = true;
-    if (dpv > cfg.pv && core().POOLS[d.pz]) { cfg = { pz: d.pz, pv: dpv, md: d.md === "elim" ? "elim" : "pts" }; applyCfgUi(); ensurePool(); }
+    if (dpv > cfg.pv && core().POOLS[d.pz]) { cfg = { pz: d.pz, pv: dpv, md: MD(d.md) }; applyCfgUi(); ensurePool(); }
     if (st.ph === "scr" && r > st.r) { st.r = r; bcast(); }
     if (st.ph === "rdy") maybeGo();
   } else if (m.y === "hi") setTimeout(bcast, Math.random() * 600);
-  else if (m.y === "bye") { const pe = peers.get(m.id); if (pe) sys("left", pe.n); peers.delete(m.id); }
+  else if (m.y === "bye") { const pe = peers.get(m.id); if (pe) { sys("left", pe.n); if (cfg.md === "tor" && pe.t.length) gone.set(m.id, { ...pe, gone: true }); } peers.delete(m.id); }
   else if (m.y === "go") { if (d.r === st.r && st.ph === "rdy") beginCd(); }
   else if (m.y === "nx") { if ((d.r | 0) > st.r && (st.ph === "done" || st.ph === "scr")) advance(d.r | 0); }
   else if (m.y === "ty") { const pe = peers.get(m.id); if (pe) { pe.ty = Date.now(); drawTyping(); setTimeout(drawTyping, 3600); } }
@@ -12663,7 +12707,35 @@ function setPh(ph) { st.ph = ph; bcast(); upd(); }
 const waitCfg = () => !me.host && !cfg.pv;   /* invitado que todavía no recibió la categoría de la sala */
 function ready() { if (st.ph !== "scr" || waitCfg()) return; setPh("rdy"); maybeGo(); }
 const everyone = () => [{ id: me.id, n: me.name, t: st.t, r: st.r, ab: absent, me: 1 }, ...[...peers.entries()].map(([id, p]) => ({ id, ...p }))];
+/* Torneo: fases de 5 tiempos (Ao5). Pasa la mitad mejor y con 4 o menos se juega la final. */
+const ao5 = v => { const s = v.map(x => x === -1 ? Infinity : x).sort((a, b) => a - b).slice(1, 4); return s.reduce((a, b) => a + b, 0) / 3; };
+const single = v => v.reduce((m, x) => x != null && x !== -1 && x < m ? x : m, Infinity);
+const cmp = (a, b) => (a.avg === b.avg ? 0 : a.avg < b.avg ? -1 : 1) || (a.best === b.best ? 0 : a.best < b.best ? -1 : 1);
+function tourCalc() {
+  const P = everyone().concat([...gone].filter(([id]) => !peers.has(id)).map(([id, p]) => ({ id, ...p }))), now = Date.now();
+  const ent = P.filter(p => p.r <= 5 || p.t.slice(0, 5).some(x => x != null)), by = new Map(), stages = []; let active = ent, win = null;
+  const stale = p => p.gone || p.ab || (!p.me && now - p.seen > 15000);
+  for (let k = 0; active.length > 1 && k < 40; k++) {
+    const final = active.length <= 4;
+    const rows = active.map(p => { const vals = [0, 1, 2, 3, 4].map(j => { const i = k * 5 + j, x = p.t[i]; return x != null ? x : stale(p) || p.r > i + 1 ? -1 : null; }), full = vals.every(x => x != null); return { p, vals, full, avg: full ? ao5(vals) : null, best: single(vals) }; });
+    stages.push({ final, rows: new Map(rows.map(x => [x.p.id, x])) });
+    if (!rows.every(x => x.full)) break;
+    rows.sort(cmp);
+    if (final) { win = rows[0].p.id; break; }
+    const cut = rows[Math.ceil(rows.length / 2) - 1]; const pass = rows.filter(x => cmp(x, cut) <= 0);
+    if (pass.length === rows.length) break;
+    rows.filter(x => !pass.includes(x)).forEach(x => by.set(x.p.id, k + 1)); active = pass.map(x => x.p);
+  }
+  return { P, ent: new Set(ent.map(p => p.id)), by, win, stages };
+}
+const stageName = (st_, k) => st_ && st_.final ? t("tFinal") : t("tPhase", k + 1);
+function tourOrder() {
+  const T = tour, last = id => { for (let k = T.stages.length - 1; k >= 0; k--) { const x = T.stages[k].rows.get(id); if (x) return { k, x }; } return null; };
+  return T.P.filter(p => T.ent.has(p.id)).map(p => ({ p, out: T.by.get(p.id) || 0, win: T.win === p.id, l: last(p.id) }))
+    .sort((a, b) => (b.win - a.win) || ((b.l ? b.l.k : -1) - (a.l ? a.l.k : -1)) || (a.l && b.l && a.l.x.full && b.l.x.full ? cmp(a.l.x, b.l.x) : 0));
+}
 function elimRecalc() {
+  if (cfg.md === "tor") { tour = tourCalc(); elim = { by: tour.by, win: tour.win }; return; }
   if (cfg.md !== "elim") { elim = { by: new Map(), win: null }; return; }
   const P = everyone(), by = new Map(), now = Date.now(), R = Math.max(0, ...P.map(p => p.t.length)); let active = P.map(p => p.id);
   const stale = p => (!p.me && now - p.seen > 15000) || p.ab;
@@ -12677,7 +12749,7 @@ function elimRecalc() {
   }
   elim = { by, win: P.length > 1 && active.length === 1 && by.size ? active[0] : null };
 }
-const isOut = id => cfg.md === "elim" && elim.by.has(id);
+const isOut = id => cfg.md !== "pts" && (elim.by.has(id) || (cfg.md === "tor" && !!tour && tour.P.some(p => p.id === id) && !tour.ent.has(id)));
 const missing = () => { elimRecalc(); return live().filter(p => p.r === st.r && p.ph !== "rdy" && !p.ab && !isOut(p.id)).map(p => p.n); };
 function maybeGo() { if (st.ph !== "rdy" || missing().length) return; clearTimeout(goT); goT = setTimeout(() => { if (st.ph === "rdy") { send("go", { r: st.r }); beginCd(); } }, Math.random() * 300); }
 function beginCd() {
@@ -12735,14 +12807,16 @@ document.addEventListener("click", e => { const m = $("vsStkMenu"); if (m && !m.
 
 /* ---------- pantalla ---------- */
 function upd() {
-  if (!inRoom) return; syncChat(); elimRecalc(); const m = $("vsMain"), scrShown = st.ph === "scr" || st.ph === "rdy" || peek, meOut = isOut(me.id), over = cfg.md === "elim" && !!elim.win;
+  if (!inRoom) return; syncChat(); elimRecalc(); const m = $("vsMain"), scrShown = st.ph === "scr" || st.ph === "rdy" || peek, meOut = isOut(me.id), over = cfg.md !== "pts" && !!elim.win;
   const mine = st.t[st.r - 1], k = [meOut, over, elim.win, absent, cfg.md, st.ph, st.r, peek, cfg.pz, mine, st.p[st.r - 1], st.ph === "rdy" ? missing().join() : "", st.ph === "done" ? allDone() : "", L(), !!core().getPool(cfg.pz), waitCfg(), oldApp].join("|");
   if (k === renderKey) return; renderKey = k; cancelAnimationFrame(raf); m.replaceChildren();
   if (waitCfg()) { const w = oldApp ? { es: "Esta sala usa una categoría que tu versión no tiene. Recargá la página para actualizar.", en: "This room uses a category your version does not have. Reload the page to update.", pt: "Esta sala usa uma categoria que a sua versão não tem. Recarregue a página para atualizar." } : { es: "Esperando la categoría de la sala… Si tarda, pedile a quien la creó que tenga la página abierta.", en: "Waiting for the room's category… If it takes long, ask the creator to keep the page open.", pt: "Esperando a categoria da sala… Se demorar, peça a quem a criou que mantenha a página aberta." }; m.append(h("div", w[L()] || w.es, "meta")); return; }
-  m.append(h("div", t("round", st.r) + " · " + (core().POOLNAME[cfg.pz] || cfg.pz), "meta"));
+  if (cfg.md === "tor") { const k2 = Math.floor((st.r - 1) / 5); m.append(h("div", stageName(tour && tour.stages[k2], k2) + " · " + t("tSolve", (st.r - 1) % 5 + 1) + " · " + (core().POOLNAME[cfg.pz] || cfg.pz), "meta")); if (st.r === 1 && scrShown) m.append(h("div", t("tPlayers", live().length + 1), "meta")); }
+  else m.append(h("div", t("round", st.r) + " · " + (core().POOLNAME[cfg.pz] || cfg.pz), "meta"));
   if (absent) m.append(h("div", t("absentNote"), "meta"));
+  if (over && cfg.md === "tor") { const wn = tour.P.find(p => p.id === elim.win); m.append(h("div", elim.win === me.id ? t("tWinMe") : t("tWin", wn ? wn.n : "?"), "tmtime tourwin")); const ol = h("ol", null, "tourpod"); tourOrder().slice(0, 3).forEach(e => ol.append(h("li", e.p.n + (e.l && e.l.x.full ? " · " + (e.l.x.avg === Infinity ? "DNF" : core().fmt(e.l.x.avg)) : "")))); m.append(ol); return; }
   if (over) { const wn = everyone().find(p => p.id === elim.win); m.append(h("div", elim.win === me.id ? t("elimWinMe") : t("elimWin", wn ? wn.n : "?"), "tmtime")); return; }
-  if (meOut) { m.append(h("div", t("elimMe", elim.by.get(me.id)), "meta")); return; }
+  if (meOut) { m.append(h("div", cfg.md !== "tor" ? t("elimMe", elim.by.get(me.id)) : elim.by.has(me.id) ? t("tOut", elim.by.get(me.id)) : t("tSpect"), "meta")); return; }
   if (scrShown) {
     const x = scrFor(st.r); m.append(h("div", x.s || t("scrNone"), "tmscr"));
     m.append(h("div", x.src === "off" ? t("scrOff") : x.src === "loc" ? t("scrLoc") : "", "meta"));
@@ -12782,8 +12856,14 @@ function standings(mode) {
 }
 function elimRows() { elimRecalc(); return everyone().map(p => ({ p, out: elim.by.get(p.id) || 0, win: elim.win === p.id })).sort((a, b) => (b.win - a.win) || (!a.out - !b.out) || (b.out - a.out)); }
 function updPlayers() {
-  if (!inRoom) return; { const nt = $("vsRankNote"); if (nt) { const k = cfg.md === "elim" ? "rankNoteElim" : "rankNote"; nt.dataset.v = k; nt.textContent = t(k); } } const K = $("vsRank"); K.replaceChildren(); const hd = h("tr"); $("vsSortRow").classList.toggle("hidden", cfg.md === "elim");
-  if (cfg.md === "elim") {
+  if (!inRoom) return; { const nt = $("vsRankNote"); if (nt) { const k = cfg.md === "elim" ? "rankNoteElim" : cfg.md === "tor" ? "rankNoteTor" : "rankNote"; nt.dataset.v = k; nt.textContent = t(k); } } const K = $("vsRank"); K.replaceChildren(); const hd = h("tr"); $("vsSortRow").classList.toggle("hidden", cfg.md !== "pts");
+  if (cfg.md === "tor") {
+    elimRecalc(); const S2 = tour.stages; hd.append(h("th", t("colPos")), h("th", t("colPlayer"))); S2.forEach((x, k) => hd.append(h("th", stageName(x, k)))); hd.append(h("th", t("colState"))); K.append(hd);
+    const O = tourOrder(); O.forEach((e, i) => { const tr = h("tr", null, e.p.me ? "me" : ""); tr.append(h("td", String(i + 1)), h("td", e.p.n + (e.p.me ? " (" + t("you") + ")" : "")));
+      S2.forEach(x => { const row = x.rows.get(e.p.id); tr.append(h("td", !row ? "–" : row.full ? (row.avg === Infinity ? "DNF" : core().fmt(row.avg)) : row.vals.filter(v => v != null).length + "/5")); });
+      tr.append(h("td", e.win ? t("tStWin") : e.out ? t("tStOut", e.out) : tour.win ? t("tFin") : e.p.gone || e.p.ab ? t("stAway") : t("tIn"))); K.append(tr); });
+    { const rk = O.map(e => ({ id: e.p.id, n: e.p.n })); if (rk.length >= lastRank.length) lastRank = rk; }
+  } else if (cfg.md === "elim") {
     ["colPos", "colPlayer", "colState"].forEach(x => hd.append(h("th", t(x)))); K.append(hd);
     elimRows().forEach((e, i) => { const tr = h("tr", null, e.p.me ? "me" : ""); tr.append(h("td", String(i + 1)), h("td", e.p.n + (e.p.me ? " (" + t("you") + ")" : "")), h("td", e.win ? t("stWin") : e.out ? t("stOut", e.out) : e.p.ab ? t("stAway") : t("stIn"))); K.append(tr); });
     { const rk = elimRows().map(e => ({ id: e.p.id, n: e.p.n })); if (rk.length >= lastRank.length) lastRank = rk; }
@@ -12802,7 +12882,7 @@ function updPlayers() {
 /* ---------- chat ---------- */
 const hhmm = () => new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 let replyTo = null, unread = 0, chatLocked = false;
-const lockedNow = () => st.ph === "cd" || st.ph === "run" || st.ph === "done";
+const lockedNow = () => st.ph === "cd" || st.ph === "run" || (st.ph === "done" && !(cfg.md === "tor" && elim.win));   /* terminado el torneo se puede chatear */
 /* El chat se cierra desde que empieza la inspección hasta la próxima mezcla; lo escrito (y la respuesta elegida) queda guardado. */
 function syncChat() {
   const lk = lockedNow(), was = chatLocked; chatLocked = lk;
@@ -12851,8 +12931,8 @@ async function join(c, host) {
   if (!window.crypto || !crypto.subtle) { msg.textContent = t("noCrypto"); return; }
   me.name = nm; me.host = !!host; try { localStorage.setItem("sqrace_name", nm); localStorage.setItem("sqrace_pz", $("vsPz").value); } catch (e) {}
   msg.textContent = t("preparing"); code = c; await derive(code);
-  cfg = host ? { pz: $("vsPz").value, pv: Date.now(), md: $("vsMd").value === "elim" ? "elim" : "pts" } : { pz: "333", pv: 0, md: "pts" }; absent = false; elim = { by: new Map(), win: null }; seenMax = new Set([me.id]); lastRank = []; ended = false; histSaved = false; prevLive = new Set(); lostSet = new Set();
-  peers.clear(); chat.length = 0; replyTo = null; unread = 0; $("vsChatIn").value = ""; Object.assign(st, { r: 1, ph: "scr", t: [], p: [] }); my = null; peek = false; renderKey = ""; inRoom = true; oldApp = false; msg.textContent = "";
+  cfg = host ? { pz: $("vsPz").value, pv: Date.now(), md: MD($("vsMd").value) } : { pz: "333", pv: 0, md: "pts" }; absent = false; elim = { by: new Map(), win: null }; seenMax = new Set([me.id]); lastRank = []; ended = false; histSaved = false; prevLive = new Set(); lostSet = new Set();
+  peers.clear(); gone.clear(); tour = null; chat.length = 0; replyTo = null; unread = 0; $("vsChatIn").value = ""; Object.assign(st, { r: 1, ph: "scr", t: [], p: [] }); my = null; peek = false; renderKey = ""; inRoom = true; oldApp = false; msg.textContent = "";
   try { location.hash = "vs/" + code; } catch (e) {}
   $("vsHome").classList.add("hidden"); $("vsRoom").classList.remove("hidden"); $("vsLink").value = location.origin + location.pathname + "#vs/" + code; $("vsCodeTxt").textContent = t("code", fmtCode(code));
   applyCfgUi(); renderChat(); ensurePool(); upd(); updPlayers(); connect();
@@ -12895,12 +12975,14 @@ function route(name, sub) {
 }
 
 /* ---------- eventos ---------- */
-$("vsCreate").onclick = () => join(newCode(), true);
+$("vsCreate").onclick = () => { if ($("vsMd").value === "duel") window.sqDuel(); else join(newCode(), true); };
+/* el duelo local es en un solo celular: no pide nombre, puzzle ni código */
+$("vsMd").onchange = () => { const d = $("vsMd").value === "duel", cd = $("vsCd"); [document.querySelector('label[for="vsNm"]'), $("vsNm"), document.querySelector('label[for="vsPz"]'), $("vsPz"), document.querySelector('label[for="vsCd"]'), cd.parentNode].forEach(e => e.classList.toggle("hidden", d)); const b = $("vsCreate"); b.dataset.v = d ? "duelStart" : "create"; b.textContent = t(b.dataset.v); };
 $("vsJoin").onclick = () => { const m = $("vsCd").value.match(/vs\/([0-9A-Za-z-]+)/), c = normCode(m ? m[1] : $("vsCd").value); if (c.length !== 16) { $("vsMsg").textContent = t("badCode"); return; } join(c, false); };
 $("vsCopy").onclick = async () => { try { await navigator.clipboard.writeText($("vsLink").value); $("vsCopy").textContent = t("copied"); } catch (e) { $("vsLink").select(); } setTimeout(() => $("vsCopy").textContent = t("copy"), 1500); };
 $("vsLeave").onclick = async () => { await leaveRoom(); window.sqGo("vs"); };
 $("vsChatB").onclick = sendChat; $("vsChatIn").onkeydown = e => { if (e.key === "Enter") sendChat(); else if (e.key === "Escape" && replyTo) { replyTo = null; drawReply(); } };
-$("vsMdR").onchange = e => { if (!me.host || st.ph !== "scr" || st.r !== 1) { applyCfgUi(); return; } cfg = { pz: cfg.pz, pv: Date.now(), md: e.target.value === "elim" ? "elim" : "pts" }; renderKey = ""; bcast(); updPlayers(); upd(); };
+$("vsMdR").onchange = e => { if (!me.host || st.ph !== "scr" || st.r !== 1) { applyCfgUi(); return; } cfg = { pz: cfg.pz, pv: Date.now(), md: MD(e.target.value) }; renderKey = ""; bcast(); updPlayers(); upd(); };
 $("vsAway").onclick = () => { absent = !absent; $("vsAway").textContent = t(absent ? "backBtn" : "absentBtn"); renderKey = ""; bcast(); upd(); updPlayers(); };
 $("vsSort").onchange = () => updPlayers();
 $("vsReact").onclick = e => { const b = e.target.closest("[data-e]"); if (!b) return; const old = $("vsChatIn").value; $("vsChatIn").value = b.dataset.e; $("vsChatB").click(); $("vsChatIn").value = old; };
@@ -13435,7 +13517,7 @@ if (window.sqToday) window.sqToday.render();
     pName: ["Tu nombre", "Your name", "Seu nome"], pPhoto: ["Foto de perfil", "Profile photo", "Foto de perfil"], pShare: ["Compartir", "Share", "Compartilhar"], pHint: ["Seguí practicando para desbloquear más logros.", "Keep practicing to unlock more achievements.", "Continue praticando para desbloquear mais conquistas."], pNone: ["Todavía no desbloqueaste logros.", "No achievements unlocked yet.", "Nenhuma conquista desbloqueada ainda."], pEarned: ["logros desbloqueados", "achievements unlocked", "conquistas desbloqueadas"],
     calc: ["Calculador de promedios", "Average calculator", "Calculadora de médias"], cType: ["Tipo de promedio", "Average type", "Tipo de média"], cTimes: ["Tus tiempos (separados por espacios, comas o renglones; escribí DNF si hubo uno)", "Your times (separated by spaces, commas or new lines; type DNF if there was one)", "Seus tempos (separados por espaços, vírgulas ou linhas; escreva DNF se houve)"], cSub: ["Quiero un promedio por debajo de (sub)", "I want an average under (sub)", "Quero uma média abaixo de (sub)"], goals: ["Objetivos", "Goals", "Metas"], gCat: ["Categoría", "Event", "Categoria"], gKind: ["Tipo", "Type", "Tipo"], gAvg: ["Promedios (ao5 / ao12) por debajo de X", "Averages (ao5 / ao12) under X", "Médias (ao5 / ao12) abaixo de X"], gSize: ["Promedio de", "Average of", "Média de"], undoT: ["Deshacer", "Undo", "Desfazer"], deletedT: ["Borrado", "Deleted", "Apagado"], gSub: ["Solves por debajo de X segundos", "Solves under X seconds", "Solves abaixo de X segundos"], gCnt: ["Cantidad de solves", "Number of solves", "Quantidade de solves"], gX: ["Segundos (X)", "Seconds (X)", "Segundos (X)"], gN: ["Cuántas", "How many", "Quantas"], gNew: ["Crear objetivo", "Create goal", "Criar meta"], gDone: ["Marcar cumplido", "Mark as done", "Marcar como cumprida"], gAct: ["Activos", "Active", "Ativas"], gFin: ["Cumplidos", "Completed", "Cumpridas"],
     mTit: ["Metas con fecha", "Goals with a deadline", "Metas com prazo"], mHint: ["Escribí una meta y elegí hasta cuándo. Cuando llegue la fecha te preguntamos en el inicio si la cumpliste.", "Write a goal and pick a deadline. When it passes, the home screen will ask if you made it.", "Escreva uma meta e escolha o prazo. Quando passar, a tela inicial vai perguntar se você cumpriu."], mTxt: ["Mi meta…", "My goal…", "Minha meta…"], mUntil: ["Hasta", "Until", "Até"], mAdd: ["Agregar meta", "Add goal", "Adicionar meta"], mPend: ["Metas pendientes", "Pending goals", "Metas pendentes"], mRes: ["Metas resueltas", "Resolved goals", "Metas resolvidas"], mYes: ["Cumplida", "Done", "Cumprida"], mNo: ["No cumplida", "Not done", "Não cumprida"], mEdit: ["Editar", "Edit", "Editar"], mSave: ["Guardar", "Save", "Salvar"], mCancel: ["Cancelar", "Cancel", "Cancelar"], mReopen: ["Volver a pendiente", "Back to pending", "Voltar a pendente"], mToday: ["vence hoy", "due today", "vence hoje"], mLeft: ["faltan {n} días", "{n} days left", "faltam {n} dias"], mLeft1: ["falta 1 día", "1 day left", "falta 1 dia"], mLate: ["venció el {d}: ¿la cumpliste?", "ended {d}: did you make it?", "venceu em {d}: você cumpriu?"], mNone: ["Todavía no hay metas.", "No goals yet.", "Ainda não há metas."], mBad: ["Escribí la meta y elegí una fecha.", "Write the goal and pick a date.", "Escreva a meta e escolha uma data."], mAsk: ["Meta para el {d}: ¿la cumpliste?", "Goal for {d}: did you make it?", "Meta para {d}: você cumpriu?"], gTit2: ["Objetivos de práctica", "Practice goals", "Metas de prática"], gHint: ["Se cuentan las solves que hagas desde hoy. También aparecen en “Hoy te toca” del inicio.", "Solves done from today are counted. They also show up in “Today” on the home screen.", "Contam as solves feitas a partir de hoje. Também aparecem em “Hoje” na tela inicial."],
-    pMed: ["Medallero (VS)", "Medal table (VS)", "Quadro de medalhas (VS)"], pGold: ["Oro", "Gold", "Ouro"], pSilver: ["Plata", "Silver", "Prata"], pBronze: ["Bronce", "Bronze", "Bronze"], pMedN: ["Se ganan al terminar una sala de más de 5 participantes.", "Earned when a room with more than 5 players ends.", "Ganhas ao terminar uma sala com mais de 5 participantes."], pHist: ["Historial de salas VS", "VS room history", "Histórico de salas VS"], pPlayers: ["jugadores", "players", "jogadores"], pPts: ["Puntos", "Points", "Pontos"], pElim: ["Eliminación", "Elimination", "Eliminação"], pNoHist: ["Todavía no jugaste salas VS.", "No VS rooms played yet.", "Ainda não jogou salas VS."],
+    pMed: ["Medallero (VS)", "Medal table (VS)", "Quadro de medalhas (VS)"], pGold: ["Oro", "Gold", "Ouro"], pSilver: ["Plata", "Silver", "Prata"], pBronze: ["Bronce", "Bronze", "Bronze"], pMedN: ["Se ganan al terminar una sala de más de 5 participantes.", "Earned when a room with more than 5 players ends.", "Ganhas ao terminar uma sala com mais de 5 participantes."], pHist: ["Historial de salas VS", "VS room history", "Histórico de salas VS"], pPlayers: ["jugadores", "players", "jogadores"], pPts: ["Puntos", "Points", "Pontos"], pTor: ["Torneo", "Tournament", "Torneio"], pElim: ["Eliminación", "Elimination", "Eliminação"], pNoHist: ["Todavía no jugaste salas VS.", "No VS rooms played yet.", "Ainda não jogou salas VS."],
     bpm: ["Pulsos por minuto", "Beats per minute", "Batidas por minuto"], addCube: ["Agregar un cubo al estante", "Add a cube to the shelf", "Adicionar um cubo à estante"], shelfE: ["Tu estante está vacío. ¡Agregá tu primer cubo!", "Your shelf is empty. Add your first cube!", "Sua estante está vazia. Adicione seu primeiro cubo!"],
     wca: ["Mi perfil de la WCA", "My WCA profile", "Meu perfil da WCA"], wcaPh: ["Enlace o ID WCA (ej. 2016ABCD01)", "WCA link or ID (e.g. 2016ABCD01)", "Link ou ID WCA (ex. 2016ABCD01)"], open: ["Abrir perfil", "Open profile", "Abrir perfil"], recs: ["Mis récords oficiales", "My official records", "Meus recordes oficiais"],
     single: ["Single", "Single", "Single"], avg: ["Average", "Average", "Average"], rkS: ["Ranking single", "Single rank", "Ranking single"], rkA: ["Ranking average", "Average rank", "Ranking average"],
@@ -13488,7 +13570,8 @@ if (window.sqToday) window.sqToday.render();
   var shrink = function (file, max, cb, q) { var fr = new FileReader(); fr.onload = function () { var im = new Image(); im.onload = function () { try { var s = Math.min(1, max / Math.max(im.width, im.height)), cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(im.width * s)); cv.height = Math.max(1, Math.round(im.height * s)); cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); cb(cv.toDataURL("image/jpeg", q || .6)); } catch (e) { cb(""); } }; im.onerror = function () { cb(""); }; im.src = fr.result; }; fr.readAsDataURL(file); };
 
   var css = document.createElement("style");
-  css.textContent = ".tbtn{display:flex;gap:10px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:inherit;font:inherit;cursor:pointer;min-width:150px}.tbtn svg{flex:none;color:var(--accent,#a78bfa)}" +
+  css.textContent = ".tgrp{margin:0;padding:12px 0;border-top:1px solid var(--line)}.tgrp h3{margin:0 0 8px;font-size:1.05rem}.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.tgrid .tbtn{min-width:0;text-align:left}" +
+    ".tbtn{display:flex;gap:10px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:inherit;font:inherit;cursor:pointer;min-width:150px}.tbtn svg{flex:none;color:var(--accent,#a78bfa)}" +
     ".medal{width:64px;height:64px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);border:3px solid}.medal.t0{background:radial-gradient(circle at 30% 30%,#f0b27a,#cd7f32 55%,#7a4a1c);border-color:#cd7f32}.medal.t1{background:radial-gradient(circle at 30% 30%,#fff,#c4ccd4 55%,#7b848c);border-color:#c4ccd4}.medal.t2{background:radial-gradient(circle at 30% 30%,#fff3b0,#f5c518 55%,#9a7a00);border-color:#f5c518}.medal.t3{background:radial-gradient(circle at 30% 30%,#d8fffc,#5fe0d8 55%,#1d7f79);border-color:#5fe0d8}.medal.t4{background:radial-gradient(circle at 30% 30%,#e3ecff,#8fb4ff 55%,#3b5fb5);border-color:#8fb4ff;box-shadow:0 0 12px #8fb4ff}.thead{display:flex;gap:10px;align-items:center}.thead svg{color:var(--accent,#a78bfa)}" +
     ".mbody{position:relative;isolation:isolate;width:210px;height:290px;margin:10px auto 0}.mbody::before{content:\"\";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#6b4423,#9a6a3a 45%,#6b4423);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);box-shadow:inset 0 0 30px rgba(0,0,0,.4)}" +
     ".mface{position:absolute;left:50%;top:8%;width:30%;height:70%;transform:translateX(-50%);background:#3a2410;border-radius:6px 6px 0 0;box-shadow:inset 0 0 8px #000}.mscale{position:absolute;left:50%;top:10%;height:62%;width:2px;background:rgba(255,255,255,.18);transform:translateX(-50%)}" +
@@ -13511,6 +13594,8 @@ if (window.sqToday) window.sqToday.render();
   var mEdit = "", sub = "", metro = { on: false, ac: null, taps: [], cube: "" }, arm = {};
   function stopMetro() { metro.on = false; var a = $("mArm"); if (a) a.classList.remove("on"); }
   var nav = function (k) { return '<button class="tbtn" data-n="' + k + '">' + ico(k) + '<span>' + esc(t(k)) + '</span></button>'; };
+  /* herramientas ordenadas por uso; las de APPS (data-has) se agregan solas en su grupo */
+  function toolGroups() { return [[["Para entrenar", "Training", "Para treinar"], ["split", "metro", "calc"], ""], [["Tu progreso", "Your progress", "Seu progresso"], ["diary", "goals", "cubes"], ""], [["Competir y organizar", "Compete and organize", "Competir e organizar"], ["comp"], "org roul"], [["Aprender y jugar", "Learn and play", "Aprender e jogar"], [], "glos pat mos v3d"]].map(function (g) { return '<section class="tgrp"><h3>' + esc(g[0][IX()]) + '</h3><div class="tgrid" data-has="' + g[2] + '">' + g[1].map(nav).join("") + '</div></section>'; }).join(""); }
   function head(k) { return '<p><a href="#tools" data-n="" style="color:var(--muted)">' + esc(t("back")) + '</a></p><div class="thead">' + ico(k, 28) + '<h2 style="margin:0">' + esc(t(k)) + '</h2></div>'; }
   var EV = [["333", "3x3"], ["222", "2x2"], ["444", "4x4"], ["555", "5x5"], ["666", "6x6"], ["777", "7x7"], ["333bf", "3x3 BLD"], ["333fm", "FMC"], ["333oh", "OH"], ["clock", "Clock"], ["minx", "Megaminx"], ["pyram", "Pyraminx"], ["skewb", "Skewb"], ["sq1", "Square-1"], ["444bf", "4x4 BLD"], ["555bf", "5x5 BLD"], ["333mbf", "Multi-BLD"]];
   function sor() { var o = {}; ["rs", "ra"].forEach(function (f) { var tf = f === "rs" ? "ts" : "ta"; ["w", "c", "n"].forEach(function (z) { var sum = 0, n = 0, m = 0, x = 0; EV.forEach(function (e) { var r = DB.wca.recs[e[0]] || {}, v = Math.round(+String((r[f] || {})[z]).replace(/[^\d]/g, "")) || 0, tt = Math.round(+String((r[tf] || {})[z]).replace(/[^\d]/g, "")) || 0; if (v > 0) { sum += v; n++; } else if (tt > 0) { sum += tt + 1; m++; } else x++; }); o[f + z] = [sum, n, m, x]; }); }); return o; }   /* como la WCA: sin resultado en una categoría = cantidad de personas con resultado + 1 */
@@ -13655,7 +13740,7 @@ if (window.sqToday) window.sqToday.render();
         '<div class="nb" id="nb"><div class="nbh"><button id="dPv" aria-label="' + esc(t("prev")) + '" title="' + esc(t("prev")) + '">◀</button><input id="dD" type="date" value="' + td + '"><button id="dNx" aria-label="' + esc(t("next")) + '" title="' + esc(t("next")) + '">▶</button><span id="dWd" style="margin-left:6px"></span></div><textarea id="dT" placeholder="' + esc(t("entry")) + '"></textarea><div style="display:flex;justify-content:space-between;font-size:.8rem"><span id="dS" role="status"></span><span id="dC"></span></div></div>' +
         '<details class="panel"><summary><b>' + esc(t("wk")) + '</b></summary>' + (wl.length ? wl.map(function (x) { return '<div>' + esc(x) + '</div>'; }).join("") : '<div class="meta">' + esc(t("wkN")) + '</div>') + '<div class="meta">' + esc(t("wkE")) + ': ' + ne + '</div>' + (cs.length ? '<div class="meta">' + esc(t("wkC")) + ': ' + cs.map(function (c) { return esc(c.name) + ' (' + esc(fdate(c.date)) + ')'; }).join(", ") + '</div>' : '') + '</details>';
     } else {
-      h = '<p><a href="#home" data-n="home" style="color:var(--muted)">← Square-Q</a></p><h2>' + esc(t("tools")) + '</h2><div class="row" style="flex-wrap:wrap;gap:8px">' + nav("split") + nav("metro") + nav("comp") + nav("cubes") + nav("diary") + nav("goals") + nav("calc") + '</div>';
+      h = '<p><a href="#home" data-n="home" style="color:var(--muted)">← Square-Q</a></p><h2>' + esc(t("tools")) + '</h2>' + toolGroups();
     }
     main.innerHTML = h; wire();
   }
@@ -13666,7 +13751,7 @@ if (window.sqToday) window.sqToday.render();
   function medalsHtml() {
     var V = vsData(), c = [0, 0, 0]; V.med.forEach(function (m) { if (m.rank >= 1 && m.rank <= 3) c[m.rank - 1]++; });
     var cell = function (tier, n, key) { return '<div class="panel" style="text-align:center;min-width:90px"><div class="medal t' + tier + '" aria-hidden="true">★</div><b>' + n + '</b><div class="meta">' + esc(t(key)) + '</div></div>'; };
-    var hl = V.hist.slice(0, 8).map(function (h) { return '<div class="row" style="justify-content:space-between;gap:8px"><span class="meta">' + esc(fdate(ymd(new Date(h.ts)))) + ' · ' + esc(t(h.mode === "elim" ? "pElim" : "pPts")) + ' · ' + h.players + ' ' + esc(t("pPlayers")) + '</span><b>' + (h.rank ? "#" + h.rank : "–") + (h.best ? ' · ' + (h.best / 1000).toFixed(2) : '') + '</b></div>'; }).join("");
+    var hl = V.hist.slice(0, 8).map(function (h) { return '<div class="row" style="justify-content:space-between;gap:8px"><span class="meta">' + esc(fdate(ymd(new Date(h.ts)))) + ' · ' + esc(t(h.mode === "elim" ? "pElim" : h.mode === "tor" ? "pTor" : "pPts")) + ' · ' + h.players + ' ' + esc(t("pPlayers")) + '</span><b>' + (h.rank ? "#" + h.rank : "–") + (h.best ? ' · ' + (h.best / 1000).toFixed(2) : '') + '</b></div>'; }).join("");
     return '<h3>' + esc(t("pMed")) + '</h3><div class="row" style="flex-wrap:wrap;gap:8px">' + cell(2, c[0], "pGold") + cell(1, c[1], "pSilver") + cell(0, c[2], "pBronze") + '</div><p class="meta">' + esc(t("pMedN")) + '</p><h3>' + esc(t("pHist")) + '</h3>' + (hl || '<p class="meta">' + esc(t("pNoHist")) + '</p>');
   }
   function prof() {
